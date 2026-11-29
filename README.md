@@ -1,35 +1,148 @@
 # UofT Spiral Abyss Draft
 
-A browser app the host runs to facilitate the 2v2 Spiral Abyss draft tournament: draft setup and coin flip, then the pick/ban draft. Verification, clear times and the winner screen come later.
+UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match. The host shares their screen over Discord and drives the interface while both teams call out their picks and bans.
 
-## Run it
+The tournament flow has five steps: **draft creation**, **draft**, **character verification**, **clear times**, and **winner announcement**. Version **0.1.1** covers the first two. Verification, clear times, and the winner screen are planned, not built.
 
-Requires Node 20+.
+**Live:** [epicwyvern.github.io/uoft-abyss-draft](https://epicwyvern.github.io/uoft-abyss-draft/)
 
-```bash
-npm install
-npm run dev        # open http://localhost:5173
-npm test           # rules engine unit tests
-npm run build      # static build in dist/ (deployable to any static host)
+This is a host-side tool, not a networked client. Players don't connect to it, and every match is stored only in the host's browser.
+
+## What's new in 0.1.1
+
+Released November 29, 2026.
+
+- **Draft creation:** a setup screen for the match label, both teams (name, two players, per-player points), bonus bans, timers, and Traveler art. Teams are entered as Team A and Team B, because the coin flip decides who becomes Team 1 and Team 2.
+- **Automatic bonus bans:** the team with fewer points receives joker and extra bans from the rules table (e.g. a 165-point difference gives 2 extra bans). The host can switch to manual and set the team and counts directly.
+- **Coin flip:** each team is randomly assigned heads or tails, the coin is flipped with an animation, and the winner chooses Team 1 or Team 2. Re-flip and manual side assignment cover do-overs and flips done outside the app.
+- **Prep timer:** a 5:00 prep countdown before the draft. It can be paused, reset, or skipped.
+- **Draft screen:** laid out from the tournament wireframes. Team plates and clocks run across the top, eight pick slots sit on each side, the character grid is in the centre, and ban and bonus-ban slots run along the bottom. The current step reads like "Team 1 Pick 3 (1 of 2)" on double turns.
+- **Draft rules:**
+  - A character can be picked or banned only once per match.
+  - Traveler can't be banned, and each team may pick it twice (one per player).
+  - Extra bans remove a character for both teams.
+  - Joker bans block only the opponent's picks.
+  - The opponent may spend a normal ban on a character it was joker-banned from, to deny it to the joker owner.
+  - Illegal selections are greyed out, and hovering a greyed-out character shows the reason.
+- **Chess clock:** each team has its own clock (5:00 by default), and only the active team's clock runs, switching automatically on lock-in. At 0:00 it freezes red and the draft continues. The host can pause, resume, and adjust each clock by ±10 seconds.
+- **Host controls:** click or search to select, then lock in with the button, Enter, or a double-click. Esc clears the selection, and Ctrl+Z undoes the last step. Reset draft and New match both ask for confirmation.
+- **Autosave:** the match is saved in the browser after every action, so a refresh or accidental close resumes where it left off.
+- **Configurable rules:** every tournament rule lives in one ruleset. The pick/ban order, bonus ban table, bonus ban order, timer lengths, whether clocks run during bonus bans, and players per team can all be edited under *Advanced: tournament rules*. A ruleset can be exported or imported as JSON, and each match keeps a copy of the rules it was played under.
+- **Character art from Enka.Network:** all 123 roster characters use Enka's card portraits, side busts, and splash art, loaded directly from its CDN rather than stored in the repository. All 494 image URLs were checked before release. Traveler shows Lumine and Aether together (split), with a per-team option. Art is cached in the background during setup, and any image that fails falls back to an element-coloured name tile.
+- **Deployment:** GitHub Pages, deployed by GitHub Actions. Tests must pass before the site is published.
+
+The earlier **0.1.0** stage was discovery: studying the tournament rules and Excel sheets, extracting the character and weapon data, researching image sources, and writing the draft-phase spec. Version 0.1.1 is the first usable app.
+
+## Current capabilities
+
+### Draft creation
+
+1. Enter the match label, team names, player names, and each player's points. Team points are summed automatically.
+2. Review the suggested bonus bans, or switch to **Manual** and set the bonus team, joker count, and extra count.
+3. Adjust the draft clock, prep timer, or Traveler art if needed. Rule changes go under **Advanced: tournament rules**.
+4. Choose **Start Draft → Coin flip**, flip the coin, and click the side the winner chooses.
+5. Run or skip the prep timer, then start the draft.
+
+### Draft
+
+1. The bonus team makes its bonus bans first: all joker bans, then all extra bans.
+2. The 20-step snake follows: T1 ban, T2 ban, six picks, T2 ban, T1 ban, then eight more picks. Each team ends with 2 bans and 8 picks.
+3. For each step, the host selects the character a player names (click, or type and press Enter) and locks it in.
+4. When all steps are filled, the screen shows **Draft complete**. *Continue to Verification* is a placeholder until verification exists.
+
+### Planned
+
+- **Character verification:** assign each team's picks to its two halves, record constellations, weapons and refinements, and check cost caps (8 per team, 6 per half). The Traveler element is chosen here (Cryo by default).
+- **Clear times:** six chamber times per team, resets, and the 10-second penalty for each reset beyond three.
+- **Winner announcement:** a side-by-side breakdown and the result.
+
+## How the rules work
+
+- **Ruleset:** [src/config/ruleset.ts](src/config/ruleset.ts) defines the default 7.2a rules as plain data. A match copies it at creation, and edits in the app change only that match's copy.
+- **Steps:** the full list of draft steps is built from the ruleset (bonus bans, then the draft order). Slot counts, labels and double-turn hints are all derived from that list, so a different order changes the screen without code changes.
+- **Availability:** one function decides whether a character can fill the current step, using the ruleset and per-character data (`bannable`, `maxPerTeam`) rather than checks on names like "Traveler".
+- **State:** a match is its settings, its ruleset copy, the coin flip, the sides, the clocks, and an ordered list of locked-in characters. Undo removes the last entry; everything shown on screen is calculated from that list.
+- **Bonus tiers:** each tier is a minimum point difference (50, 100, 180, …). The highest tier reached applies, and a difference under 50 gives no bonus bans.
+
+## Data and assets
+
+- **[data/characters.json](data/characters.json):** 123 characters with element, rarity, cost and points per constellation (including disallowed constellations), ban and pick limits, and their Enka IDs and image names. It was extracted from the tournament's cost and point sheets and matched against Enka's character data.
+- **[data/weapons.json](data/weapons.json):** the 76 five-star weapons, each marked standard (the 10 standard-banner weapons) or exclusive. It's prepared for verification. Refinement doesn't affect cost.
+- **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only image stored in the repository is a custom Lumine-and-Aether tall banner, which Enka doesn't have.
+
+Source research (Enka, Ambr/Yatta, and why genshin.dev and others weren't used) is in [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md).
+
+## Technology
+
+- React 19 and TypeScript
+- Vite 6 (pinned for Node 20.17 compatibility)
+- Vitest 3 for the rules engine tests
+- Plain CSS
+- Enka.Network for character and weapon art
+- GitHub Pages and GitHub Actions for hosting and deployment
+
+## Local setup
+
+Use Node.js 20 or newer, and npm.
+
+```sh
+git clone https://github.com/Epicwyvern/uoft-abyss-draft.git
+cd uoft-abyss-draft
+npm ci
+npm run dev
 ```
 
-Character art loads directly from Enka.Network, so the app needs internet.
+Open [http://localhost:5173](http://localhost:5173). The app needs internet access to load character art.
 
-## Where things live
+For a production build:
 
-| Path | What |
-|---|---|
-| `src/config/ruleset.ts` | **All tournament rules** (draft order, bonus ban table, timers…). Also editable in the app under *Advanced: tournament rules*. |
-| `src/engine/` | Pure rules engine (draft order, availability, chess clock), plus unit tests |
-| `src/screens/` | Settings, Coin flip, Prep, Draft screens |
-| `data/characters.json` | Roster: cost, points, Enka asset names |
-| `data/weapons.json` | 5★ weapons with standard/exclusive pool (for verification, later) |
-| `docs/` | Specs and research: start with `docs/DRAFT_PHASE.md` |
+```sh
+npm run build      # outputs dist/
+npm run preview
+```
 
-## Host controls (draft screen)
+## Validation
 
-- Click a portrait to select it, then **Lock in** (or double-click it).
-- Type to search; **Enter** selects the first match, and Enter again locks it in.
-- **Esc** clears the selection; **Ctrl+Z** undoes.
-- Clocks: pause/resume and ±10s per team. A clock that runs out turns red, and the draft continues.
-- The match autosaves in the browser, so a refresh resumes where you were.
+```sh
+npm run typecheck
+npm test
+```
+
+The 50 unit tests cover:
+- the 7.2a pick/ban order and per-team slot counts
+- bonus ban order and tier boundaries (including exactly 50 and 179/180)
+- availability: picked and banned characters, Traveler ×2, extra bans for both teams, joker bans for the opponent only, deny-bans
+- the coin flip and side choice
+- prep and chess clock behaviour (switching, pausing, adjusting, freezing at 0)
+- undo, reset, and automatic bonus bans from points
+
+They check the rules engine, not the visual layout. The 0.1.1 flow was also walked through end to end in a real Chrome window: setup, coin flip, prep, and a partial draft with image loading, undo, and refresh.
+
+## Deployment and limitations
+
+Every push to `main` runs the tests, builds the app, and publishes `dist/` to GitHub Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
+
+- **Single host:** state lives in one browser's local storage. There's no sync between devices or viewers, and clearing site data erases the saved match.
+- **Image dependency:** art depends on Enka's CDN being available. Images that fail show element-coloured tiles, and the draft keeps working.
+- **First load:** background caching downloads roughly 250 MB of splash art the first time. Browsers then cache it for up to 180 days.
+- **Visual design:** the current dark theme is functional styling. The Genshin-style typeface and UI treatment from the design references haven't been applied yet.
+- **Layout:** built for a 16:9 desktop or stream view; smaller screens haven't been tested.
+- **Ruleset import:** imported JSON gets only basic structural checks.
+
+## Remaining work
+
+- Character verification, clear times, and winner announcement (the rest of the five-step flow).
+- A visual design pass using the typeface, UI, and asset references (side busts, character cards, banner art).
+- Saved ruleset presets, instead of JSON export and import only.
+- Match export for records, to replace the spreadsheet's Draft History tab.
+- A per-patch script to fill in Enka IDs and image names for new characters.
+
+## Docs
+
+- [docs/DRAFT_PHASE.md](docs/DRAFT_PHASE.md): the draft creation and draft spec, with every rule and decision.
+- [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.
+- [docs/DISCOVERY.md](docs/DISCOVERY.md): initial discovery across all five steps.
+
+## License
+
+No license has been chosen yet, so all rights are reserved until one is added. Genshin Impact character art and names belong to HoYoverse; this is a non-commercial fan tool for a university club event.
