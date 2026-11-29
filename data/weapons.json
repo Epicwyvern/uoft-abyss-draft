@@ -1,0 +1,694 @@
+{
+ "_source": "Ambr/Yatta /api/v2/en/weapon (2026-11-29); standard pool supplied by the user",
+ "_notes": [
+  "Only 5-star weapons are listed; 4-star and below are always cost 0 (cost values live in the ruleset, not here)",
+  "pool: standard = the 10 standard-banner 5-stars; exclusive = every other 5-star",
+  "Icon URL: https://enka.network/ui/<assetName>.png"
+ ],
+ "weapons": [
+  {
+   "id": "amos-bow",
+   "name": "Amos' Bow",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 15502,
+   "assetName": "UI_EquipIcon_Bow_Amos"
+  },
+  {
+   "id": "aqua-simulacra",
+   "name": "Aqua Simulacra",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15508,
+   "assetName": "UI_EquipIcon_Bow_Kirin"
+  },
+  {
+   "id": "astral-vultures-crimson-plumage",
+   "name": "Astral Vulture's Crimson Plumage",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15514,
+   "assetName": "UI_EquipIcon_Bow_Qoyllorsnova"
+  },
+  {
+   "id": "elegy-for-the-end",
+   "name": "Elegy for the End",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15503,
+   "assetName": "UI_EquipIcon_Bow_Widsith"
+  },
+  {
+   "id": "golden-frostbound-oath",
+   "name": "Golden Frostbound Oath",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15516,
+   "assetName": "UI_EquipIcon_Bow_Alkonost"
+  },
+  {
+   "id": "hunters-path",
+   "name": "Hunter's Path",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15511,
+   "assetName": "UI_EquipIcon_Bow_Ayus"
+  },
+  {
+   "id": "polar-star",
+   "name": "Polar Star",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15507,
+   "assetName": "UI_EquipIcon_Bow_Worldbane"
+  },
+  {
+   "id": "silvershower-heartstrings",
+   "name": "Silvershower Heartstrings",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15513,
+   "assetName": "UI_EquipIcon_Bow_Arcdange"
+  },
+  {
+   "id": "skyward-harp",
+   "name": "Skyward Harp",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 15501,
+   "assetName": "UI_EquipIcon_Bow_Dvalin"
+  },
+  {
+   "id": "the-daybreak-chronicles",
+   "name": "The Daybreak Chronicles",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15515,
+   "assetName": "UI_EquipIcon_Bow_Arianna"
+  },
+  {
+   "id": "the-first-great-magic",
+   "name": "The First Great Magic",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15512,
+   "assetName": "UI_EquipIcon_Bow_Pledge"
+  },
+  {
+   "id": "thundering-pulse",
+   "name": "Thundering Pulse",
+   "type": "Bow",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 15509,
+   "assetName": "UI_EquipIcon_Bow_Narukami"
+  },
+  {
+   "id": "a-thousand-floating-dreams",
+   "name": "A Thousand Floating Dreams",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14511,
+   "assetName": "UI_EquipIcon_Catalyst_Ayus"
+  },
+  {
+   "id": "angelos-heptades",
+   "name": "Angelos' Heptades",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14523,
+   "assetName": "UI_EquipIcon_Catalyst_FairyGarden"
+  },
+  {
+   "id": "cashflow-supervision",
+   "name": "Cashflow Supervision",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14513,
+   "assetName": "UI_EquipIcon_Catalyst_Wheatley"
+  },
+  {
+   "id": "cranes-echoing-call",
+   "name": "Crane's Echoing Call",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14515,
+   "assetName": "UI_EquipIcon_Catalyst_MountainGale"
+  },
+  {
+   "id": "everlasting-moonglow",
+   "name": "Everlasting Moonglow",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14506,
+   "assetName": "UI_EquipIcon_Catalyst_Kaleido"
+  },
+  {
+   "id": "hymn-of-the-maelstrom",
+   "name": "Hymn of the Maelstrom",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14524,
+   "assetName": "UI_EquipIcon_Catalyst_Bludnye"
+  },
+  {
+   "id": "jadefalls-splendor",
+   "name": "Jadefall's Splendor",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14505,
+   "assetName": "UI_EquipIcon_Catalyst_Morax"
+  },
+  {
+   "id": "kaguras-verity",
+   "name": "Kagura's Verity",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14509,
+   "assetName": "UI_EquipIcon_Catalyst_Narukami"
+  },
+  {
+   "id": "lost-prayer-to-the-sacred-winds",
+   "name": "Lost Prayer to the Sacred Winds",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 14502,
+   "assetName": "UI_EquipIcon_Catalyst_Fourwinds"
+  },
+  {
+   "id": "memory-of-dust",
+   "name": "Memory of Dust",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14504,
+   "assetName": "UI_EquipIcon_Catalyst_Kunwu"
+  },
+  {
+   "id": "nightweavers-looking-glass",
+   "name": "Nightweaver's Looking Glass",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14520,
+   "assetName": "UI_EquipIcon_Catalyst_MenulisRing"
+  },
+  {
+   "id": "nocturnes-curtain-call",
+   "name": "Nocturne's Curtain Call",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14522,
+   "assetName": "UI_EquipIcon_Catalyst_Brisingamen"
+  },
+  {
+   "id": "reliquary-of-truth",
+   "name": "Reliquary of Truth",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14521,
+   "assetName": "UI_EquipIcon_Catalyst_Sistrum"
+  },
+  {
+   "id": "skyward-atlas",
+   "name": "Skyward Atlas",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 14501,
+   "assetName": "UI_EquipIcon_Catalyst_Dvalin"
+  },
+  {
+   "id": "starcallers-watch",
+   "name": "Starcaller's Watch",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14517,
+   "assetName": "UI_EquipIcon_Catalyst_Figurines"
+  },
+  {
+   "id": "starsealed-edict",
+   "name": "Starsealed Edict",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14525,
+   "assetName": "UI_EquipIcon_Catalyst_Chernaya"
+  },
+  {
+   "id": "sunny-morning-sleep-in",
+   "name": "Sunny Morning Sleep-In",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14518,
+   "assetName": "UI_EquipIcon_Catalyst_SakuraFan"
+  },
+  {
+   "id": "surfs-up",
+   "name": "Surf's Up",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14516,
+   "assetName": "UI_EquipIcon_Catalyst_MechaPufferfish"
+  },
+  {
+   "id": "tome-of-the-eternal-flow",
+   "name": "Tome of the Eternal Flow",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14514,
+   "assetName": "UI_EquipIcon_Catalyst_Iudex"
+  },
+  {
+   "id": "tulaytullahs-remembrance",
+   "name": "Tulaytullah's Remembrance",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14512,
+   "assetName": "UI_EquipIcon_Catalyst_Alaya"
+  },
+  {
+   "id": "vivid-notions",
+   "name": "Vivid Notions",
+   "type": "Catalyst",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 14519,
+   "assetName": "UI_EquipIcon_Catalyst_VaresaTransformer"
+  },
+  {
+   "id": "a-teaspoon-of-transcendence",
+   "name": "A Teaspoon of Transcendence",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12516,
+   "assetName": "UI_EquipIcon_Claymore_CrystallineSword"
+  },
+  {
+   "id": "a-thousand-blazing-suns",
+   "name": "A Thousand Blazing Suns",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12514,
+   "assetName": "UI_EquipIcon_Claymore_RadianceSword"
+  },
+  {
+   "id": "beacon-of-the-reed-sea",
+   "name": "Beacon of the Reed Sea",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12511,
+   "assetName": "UI_EquipIcon_Claymore_Deshret"
+  },
+  {
+   "id": "fang-of-the-mountain-king",
+   "name": "Fang of the Mountain King",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12513,
+   "assetName": "UI_EquipIcon_Claymore_EmeraldSword"
+  },
+  {
+   "id": "gest-of-the-mighty-wolf",
+   "name": "Gest of the Mighty Wolf",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12515,
+   "assetName": "UI_EquipIcon_Claymore_EnsisAquilonis"
+  },
+  {
+   "id": "redhorn-stonethresher",
+   "name": "Redhorn Stonethresher",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12510,
+   "assetName": "UI_EquipIcon_Claymore_Itadorimaru"
+  },
+  {
+   "id": "skyward-pride",
+   "name": "Skyward Pride",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 12501,
+   "assetName": "UI_EquipIcon_Claymore_Dvalin"
+  },
+  {
+   "id": "song-of-broken-pines",
+   "name": "Song of Broken Pines",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12503,
+   "assetName": "UI_EquipIcon_Claymore_Widsith"
+  },
+  {
+   "id": "the-unforged",
+   "name": "The Unforged",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12504,
+   "assetName": "UI_EquipIcon_Claymore_Kunwu"
+  },
+  {
+   "id": "verdict",
+   "name": "Verdict",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 12512,
+   "assetName": "UI_EquipIcon_Claymore_GoldenVerdict"
+  },
+  {
+   "id": "wolfs-gravestone",
+   "name": "Wolf's Gravestone",
+   "type": "Claymore",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 12502,
+   "assetName": "UI_EquipIcon_Claymore_Wolfmound"
+  },
+  {
+   "id": "bloodsoaked-ruins",
+   "name": "Bloodsoaked Ruins",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13516,
+   "assetName": "UI_EquipIcon_Pole_TummaLyhty"
+  },
+  {
+   "id": "calamity-queller",
+   "name": "Calamity Queller",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13507,
+   "assetName": "UI_EquipIcon_Pole_Santika"
+  },
+  {
+   "id": "crimson-moons-semblance",
+   "name": "Crimson Moon's Semblance",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13512,
+   "assetName": "UI_EquipIcon_Pole_BloodMoon"
+  },
+  {
+   "id": "disaster-and-remorse",
+   "name": "Disaster and Remorse",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13517,
+   "assetName": "UI_EquipIcon_Pole_Carbine"
+  },
+  {
+   "id": "engulfing-lightning",
+   "name": "Engulfing Lightning",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13509,
+   "assetName": "UI_EquipIcon_Pole_Narukami"
+  },
+  {
+   "id": "fractured-halo",
+   "name": "Fractured Halo",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13515,
+   "assetName": "UI_EquipIcon_Pole_Perdix"
+  },
+  {
+   "id": "lumidouce-elegy",
+   "name": "Lumidouce Elegy",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13513,
+   "assetName": "UI_EquipIcon_Pole_Muguet"
+  },
+  {
+   "id": "primordial-jade-winged-spear",
+   "name": "Primordial Jade Winged-Spear",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 13505,
+   "assetName": "UI_EquipIcon_Pole_Morax"
+  },
+  {
+   "id": "skyward-spine",
+   "name": "Skyward Spine",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 13502,
+   "assetName": "UI_EquipIcon_Pole_Dvalin"
+  },
+  {
+   "id": "staff-of-homa",
+   "name": "Staff of Homa",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13501,
+   "assetName": "UI_EquipIcon_Pole_Homa"
+  },
+  {
+   "id": "staff-of-the-scarlet-sands",
+   "name": "Staff of the Scarlet Sands",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13511,
+   "assetName": "UI_EquipIcon_Pole_Deshret"
+  },
+  {
+   "id": "symphonist-of-scents",
+   "name": "Symphonist of Scents",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13514,
+   "assetName": "UI_EquipIcon_Pole_Trident"
+  },
+  {
+   "id": "vortex-vanquisher",
+   "name": "Vortex Vanquisher",
+   "type": "Polearm",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 13504,
+   "assetName": "UI_EquipIcon_Pole_Kunwu"
+  },
+  {
+   "id": "absolution",
+   "name": "Absolution",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11515,
+   "assetName": "UI_EquipIcon_Sword_Estoc"
+  },
+  {
+   "id": "aquila-favonia",
+   "name": "Aquila Favonia",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 11501,
+   "assetName": "UI_EquipIcon_Sword_Falcon"
+  },
+  {
+   "id": "athame-artis",
+   "name": "Athame Artis",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11518,
+   "assetName": "UI_EquipIcon_Sword_Motsognir"
+  },
+  {
+   "id": "azurelight",
+   "name": "Azurelight",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11517,
+   "assetName": "UI_EquipIcon_Sword_OuterSword"
+  },
+  {
+   "id": "beyond-the-chrysalis",
+   "name": "Beyond the Chrysalis",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11522,
+   "assetName": "UI_EquipIcon_Sword_Samosvist"
+  },
+  {
+   "id": "exaiphanes-blade",
+   "name": "Exaiphanes Blade",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11521,
+   "assetName": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya"
+  },
+  {
+   "id": "freedom-sworn",
+   "name": "Freedom-Sworn",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11503,
+   "assetName": "UI_EquipIcon_Sword_Widsith"
+  },
+  {
+   "id": "haran-geppaku-futsu",
+   "name": "Haran Geppaku Futsu",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11510,
+   "assetName": "UI_EquipIcon_Sword_Amenoma"
+  },
+  {
+   "id": "key-of-khaj-nisut",
+   "name": "Key of Khaj-Nisut",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11511,
+   "assetName": "UI_EquipIcon_Sword_Deshret"
+  },
+  {
+   "id": "light-of-foliar-incision",
+   "name": "Light of Foliar Incision",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11512,
+   "assetName": "UI_EquipIcon_Sword_Ayus"
+  },
+  {
+   "id": "lightbearing-moonshard",
+   "name": "Lightbearing Moonshard",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11519,
+   "assetName": "UI_EquipIcon_Sword_SilverwareSaw"
+  },
+  {
+   "id": "mistsplitter-reforged",
+   "name": "Mistsplitter Reforged",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11509,
+   "assetName": "UI_EquipIcon_Sword_Narukami"
+  },
+  {
+   "id": "peak-patrol-song",
+   "name": "Peak Patrol Song",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11516,
+   "assetName": "UI_EquipIcon_Sword_XochitlsTube"
+  },
+  {
+   "id": "primordial-jade-cutter",
+   "name": "Primordial Jade Cutter",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11505,
+   "assetName": "UI_EquipIcon_Sword_Morax"
+  },
+  {
+   "id": "skyward-blade",
+   "name": "Skyward Blade",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "standard",
+   "yattaId": 11502,
+   "assetName": "UI_EquipIcon_Sword_Dvalin"
+  },
+  {
+   "id": "splendor-of-tranquil-waters",
+   "name": "Splendor of Tranquil Waters",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11513,
+   "assetName": "UI_EquipIcon_Sword_Regalis"
+  },
+  {
+   "id": "summit-shaper",
+   "name": "Summit Shaper",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11504,
+   "assetName": "UI_EquipIcon_Sword_Kunwu"
+  },
+  {
+   "id": "uraku-misugiri",
+   "name": "Uraku Misugiri",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11514,
+   "assetName": "UI_EquipIcon_Sword_Needle"
+  },
+  {
+   "id": "whitelake-frostfeather",
+   "name": "Whitelake Frostfeather",
+   "type": "Sword",
+   "rarity": 5,
+   "pool": "exclusive",
+   "yattaId": 11520,
+   "assetName": "UI_EquipIcon_Sword_Swanlake"
+  }
+ ]
+}

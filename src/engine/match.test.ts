@@ -1,0 +1,173 @@
+import { describe, expect, it } from 'vitest';
+import { defaultRuleset } from '../config/ruleset';
+import type { CharacterRules } from './draft';
+import {
+  clockRemaining,
+  createReducer,
+  matchDraft,
+  newMatch,
+  newSettings,
+  prepRemaining,
+  type Action,
+  type Match,
+} from './match';
+
+const fake: Record<string, CharacterRules> = {};
+for (let i = 0; i < 40; i++) fake[`c${i}`] = { id: `c${i}`, bannable: true, maxPerTeam: 1 };
+const reducer = createReducer((id) => fake[id]);
+const run = (m: Match, ...actions: Action[]) => actions.reduce(reducer, m);
+
+function toDraft(opts: { bonusTeam?: 'A' | 'B' | null; joker?: number; extra?: number; prep?: boolean } = {}) {
+  const settings = newSettings();
+  settings.bonus = { team: opts.bonusTeam ?? null, joker: opts.joker ?? 0, extra: opts.extra ?? 0 };
+  const ruleset = { ...defaultRuleset, timers: { ...defaultRuleset.timers, prepEnabled: opts.prep ?? false } };
+  return run(
+    newMatch(settings, ruleset),
+    { type: 'startCoinFlip', teamAHeads: true }, // A = heads
+    { type: 'flipCoin', result: 'heads' }, // A wins
+    { type: 'chooseSide', winnerSide: 'T2' }, // A chooses T2
+    { type: 'beginDraft', now: 0 },
+  );
+}
+
+describe('coin flip', () => {
+  it('winner chooses a side', () => {
+    const m = toDraft();
+    expect(m.sides).toEqual({ T1: 'B', T2: 'A' });
+  });
+
+  it('tails winner', () => {
+    const m = run(
+      newMatch(),
+      { type: 'startCoinFlip', teamAHeads: true },
+      { type: 'flipCoin', result: 'tails' }, // B (tails) wins
+      { type: 'chooseSide', winnerSide: 'T1' },
+    );
+    expect(m.sides).toEqual({ T1: 'B', T2: 'A' });
+  });
+
+  it('cannot begin the draft before sides are set; manual sides work', () => {
+    let m = run(newMatch(), { type: 'startCoinFlip', teamAHeads: false }, { type: 'beginDraft', now: 0 });
+    expect(m.stage).toBe('coinflip');
+    m = run(m, { type: 'setSides', t1: 'A' }, { type: 'beginDraft', now: 0 });
+    expect(m.sides).toEqual({ T1: 'A', T2: 'B' });
+    expect(m.stage).not.toBe('coinflip');
+  });
+
+  it('bonus bans follow the team, not the side', () => {
+    const m = toDraft({ bonusTeam: 'A', extra: 2 }); // A is T2
+    const v = matchDraft(m);
+    expect(v.current).toMatchObject({ side: 'T2', kind: 'extra' });
+    expect(v.bySide.T2.extras).toHaveLength(2);
+    expect(v.bySide.T1.extras).toHaveLength(0);
+  });
+});
+
+describe('settings', () => {
+  it('auto mode derives bonus bans from per-player points', () => {
+    const s = newSettings();
+    s.teams.A.points = [175, 120]; // 295
+    s.teams.B.points = [290, 170]; // 460
+    const m = run(newMatch(), { type: 'updateSettings', settings: s });
+    expect(m.settings.bonus).toEqual({ team: 'A', joker: 0, extra: 2 });
+  });
+
+  it('manual mode keeps host values; ruleset table edits re-derive auto mode', () => {
+    const s = newSettings();
+    s.teams.A.points = [100, 100];
+    s.teams.B.points = [100, 160]; // diff 60
+    let m = run(newMatch(), { type: 'updateSettings', settings: s });
+    expect(m.settings.bonus).toEqual({ team: 'A', joker: 0, extra: 1 });
+    m = run(m, { type: 'updateRuleset', ruleset: { ...m.ruleset, bonusBanTable: [{ minDiff: 10, joker: 2, extra: 0 }] } });
+    expect(m.settings.bonus).toEqual({ team: 'A', joker: 2, extra: 0 });
+    m = run(m, { type: 'updateSettings', settings: { ...m.settings, bonusMode: 'manual', bonus: { team: 'B', joker: 0, extra: 5 } } });
+    expect(m.settings.bonus).toEqual({ team: 'B', joker: 0, extra: 5 });
+  });
+});
+
+describe('prep', () => {
+  it('runs, pauses and skips into the draft', () => {
+    let m = toDraft({ prep: true });
+    expect(m.stage).toBe('prep');
+    m = run(m, { type: 'prepToggle', now: 1000 });
+    expect(prepRemaining(m.prep, 61_000)).toBe(240_000);
+    m = run(m, { type: 'prepToggle', now: 61_000 }); // pause
+    expect(prepRemaining(m.prep, 999_999)).toBe(240_000);
+    m = run(m, { type: 'prepSkip', now: 70_000 });
+    expect(m.stage).toBe('draft');
+    expect(m.clock.runningSide).toBe('T1');
+  });
+});
+
+describe('chess clock', () => {
+  it('runs only for the active team and switches on lock-in', () => {
+    let m = toDraft();
+    expect(m.clock.runningSide).toBe('T1');
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 10_000 }); // T1 used 10s
+    expect(m.clock.runningSide).toBe('T2');
+    expect(clockRemaining(m.clock, 'T1', 50_000)).toBe(290_000);
+    expect(clockRemaining(m.clock, 'T2', 50_000)).toBe(260_000);
+  });
+
+  it('freezes at 0 and the draft continues', () => {
+    let m = toDraft();
+    expect(clockRemaining(m.clock, 'T1', 400_000)).toBe(0);
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 400_000 });
+    expect(m.log).toEqual(['c0']);
+    expect(m.clock.remainingMs.T1).toBe(0);
+  });
+
+  it('does not run during bonus bans by default', () => {
+    let m = toDraft({ bonusTeam: 'B', joker: 1, extra: 1 });
+    expect(m.clock.runningSide).toBeNull();
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 5000 }, { type: 'lockIn', characterId: 'c1', now: 9000 });
+    expect(m.clock.runningSide).toBe('T1');
+    expect(m.clock.remainingMs).toEqual({ T1: 300_000, T2: 300_000 });
+  });
+
+  it('pause / resume / adjust', () => {
+    let m = toDraft();
+    m = run(m, { type: 'clockPause', now: 20_000 });
+    expect(m.clock.runningSide).toBeNull();
+    expect(clockRemaining(m.clock, 'T1', 90_000)).toBe(280_000);
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 25_000 }); // stays paused
+    expect(m.clock.runningSide).toBeNull();
+    m = run(m, { type: 'clockResume', now: 30_000 });
+    expect(m.clock.runningSide).toBe('T2');
+    m = run(m, { type: 'clockAdjust', side: 'T1', deltaMs: 15_000, now: 31_000 });
+    expect(m.clock.remainingMs.T1).toBe(295_000);
+  });
+});
+
+describe('lock-in / undo / reset', () => {
+  it('ignores illegal lock-ins', () => {
+    let m = toDraft();
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 1 }, { type: 'lockIn', characterId: 'c0', now: 2 });
+    expect(m.log).toEqual(['c0']);
+  });
+
+  it('undo pops the last step and hands the clock back', () => {
+    let m = toDraft();
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 1000 });
+    expect(m.clock.runningSide).toBe('T2');
+    m = run(m, { type: 'undo', now: 2000 });
+    expect(m.log).toEqual([]);
+    expect(m.clock.runningSide).toBe('T1');
+    expect(m.clock.remainingMs.T2).toBe(299_000); // time spent is not refunded
+  });
+
+  it('reset clears picks and restores clocks, paused', () => {
+    let m = toDraft();
+    m = run(m, { type: 'lockIn', characterId: 'c0', now: 50_000 }, { type: 'resetDraft' });
+    expect(m.log).toEqual([]);
+    expect(m.clock.remainingMs).toEqual({ T1: 300_000, T2: 300_000 });
+    expect(m.clock.paused).toBe(true);
+  });
+
+  it('new match keeps settings if asked', () => {
+    let m = toDraft();
+    m = { ...m, settings: { ...m.settings, matchLabel: 'Semis' } };
+    expect(run(m, { type: 'newMatch', keepSettings: true }).settings.matchLabel).toBe('Semis');
+    expect(run(m, { type: 'newMatch', keepSettings: false }).settings.matchLabel).toBe('');
+  });
+});

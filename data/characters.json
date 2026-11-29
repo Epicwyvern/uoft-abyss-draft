@@ -1,0 +1,5009 @@
+{
+ "_source": "Excel Design/Draft Sheet.xlsx (Character tab) + Cost and Point sheet.xlsx; enkaId/assetName from Enka store/gi/avatars.json (2026-11-04, v7.2)",
+ "_notes": [
+  "costByCons/pointsByCons index = constellation 0..6; null = greyed out (constellation not permitted)",
+  "Characters absent from the cost sheet (4-stars, Aloy, Traveler) are 0 cost / 0 points",
+  "Level bonus (points only): +5 per lvl95 character, +10 per lvl100 character",
+  "All 494 image URLs verified 200 OK on 2026-11-29",
+  "Images are hotlinked: https://enka.network/ui/<prefix><assetName>.png. Prefixes: UI_AvatarIcon_Side_ (side bust), UI_AvatarIcon_ (card face), UI_Gacha_AvatarImg_ (splash), UI_Gacha_AvatarIcon_ (tall card)",
+  "assetNames is a list for every character (uniform). Usually 1 entry; Traveler has 2 (PlayerGirl = Lumine, PlayerBoy = Aether) so both twins can be shown",
+  "assetOverrides maps an asset kind to a local file that replaces the Enka image (used for the custom Traveler tall banner, which Enka does not have)",
+  "Traveler, EMC, Traveler 1 and Traveler 2 from the sheet are merged into one Traveler entry: unbannable, max 2 per team, element defaults to Cryo and is changed per pick in verification"
+ ],
+ "characters": [
+  {
+   "id": "chasca",
+   "name": "Chasca",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000104",
+   "elementSelectable": false,
+   "assetNames": [
+    "Chasca"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "albedo",
+   "name": "Albedo",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    2,
+    3,
+    3,
+    3,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000038",
+   "elementSelectable": false,
+   "assetNames": [
+    "Albedo"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "clorinde",
+   "name": "Clorinde",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000098",
+   "elementSelectable": false,
+   "assetNames": [
+    "Clorinde"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "alhaitham",
+   "name": "Alhaitham",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    3
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000078",
+   "elementSelectable": false,
+   "assetNames": [
+    "Alhatham"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ayato",
+   "name": "Ayato",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    3
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    5,
+    10,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000066",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ayato"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "arlecchino",
+   "name": "Arlecchino",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000096",
+   "elementSelectable": false,
+   "assetNames": [
+    "Arlecchino"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ayaka",
+   "name": "Ayaka",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000002",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ayaka"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "jean",
+   "name": "Jean",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000003",
+   "elementSelectable": false,
+   "assetNames": [
+    "Qin"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "arataki-itto",
+   "name": "Arataki Itto",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    5,
+    5,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000057",
+   "elementSelectable": false,
+   "assetNames": [
+    "Itto"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "cyno",
+   "name": "Cyno",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    1,
+    3,
+    3,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000071",
+   "elementSelectable": false,
+   "assetNames": [
+    "Cyno"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "baizhu",
+   "name": "Baizhu",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    10,
+    10,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000082",
+   "elementSelectable": false,
+   "assetNames": [
+    "Baizhuer"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "columbina",
+   "name": "Columbina",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000125",
+   "elementSelectable": false,
+   "assetNames": [
+    "Columbina"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "dehya",
+   "name": "Dehya",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000079",
+   "elementSelectable": false,
+   "assetNames": [
+    "Dehya"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "citlali",
+   "name": "Citlali",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000107",
+   "elementSelectable": false,
+   "assetNames": [
+    "Citlali"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kazuha",
+   "name": "Kazuha",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    10,
+    10,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000047",
+   "elementSelectable": false,
+   "assetNames": [
+    "Kazuha"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "chiori",
+   "name": "Chiori",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    10,
+    15,
+    20,
+    25,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000094",
+   "elementSelectable": false,
+   "assetNames": [
+    "Chiori"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "flins",
+   "name": "Flins",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000120",
+   "elementSelectable": false,
+   "assetNames": [
+    "Flins"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "emilie",
+   "name": "Emilie",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    10,
+    15,
+    20,
+    25,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000099",
+   "elementSelectable": false,
+   "assetNames": [
+    "Emilie"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "furina",
+   "name": "Furina",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000089",
+   "elementSelectable": false,
+   "assetNames": [
+    "Furina"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "diluc",
+   "name": "Diluc",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000016",
+   "elementSelectable": false,
+   "assetNames": [
+    "Diluc"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "escoffier",
+   "name": "Escoffier",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    3,
+    4,
+    5,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000112",
+   "elementSelectable": false,
+   "assetNames": [
+    "Escoffier"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "mizuki",
+   "name": "Mizuki",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    15,
+    15,
+    15,
+    30
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000109",
+   "elementSelectable": false,
+   "assetNames": [
+    "Mizuki"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "navia",
+   "name": "Navia",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    5
+   ],
+   "pointsByCons": [
+    10,
+    10,
+    15,
+    20,
+    25,
+    30,
+    40
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000091",
+   "elementSelectable": false,
+   "assetNames": [
+    "Navia"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ineffa",
+   "name": "Ineffa",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    15,
+    20,
+    30,
+    35,
+    40,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000116",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ineffa"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kinich",
+   "name": "Kinich",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000101",
+   "elementSelectable": false,
+   "assetNames": [
+    "Kinich"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kokomi",
+   "name": "Kokomi",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000054",
+   "elementSelectable": false,
+   "assetNames": [
+    "Kokomi"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "durin",
+   "name": "Durin",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000123",
+   "elementSelectable": false,
+   "assetNames": [
+    "Durin"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "eula",
+   "name": "Eula",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000051",
+   "elementSelectable": false,
+   "assetNames": [
+    "Eula"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "varka",
+   "name": "Varka",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000128",
+   "elementSelectable": false,
+   "assetNames": [
+    "Varka"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "linnea",
+   "name": "Linnea",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    20,
+    25,
+    40,
+    45,
+    50,
+    55,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000130",
+   "elementSelectable": false,
+   "assetNames": [
+    "Linnea"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "mitya",
+   "name": "Mitya",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    20,
+    25,
+    40,
+    45,
+    50,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000136",
+   "elementSelectable": false,
+   "assetNames": [
+    "Mitya"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "lauma",
+   "name": "Lauma",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000119",
+   "elementSelectable": false,
+   "assetNames": [
+    "Lauma"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "mona",
+   "name": "Mona",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000041",
+   "elementSelectable": false,
+   "assetNames": [
+    "Mona"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "hutao",
+   "name": "Hutao",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000046",
+   "elementSelectable": false,
+   "assetNames": [
+    "Hutao"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ganyu",
+   "name": "Ganyu",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000037",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ganyu"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "venti",
+   "name": "Venti",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    3,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000022",
+   "elementSelectable": false,
+   "assetNames": [
+    "Venti"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "xilonen",
+   "name": "Xilonen",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    1,
+    3,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    10,
+    20,
+    25,
+    30,
+    35,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000103",
+   "elementSelectable": false,
+   "assetNames": [
+    "Xilonen"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "keqing",
+   "name": "Keqing",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000042",
+   "elementSelectable": false,
+   "assetNames": [
+    "Keqing"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "nahida",
+   "name": "Nahida",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    3,
+    5
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    10,
+    15,
+    15,
+    20,
+    25
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000073",
+   "elementSelectable": false,
+   "assetNames": [
+    "Nahida"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "mualani",
+   "name": "Mualani",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000102",
+   "elementSelectable": false,
+   "assetNames": [
+    "Mualani"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "klee",
+   "name": "Klee",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000029",
+   "elementSelectable": false,
+   "assetNames": [
+    "Klee"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "lohen",
+   "name": "Lohen",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000129",
+   "elementSelectable": false,
+   "assetNames": [
+    "Lohen"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "vesna",
+   "name": "Vesna",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000143",
+   "elementSelectable": false,
+   "assetNames": [
+    "Vesna"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "zhongli",
+   "name": "Zhongli",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000030",
+   "elementSelectable": false,
+   "assetNames": [
+    "Zhongli"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "raiden-shogun",
+   "name": "Raiden Shogun",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    4
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    5,
+    10,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000052",
+   "elementSelectable": false,
+   "assetNames": [
+    "Shougun"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "nefer",
+   "name": "Nefer",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000122",
+   "elementSelectable": false,
+   "assetNames": [
+    "Nefer"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "neuvillette",
+   "name": "Neuvillette",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000087",
+   "elementSelectable": false,
+   "assetNames": [
+    "Neuvillette"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "lyney",
+   "name": "Lyney",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    10,
+    15,
+    20,
+    25,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000084",
+   "elementSelectable": false,
+   "assetNames": [
+    "Liney"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "odette",
+   "name": "Odette",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    20,
+    25,
+    40,
+    45,
+    50,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000150",
+   "elementSelectable": false,
+   "assetNames": [
+    "Odette"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "wanderer",
+   "name": "Wanderer",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    6
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    5,
+    5,
+    5,
+    5,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000075",
+   "elementSelectable": false,
+   "assetNames": [
+    "Wanderer"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "zibai",
+   "name": "Zibai",
+   "element": "Geo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    4,
+    5,
+    5,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    20,
+    25,
+    35,
+    40,
+    45,
+    50,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000126",
+   "elementSelectable": false,
+   "assetNames": [
+    "Zibai"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "varesa",
+   "name": "Varesa",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000111",
+   "elementSelectable": false,
+   "assetNames": [
+    "Varesa"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "tighnari",
+   "name": "Tighnari",
+   "element": "Dendro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000069",
+   "elementSelectable": false,
+   "assetNames": [
+    "Tighnari"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "nilou",
+   "name": "Nilou",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    10,
+    10,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000070",
+   "elementSelectable": false,
+   "assetNames": [
+    "Nilou"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "mavuika",
+   "name": "Mavuika",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    30,
+    30,
+    35,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000106",
+   "elementSelectable": false,
+   "assetNames": [
+    "Mavuika"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "qiqi",
+   "name": "Qiqi",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000035",
+   "elementSelectable": false,
+   "assetNames": [
+    "Qiqi"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "xianyun",
+   "name": "Xianyun",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    5,
+    15,
+    15,
+    15,
+    15,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000093",
+   "elementSelectable": false,
+   "assetNames": [
+    "Liuyun"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "gorou",
+   "name": "Gorou",
+   "element": "Geo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000055",
+   "elementSelectable": false,
+   "assetNames": [
+    "Gorou"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "yae-miko",
+   "name": "Yae Miko",
+   "element": "Electro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000058",
+   "elementSelectable": false,
+   "assetNames": [
+    "Yae"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "collei",
+   "name": "Collei",
+   "element": "Dendro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000067",
+   "elementSelectable": false,
+   "assetNames": [
+    "Collei"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "sigewinne",
+   "name": "Sigewinne",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000095",
+   "elementSelectable": false,
+   "assetNames": [
+    "Sigewinne"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "nicole",
+   "name": "Nicole",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000131",
+   "elementSelectable": false,
+   "assetNames": [
+    "Nicole"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "sandrone",
+   "name": "Sandrone",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    null
+   ],
+   "pointsByCons": [
+    20,
+    25,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000133",
+   "elementSelectable": false,
+   "assetNames": [
+    "MarionetteNew"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "xiao",
+   "name": "Xiao",
+   "element": "Anemo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000026",
+   "elementSelectable": false,
+   "assetNames": [
+    "Xiao"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "illuga",
+   "name": "Illuga",
+   "element": "Geo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000127",
+   "elementSelectable": false,
+   "assetNames": [
+    "Illuga"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "alyosha",
+   "name": "Alyosha",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000148",
+   "elementSelectable": false,
+   "assetNames": [
+    "Alyosha"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kaveh",
+   "name": "Kaveh",
+   "element": "Dendro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000081",
+   "elementSelectable": false,
+   "assetNames": [
+    "Kaveh"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "tartaglia",
+   "name": "Tartaglia",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    5,
+    5,
+    10,
+    10
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000033",
+   "elementSelectable": false,
+   "assetNames": [
+    "Tartaglia"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "yoimiya",
+   "name": "Yoimiya",
+   "element": "Pyro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000049",
+   "elementSelectable": false,
+   "assetNames": [
+    "Yoimiya"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "shenhe",
+   "name": "Shenhe",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "pointsByCons": [
+    0,
+    5,
+    10,
+    10,
+    10,
+    10,
+    15
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000063",
+   "elementSelectable": false,
+   "assetNames": [
+    "Shenhe"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "faruzan",
+   "name": "Faruzan",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000076",
+   "elementSelectable": false,
+   "assetNames": [
+    "Faruzan"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kachina",
+   "name": "Kachina",
+   "element": "Geo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000100",
+   "elementSelectable": false,
+   "assetNames": [
+    "Kachina"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "beidou",
+   "name": "Beidou",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000024",
+   "elementSelectable": false,
+   "assetNames": [
+    "Beidou"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kirara",
+   "name": "Kirara",
+   "element": "Dendro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000061",
+   "elementSelectable": false,
+   "assetNames": [
+    "Momoka"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "vodyanitsa",
+   "name": "Vodyanitsa",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    15,
+    20,
+    25,
+    30,
+    35,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000140",
+   "elementSelectable": false,
+   "assetNames": [
+    "Vodyanitsa"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000021",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ambor"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "skirk",
+   "name": "Skirk",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    null,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    null,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000114",
+   "elementSelectable": false,
+   "assetNames": [
+    "SkirkNew"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ifa",
+   "name": "Ifa",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000113",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ifa"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ningguang",
+   "name": "Ningguang",
+   "element": "Geo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000027",
+   "elementSelectable": false,
+   "assetNames": [
+    "Ningguang"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "dori",
+   "name": "Dori",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000068",
+   "elementSelectable": false,
+   "assetNames": [
+    "Dori"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "traveler",
+   "name": "Traveler",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": false,
+   "maxPerTeam": 2,
+   "enkaId": "10000007",
+   "elementSelectable": true,
+   "assetNames": [
+    "PlayerGirl",
+    "PlayerBoy"
+   ],
+   "assetOverrides": {
+    "gachaCard": "assets/traveler/traveler-tall-banner.png"
+   }
+  },
+  {
+   "id": "yelan",
+   "name": "Yelan",
+   "element": "Hydro",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    null
+   ],
+   "pointsByCons": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000060",
+   "elementSelectable": false,
+   "assetNames": [
+    "Yelan"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "bennett",
+   "name": "Bennett",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000032",
+   "elementSelectable": false,
+   "assetNames": [
+    "Bennett"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "wriothesley",
+   "name": "Wriothesley",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    null
+   ],
+   "pointsByCons": [
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    null
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000086",
+   "elementSelectable": false,
+   "assetNames": [
+    "Wriothesley"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "jahoda",
+   "name": "Jahoda",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000124",
+   "elementSelectable": false,
+   "assetNames": [
+    "Jahoda"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "noelle",
+   "name": "Noelle",
+   "element": "Geo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000034",
+   "elementSelectable": false,
+   "assetNames": [
+    "Noel"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "fischl",
+   "name": "Fischl",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000031",
+   "elementSelectable": false,
+   "assetNames": [
+    "Fischl"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "yaoyao",
+   "name": "Yaoyao",
+   "element": "Dendro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000077",
+   "elementSelectable": false,
+   "assetNames": [
+    "Yaoyao"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "aino",
+   "name": "Aino",
+   "element": "Hydro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000121",
+   "elementSelectable": false,
+   "assetNames": [
+    "Aino"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "chevreuse",
+   "name": "Chevreuse",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000090",
+   "elementSelectable": false,
+   "assetNames": [
+    "Chevreuse"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "aloy",
+   "name": "Aloy",
+   "element": "Cryo",
+   "rarity": 5,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000062",
+   "elementSelectable": false,
+   "assetNames": [
+    "Aloy"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "lanyan",
+   "name": "Lanyan",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000108",
+   "elementSelectable": false,
+   "assetNames": [
+    "Lanyan"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "yunjin",
+   "name": "Yunjin",
+   "element": "Geo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000064",
+   "elementSelectable": false,
+   "assetNames": [
+    "Yunjin"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "iansan",
+   "name": "Iansan",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000110",
+   "elementSelectable": false,
+   "assetNames": [
+    "Iansan"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "barbara",
+   "name": "Barbara",
+   "element": "Hydro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000014",
+   "elementSelectable": false,
+   "assetNames": [
+    "Barbara"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "gaming",
+   "name": "Gaming",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000092",
+   "elementSelectable": false,
+   "assetNames": [
+    "Gaming"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "charlotte",
+   "name": "Charlotte",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000088",
+   "elementSelectable": false,
+   "assetNames": [
+    "Charlotte"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "lynette",
+   "name": "Lynette",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000083",
+   "elementSelectable": false,
+   "assetNames": [
+    "Linette"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kujou-sara",
+   "name": "Kujou Sara",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000056",
+   "elementSelectable": false,
+   "assetNames": [
+    "Sara"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "candace",
+   "name": "Candace",
+   "element": "Hydro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000072",
+   "elementSelectable": false,
+   "assetNames": [
+    "Candace"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "thoma",
+   "name": "Thoma",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000050",
+   "elementSelectable": false,
+   "assetNames": [
+    "Tohma"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "chongyun",
+   "name": "Chongyun",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000036",
+   "elementSelectable": false,
+   "assetNames": [
+    "Chongyun"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "prune",
+   "name": "Prune",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000132",
+   "elementSelectable": false,
+   "assetNames": [
+    "Prune"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kuki",
+   "name": "Kuki",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000065",
+   "elementSelectable": false,
+   "assetNames": [
+    "Shinobu"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "dahlia",
+   "name": "Dahlia",
+   "element": "Hydro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000115",
+   "elementSelectable": false,
+   "assetNames": [
+    "Dahlia"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "xiangling",
+   "name": "Xiangling",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000023",
+   "elementSelectable": false,
+   "assetNames": [
+    "Xiangling"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "diona",
+   "name": "Diona",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000039",
+   "elementSelectable": false,
+   "assetNames": [
+    "Diona"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "sayu",
+   "name": "Sayu",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000053",
+   "elementSelectable": false,
+   "assetNames": [
+    "Sayu"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "lisa",
+   "name": "Lisa",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000006",
+   "elementSelectable": false,
+   "assetNames": [
+    "Lisa"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "xingqiu",
+   "name": "Xingqiu",
+   "element": "Hydro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000025",
+   "elementSelectable": false,
+   "assetNames": [
+    "Xingqiu"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "xinyan",
+   "name": "Xinyan",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000044",
+   "elementSelectable": false,
+   "assetNames": [
+    "Xinyan"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "freminet",
+   "name": "Freminet",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000085",
+   "elementSelectable": false,
+   "assetNames": [
+    "Freminet"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "heizou",
+   "name": "Heizou",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000059",
+   "elementSelectable": false,
+   "assetNames": [
+    "Heizo"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "ororon",
+   "name": "Ororon",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000105",
+   "elementSelectable": false,
+   "assetNames": [
+    "Olorun"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "yanfei",
+   "name": "Yanfei",
+   "element": "Pyro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000048",
+   "elementSelectable": false,
+   "assetNames": [
+    "Feiyan"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "kaeya",
+   "name": "Kaeya",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000015",
+   "elementSelectable": false,
+   "assetNames": [
+    "Kaeya"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "sucrose",
+   "name": "Sucrose",
+   "element": "Anemo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000043",
+   "elementSelectable": false,
+   "assetNames": [
+    "Sucrose"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "razor",
+   "name": "Razor",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000020",
+   "elementSelectable": false,
+   "assetNames": [
+    "Razor"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "layla",
+   "name": "Layla",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000074",
+   "elementSelectable": false,
+   "assetNames": [
+    "Layla"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "sethos",
+   "name": "Sethos",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000097",
+   "elementSelectable": false,
+   "assetNames": [
+    "Sethos"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "mika",
+   "name": "Mika",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000080",
+   "elementSelectable": false,
+   "assetNames": [
+    "Mika"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "rosaria",
+   "name": "Rosaria",
+   "element": "Cryo",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000045",
+   "elementSelectable": false,
+   "assetNames": [
+    "Rosaria"
+   ],
+   "assetOverrides": {}
+  },
+  {
+   "id": "valeriy",
+   "name": "Valeriy",
+   "element": "Electro",
+   "rarity": 4,
+   "costByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pointsByCons": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "allowedCons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bannable": true,
+   "maxPerTeam": 1,
+   "enkaId": "10000137",
+   "elementSelectable": false,
+   "assetNames": [
+    "Valeriy"
+   ],
+   "assetOverrides": {}
+  }
+ ]
+}

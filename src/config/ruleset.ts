@@ -1,0 +1,83 @@
+/**
+ * Every tournament rule lives here as plain data.
+ * The engine only reads a Ruleset; nothing else in the app hardcodes a rule.
+ * A match stores a copy of the ruleset it was played under.
+ */
+
+export type Side = 'T1' | 'T2';
+export type BonusKind = 'joker' | 'extra';
+
+export interface DraftStepDef {
+  team: Side;
+  kind: 'ban' | 'pick';
+}
+
+/** Tier applies when the point difference is >= minDiff (highest matching tier wins). */
+export interface BonusTier {
+  minDiff: number;
+  joker: number;
+  extra: number;
+}
+
+export interface Ruleset {
+  id: string;
+  name: string;
+  /** The snake. Change order/length here; slot counts and labels are derived from it. */
+  draftOrder: DraftStepDef[];
+  bonusBanTable: BonusTier[];
+  /** e.g. ['joker', 'extra'] = all joker bans first, then all extra bans. */
+  bonusBanOrder: BonusKind[];
+  timers: {
+    /** Chess clock: each team's budget for the whole draft. */
+    perTeamSeconds: number;
+    prepEnabled: boolean;
+    prepSeconds: number;
+    /** Whether the bonus team's clock runs while it makes bonus bans. */
+    runDuringBonusBans: boolean;
+    /** What happens at 0:00. Only 'freezeRed' exists for now (draft continues). */
+    overtime: 'freezeRed';
+  };
+  playersPerTeam: number;
+}
+
+const T1 = 'T1' as const;
+const T2 = 'T2' as const;
+const ban = (team: Side): DraftStepDef => ({ team, kind: 'ban' });
+const pick = (team: Side): DraftStepDef => ({ team, kind: 'pick' });
+
+/** 7.2a Abyss Tourney Rules. */
+export const defaultRuleset: Ruleset = {
+  id: '7.2a',
+  name: '7.2a Abyss Tourney Rules',
+  draftOrder: [
+    ban(T1), ban(T2),
+    pick(T1), pick(T2), pick(T2), pick(T1), pick(T1), pick(T2), pick(T2), pick(T1),
+    ban(T2), ban(T1),
+    pick(T2), pick(T1), pick(T1), pick(T2), pick(T2), pick(T1), pick(T1), pick(T2),
+  ],
+  bonusBanTable: [
+    { minDiff: 50, joker: 0, extra: 1 },
+    { minDiff: 100, joker: 0, extra: 2 },
+    { minDiff: 180, joker: 1, extra: 1 },
+    { minDiff: 280, joker: 1, extra: 2 },
+    { minDiff: 360, joker: 1, extra: 3 },
+    { minDiff: 440, joker: 2, extra: 3 },
+    { minDiff: 520, joker: 3, extra: 3 },
+    { minDiff: 620, joker: 3, extra: 4 },
+    { minDiff: 720, joker: 3, extra: 5 },
+    { minDiff: 820, joker: 4, extra: 6 },
+  ],
+  bonusBanOrder: ['joker', 'extra'],
+  timers: {
+    perTeamSeconds: 300,
+    prepEnabled: true,
+    prepSeconds: 300,
+    runDuringBonusBans: false,
+    overtime: 'freezeRed',
+  },
+  playersPerTeam: 2,
+};
+
+export function cloneRuleset(r: Ruleset): Ruleset {
+  return structuredClone(r);
+}

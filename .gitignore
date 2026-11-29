@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.vite/
+.claude/settings.local.json
+
+# Local-only reference material (player info, game screenshots) — not published
+Excel Design/
+Context/
