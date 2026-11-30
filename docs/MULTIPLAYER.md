@@ -51,7 +51,11 @@ The engine was built as one pure reducer, so it **can run unchanged on a server*
 - The **console** grows out of today's app, which already has every host control. The **broadcast** is today's screens, read-only and laid out for 16:9.
 - So there are **three parties**: the host (console plus broadcast, on one machine), Team 1 and Team 2 ✅.
 - Teams **never confirm**. Confirming and locking lineups stay with the host ✅.
-- **Access by per-match secret links** ✅, pasted into each team's Discord text channel, e.g. `…/#room=ab12cd&role=t1&key=…`. No accounts or Discord login. The console can re-issue a link.
+- **Access by per-match secret links** ✅, pasted into each team's Discord text channel, e.g. `…/#room=ab12cd&team=A&key=…`. No accounts or Discord login. The console can re-issue a link.
+- **Links identify the team, not the side ✅.** Sides aren't known until the coin-flip winner chooses, so a link names team A or B (as the engine already does), and the console maps each team to Team 1 or Team 2 after the side choice.
+- **One console ✅.** The host opens exactly one console per room. The host is trusted, so there's no lock against a second console tab.
+- **No deploys during an event ✅.** The app, ruleset and asset data are updated before an event, never during one, so all clients run the same version.
+- **No spectator role ✅.** Viewers watch the host's stream. Archived matches have read-only links (§10).
 - **One open client per team** ✅. Each team keeps exactly one link open, so there's no question of which teammate locks in. 🟡 If the same team link connects twice, the newer connection takes over, and the older one shows "Opened elsewhere".
 - **One match runs at a time** ✅. There's one room and one console, with no switching between matches.
 
@@ -113,8 +117,8 @@ Requirements: free, very easy to set up, realtime push, presence (for connection
 rooms/{roomId}/
   requests/{pushId}        ← teams and console write requests (append-only)
   host/{hostKey}           ← console writes: full state (console reloads, broadcast)
-  team/T1/{t1Key}          ← console writes: Team 1's copy (public + Team 1 private)
-  team/T2/{t2Key}          ← console writes: Team 2's copy
+  team/A/{aKey}            ← console writes: team A's copy (public + team A private)
+  team/B/{bKey}            ← console writes: team B's copy
   presence/{role}          ← each client, removed automatically on disconnect
 ```
 
@@ -173,7 +177,7 @@ The server sends each role **its own filtered copy** of the match. A team client
 - Lineup visibility is a **draft setting at match creation** ✅. Unlike hover, it applies to **everyone except the team itself**: the opposing team, the host's console and the broadcast.
   - **On submit** (✅ default): a team's lineup is hidden from everyone until **that team** submits it, then revealed to all at once. It doesn't wait for both teams. This keeps the surprise, which matters most when a flex pick could go in either chamber.
   - **Live:** everyone watches the lineup being entered, as on today's single board.
-- In "On submit" mode the host can't see or edit a team's lineup before it's submitted. After submission the host can edit or un-submit it as usual; un-submitting hides it again until the team resubmits.
+- In "On submit" mode the host can't see or edit a team's lineup before it's submitted, but can **force-submit** it from the console if something goes wrong (§9). After submission the host can edit or un-submit it as usual; un-submitting hides it again until the team resubmits.
 - **Trust note:** in Option A the host's console is the authority, so a team's unsubmitted edits pass through the host's browser. The console doesn't display them, but they're not cryptographically hidden from the host. The host is trusted, so this is acceptable; Option B would keep them on the server.
 - Local (offline) mode has a single board, so this setting doesn't apply there.
 - Any edit after Submit, by the team or by the host, un-submits that team, the same way edits un-confirm today.
@@ -199,7 +203,7 @@ These are per-match settings, not ruleset rules. They change what people see, no
 ```
 Console creates the match (settings, ruleset, visibility) → room + role links
   → Lobby: each team connects and presses Ready; console sees who is connected
-  → Coin flip: the host flips (server-side random) ✅
+  → Coin flip: the host's console flips (random in the host's browser; the host is trusted) ✅
   → Side choice: the winning team picks Team 1 or Team 2 on its own client ✅ (the console can override)
   → Prep timer
   → Draft: bonus bans → snake. On its turn a team hovers, then locks in; the console can do anything
@@ -230,6 +234,7 @@ Console creates the match (settings, ruleset, visibility) → room + role links
 
 - **Pause** (console only) stops the clocks and rejects team requests until it's lifted. Every client shows a "Paused by host" banner.
 - It extends today's clock pause to cover team input as well.
+- **Host disconnect auto-pauses ✅.** If the console drops, every client shows a "Host disconnected" banner and the clocks stop. The console's presence entry records the server time it went offline (via `onDisconnect`), so clients freeze their clocks at that moment. When the console comes back, it applies a pause covering the gap, logged as `by: 'server'`, so no team loses time.
 
 ### 6.5 Clear times ✅
 
@@ -285,11 +290,12 @@ interface MatchDocument {
 | `lockIn` | ✅ any step | ✅ on its turn | Legality and freshness checks |
 | `undo`, `resetDraft` | ✅ | — | |
 | `ready` | override | ✅ | Lobby |
-| `flipCoin` | ✅ | — | Server-side random |
+| `flipCoin` | ✅ | — | Random in the host's console |
 | `chooseSide` | ✅ override | ✅ coin-flip winner only | |
 | `prepToggle/Reset/Skip`, `clockAdjust`, `pause/resume` | ✅ | — | |
 | `swapPicks`, `swapChamberPlayers`, `setLoadout` | ✅ either side (in "On submit" mode, only after that team submits) | ✅ own side, until host confirms | |
 | `submitLineup` / `unsubmitLineup` | ✅ | ✅ own side | |
+| `forceSubmit` | ✅ | — | Emergency only ✅: submits a team's lineup as it stands (revealing it in "On submit" mode) if something goes wrong. Logged |
 | `confirmTeam`, `lockLineups` | ✅ | — | Teams never confirm |
 | `setClearTime` (later) | ✅ | — | |
 | `updateSettings`, `updateRuleset` | ✅ before the draft starts | — | Frozen once the draft starts ✅. Rules never change mid-match: the app and ruleset are updated before tournament matches, so there's no mid-match override |
@@ -346,6 +352,17 @@ Each step ships on its own and keeps the offline mode working.
 5. **Team verification:** edit own side, Submit, host Confirm, hidden-until-submitted.
 6. **Clear times** (host entry, team view) and the networked archive.
 
+### 12.1 Testing ✅
+
+Automated tests (layers 1–3) plus a manual rehearsal (layer 4), from cheapest to most realistic:
+
+1. **Pure logic, no Firebase (Vitest, as today).** The authority's checks (role, turn, legality, freshness) and the per-role filtering are plain functions, tested like the reducer. Tests here cover most bugs, including visibility leaks: e.g. "team B's copy never contains team A's hover or unsubmitted lineup".
+2. **Fake relay, no Firebase (Vitest).** The transport sits behind a small interface (send request, publish copies, subscribe, presence). An in-memory fake runs a console and two team clients in one test to script scenarios: the undo vs. lock-in race, a reconnect, a host disconnect and auto-pause, force submit.
+3. **Firebase Emulator (local and in CI).** `firebase-tools` runs Realtime Database and Auth locally; it needs Java. `@firebase/rules-unit-testing` checks the security rules: a team can't read the other team's path or list parent paths, can't write state, and can only append requests. It runs in GitHub Actions alongside `npm test`.
+4. **Manual rehearsal against a separate dev Firebase project.** On one machine, open the console, broadcast and both team links (use separate browser profiles or a private window per team). Then hold a dress rehearsal with real people in three Discord calls before the first networked event.
+
+Use **two Firebase projects**: `dev` for testing and `prod` for events, so tests never touch real match data.
+
 ## 13. Open questions
 
 **Answered (2026-11-30):**
@@ -364,5 +381,17 @@ Each step ships on its own and keeps the offline mode working.
 - Rules don't change mid-match.
 - Points calculation is out of scope; add an "any level" option.
 - Matches can always be downloaded and uploaded in a compact format.
+
+**Answered (2026-11-30, third pass):**
+- Links identify the team (A/B); the console maps teams to sides after the choice.
+- A host disconnect shows a banner and auto-pauses the clocks.
+- One console per room, by trust; no lock.
+- No deploys during events.
+- The host can force-submit a lineup from the console.
+- The coin flip runs in the host's console.
+- No spectator role; the stream is enough.
+- Character ids are fixed.
+
+- Testing: automated tests alongside a manual rehearsal (§12.1).
 
 **Still open:** none as of 2026-11-30.
