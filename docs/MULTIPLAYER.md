@@ -354,14 +354,16 @@ Each step ships on its own and keeps the offline mode working.
 
 ### 12.1 Testing ✅
 
-Automated tests (layers 1–3) plus a manual rehearsal (layer 4), from cheapest to most realistic:
+Automated tests (layers 1–2) plus a manual rehearsal (layer 3). The automated tests run entirely in code and never touch Firebase.
 
 1. **Pure logic, no Firebase (Vitest, as today).** The authority's checks (role, turn, legality, freshness) and the per-role filtering are plain functions, tested like the reducer. Tests here cover most bugs, including visibility leaks: e.g. "team B's copy never contains team A's hover or unsubmitted lineup".
 2. **Fake relay, no Firebase (Vitest).** The transport sits behind a small interface (send request, publish copies, subscribe, presence). An in-memory fake runs a console and two team clients in one test to script scenarios: the undo vs. lock-in race, a reconnect, a host disconnect and auto-pause, force submit.
-3. **Firebase Emulator (local and in CI).** `firebase-tools` runs Realtime Database and Auth locally; it needs Java. `@firebase/rules-unit-testing` checks the security rules: a team can't read the other team's path or list parent paths, can't write state, and can only append requests. It runs in GitHub Actions alongside `npm test`.
-4. **Manual rehearsal against a separate dev Firebase project.** On one machine, open the console, broadcast and both team links (use separate browser profiles or a private window per team). Then hold a dress rehearsal with real people in three Discord calls before the first networked event.
+3. **Manual rehearsal on the real Firebase project.** Test rooms are separate from real matches and are deleted about 48 hours after their last activity (§4.2.1).
+   - On one machine, open the console, broadcast and both team links (separate browser profiles or a private window per team).
+   - **Check the security rules by hand:** from team A's link, confirm you can't see team B's hover or unsubmitted lineup, and that team A can't act on team B's turn.
+   - Then hold a dress rehearsal with real people in three Discord calls before the first networked event.
 
-Use **two Firebase projects**: `dev` for testing and `prod` for events, so tests never touch real match data.
+There's **one Firebase project** ✅ and no Firebase Emulator ✅; the security rules are covered by the manual check above.
 
 ## 13. Open questions
 
@@ -392,6 +394,6 @@ Use **two Firebase projects**: `dev` for testing and `prod` for events, so tests
 - No spectator role; the stream is enough.
 - Character ids are fixed.
 
-- Testing: automated tests alongside a manual rehearsal (§12.1).
+- Testing: automated tests in code alongside a manual rehearsal (§12.1). One Firebase project, no Emulator.
 
 **Still open:** none as of 2026-11-30.
