@@ -101,8 +101,8 @@ Requirements: free, very easy to set up, realtime push, presence (for connection
 
 | Service | Free tier (verify before building) | Setup | Presence / server time | Fit |
 |---|---|---|---|---|
-| **Firebase Realtime Database** (Spark plan) | No card; about 100 simultaneous connections, 1 GB stored, 10 GB/month transfer. Doesn't pause when idle | Create a project, enable Realtime Database and anonymous sign-in, paste the config into the app. No backend code | Built in: `.info/connected` + `onDisconnect` for presence, `.info/serverTimeOffset` for clock sync | **Chosen ✅ (2026-11-30).** Covers every requirement out of the box; our usage is tiny |
-| Supabase Realtime | Free, but projects **pause after about a week of inactivity**. Restoring from the dashboard takes minutes, and a long-paused project may not be restorable | Easy (channels + presence) | Presence yes; server time needs a query | The main non-Google alternative. Considered, and set aside for the pre-match restore chore |
+| **Firebase Realtime Database** (Spark plan) | No card. 100 simultaneous connections (hard cap, can't be raised on Spark), 1 GB stored, 360 MB/day (~10 GB/month) downloaded. **Never pauses** | Create a project, enable Realtime Database and anonymous sign-in, paste the config into the app. No backend code | Built in: `.info/connected` + `onDisconnect` for presence, `.info/serverTimeOffset` for clock sync | **Chosen ✅ (2026-11-30).** Covers every requirement out of the box; our usage is tiny |
+| Supabase (Realtime + Postgres) | No card. 200 peak realtime connections, 2M messages/month, 100 messages/s, 500 MB database, 5 GB egress, 2 active projects. Projects **pause after a week without "sufficient user database activity"**; restoring takes minutes, and a long-paused project may not be restorable | Easy (channels + presence) | Presence yes; server time needs a query | The main non-Google alternative. Considered, and set aside for the pause. Keep-alive pings (e.g. from a scheduled GitHub Action) are a common workaround, but Supabase doesn't promise they count, and reports are mixed |
 | Ably / Pusher | Free tiers with message caps (ample for us) | Easy, but protecting team channels needs a token endpoint, i.e. some server code | Presence yes | Fine, but more setup than Firebase for no gain |
 | Cloudflare Durable Objects (PartyKit/PartyServer) | The Workers free plan includes Durable Objects | Account + CLI + deploy a Worker | The server is the clock; presence is code we write | **Option B**, if we outgrow A |
 | Peer-to-peer (PeerJS, Trystero) | Free | Easy | No | Rejected: fragile across home networks and school Wi-Fi, and it relies on public signalling servers |
@@ -125,13 +125,17 @@ rooms/{roomId}/
 
 ### 4.2.1 Firebase setup and data handling
 
-- **Ownership:** create the project under a **shared club Google account**, not a personal one, so access survives changes of organizers.
+- **Ownership ✅:** the project starts under the developer's own Google account. To hand it over later: in Firebase console → Project settings → **Users and permissions**, add the new account as **Owner**; once they've accepted, remove the old owner. A project must always have at least one Owner. With no billing account attached, there's nothing else to move. Optionally add a second organizer as Owner early, so access doesn't depend on one person.
 - **Plan:** stay on the free Spark plan with **no billing account**, so it can never charge anyone.
 - **Analytics:** **decline Google Analytics** when Firebase offers it during project creation. The tool doesn't need it.
-- **Location:** choose the Realtime Database location at creation (US, Belgium or Singapore); it can't be moved later. Check whether the club or UofT has rules for student data on outside services.
+- **Location ✅: US** (`us-central1`). It's chosen at creation and can't be moved later.
+- **No student data ✅:** the tool stores no UofT student data (no names, student numbers or school emails), so school data rules don't apply.
 - **Minimal data:** store Discord handles, not real names, and no emails or contact details. Players never create accounts; anonymous sign-in only identifies browsers.
 - **Tell players:** the event rules or Discord announcement should say that match data (handles, picks, lineups, clear times) is stored in Firebase to run matches and keep history, and how to ask for removal.
-- **Retention:** decide how long rooms and archived matches are kept (§10), and delete the rest.
+- **Retention ✅:**
+  - **Live room data** (role keys, requests, per-role copies, presence) is deleted when the host archives the match, or about 48 hours after the room's last activity, whichever comes first.
+  - **Archived matches have no time limit.** Storage isn't a constraint (about 5 KB per match). The announcement says records are kept and how to ask for removal; a removal request can be met by blanking the player's handle and keeping the draft.
+  - **End-of-season export:** the free plan has no automatic backups, so the host downloads the season's matches (§10) as the durable copy.
 - **Config:** the Firebase config in the app's code is public by design; the security rules and per-match secret keys do the protecting.
 
 ### 4.3 Offline fallback ✅
@@ -145,7 +149,8 @@ Three levels of information:
 | Level | Examples | Who sees it |
 |---|---|---|
 | **Public** | Locked-in picks and bans, clocks, the current step, confirmed lineups, clear times | Everyone |
-| **Team-private** | A team's hover; a team's verification lineup before it's submitted | That team and the host (console and broadcast). The opposing team only if the match setting allows (below) |
+| **Team-private** | A team's hover | That team and the host (console and broadcast). The opposing team only if the match setting allows (§5.1) |
+| **Team-only** | A team's verification lineup before it's submitted, when the lineup setting is "On submit" | That team only: **not** the opposing team, the console or the broadcast (§5.2) |
 | **Host-only** | Role keys, the audit log, server/connection details | Console |
 
 The server sends each role **its own filtered copy** of the match. A team client never receives the other team's private data, so it can't be read from the browser's dev tools either.
@@ -165,12 +170,12 @@ The server sends each role **its own filtered copy** of the match. A team client
 ### 5.2 Verification lineups ✅
 
 - Each team edits its own side, then **Submits**. The host **Confirms**, as now, or sends a lineup back by un-submitting it.
-- The opposing team's view of a lineup is set per match:
-  - **Hidden until submitted** (🟡 default): a team sees the other team's lineup only after that team submits.
-  - **Open:** both teams watch each other's lineups being entered, as on today's single board.
-
-  It's a **draft setting at match creation**.
-- The **broadcast** shows lineups as they're entered, the same way it shows hovers 🟡 (❓ §13.2). Only the opposing team's client is restricted.
+- Lineup visibility is a **draft setting at match creation** ✅. Unlike hover, it applies to **everyone except the team itself**: the opposing team, the host's console and the broadcast.
+  - **On submit** (✅ default): a team's lineup is hidden from everyone until **that team** submits it, then revealed to all at once. It doesn't wait for both teams. This keeps the surprise, which matters most when a flex pick could go in either chamber.
+  - **Live:** everyone watches the lineup being entered, as on today's single board.
+- In "On submit" mode the host can't see or edit a team's lineup before it's submitted. After submission the host can edit or un-submit it as usual; un-submitting hides it again until the team resubmits.
+- **Trust note:** in Option A the host's console is the authority, so a team's unsubmitted edits pass through the host's browser. The console doesn't display them, but they're not cryptographically hidden from the host. The host is trusted, so this is acceptable; Option B would keep them on the server.
+- Local (offline) mode has a single board, so this setting doesn't apply there.
 - Any edit after Submit, by the team or by the host, un-submits that team, the same way edits un-confirm today.
 
 ### 5.3 New settings
@@ -180,9 +185,9 @@ interface MatchSettings {
   // …existing…
   visibility: {
     /** Can the opposing team see a team's hover? (The team itself, console and broadcast always do.) */
-    hoverToEnemy: 'hidden' | 'visible';             // 🟡 'hidden'
-    /** When can the opposing team see a team's verification lineup? */
-    lineupToEnemy: 'afterSubmit' | 'open';          // 🟡 'afterSubmit'
+    hoverToEnemy: 'hidden' | 'visible';             // ✅ default 'hidden'
+    /** When can anyone other than the team itself (enemy, console, broadcast) see its verification lineup? */
+    lineupVisibility: 'onSubmit' | 'live';          // ✅ default 'onSubmit' (per team, not both)
   };
 }
 ```
@@ -283,11 +288,11 @@ interface MatchDocument {
 | `flipCoin` | ✅ | — | Server-side random |
 | `chooseSide` | ✅ override | ✅ coin-flip winner only | |
 | `prepToggle/Reset/Skip`, `clockAdjust`, `pause/resume` | ✅ | — | |
-| `swapPicks`, `swapChamberPlayers`, `setLoadout` | ✅ either side | ✅ own side, until host confirms | |
+| `swapPicks`, `swapChamberPlayers`, `setLoadout` | ✅ either side (in "On submit" mode, only after that team submits) | ✅ own side, until host confirms | |
 | `submitLineup` / `unsubmitLineup` | ✅ | ✅ own side | |
 | `confirmTeam`, `lockLineups` | ✅ | — | Teams never confirm |
 | `setClearTime` (later) | ✅ | — | |
-| `updateSettings`, `updateRuleset` | ✅ before the draft starts | — | Frozen once the draft starts; changes after that need an explicit host action and are logged |
+| `updateSettings`, `updateRuleset` | ✅ before the draft starts | — | Frozen once the draft starts ✅. Rules never change mid-match: the app and ruleset are updated before tournament matches, so there's no mid-match override |
 
 ## 10. Match archive (separate from networking) ✅
 
@@ -296,6 +301,10 @@ Storing finished matches to view later is useful **with or without** networking:
 - **Local first:** export and import a `MatchDocument` as a JSON file, and keep an archive list in the browser. This replaces the sheet's Draft History tab.
 - **Networked:** rooms persist their documents. The console lists past matches, and a read-only link opens any of them, with the draft replay.
 - The audit log makes the archive complete: the order, timestamps and overrides are all there.
+- **Download and upload at will ✅**, whatever the retention policy. The download is a **compact format** the app can read back:
+  - It stores only the inputs: the settings, the ruleset (or a preset's id and version, if it's an unmodified preset), the coin flip and sides, the clear times, and the action log with who sent each action and when.
+  - Everything else (the board, clocks, recap) is rebuilt by replaying the log through the reducer, so it isn't stored.
+  - It's plain JSON with no hovers, connection data or role keys.
 
 ## 11. Rules as data: what is and isn't configurable
 
@@ -312,8 +321,9 @@ Supporting other tournaments relies on the same match format, so it's planned to
 1. **Character costs and points are in `data/characters.json`, not the ruleset.** So are `bannable`, `maxPerTeam` and the allowed constellations. A new cost sheet means editing shared data, and archived matches would show the new costs.
 2. **What each step kind means is code:** ban, pick, joker and extra. That includes joker bans blocking only the opponent and deny-bans being allowed.
 3. **No mirror picks:** a character can be picked once per match across both teams.
-4. **Bonus bans** go to one team, before the snake, from a points difference the host enters by hand. The sheet's level bonus (+5 at level 95, +10 at 100) isn't implemented.
-5. **Structure:** exactly two teams, sides from a coin flip, the chess clock, the 2-chamber mirrored board, and the 8-column recap.
+4. **Bonus bans** go to one team, before the snake, from the points the host enters for each player. **Calculating points is out of scope ✅:** the host is responsible for entering correct per-player points at setup, so the sheet's level bonus (+5 at level 95, +10 at 100) won't be implemented.
+5. **Levels** are a fixed list in the ruleset (`[80, 90, 95, 100]`, display only). **To do ✅:** add an option allowing any level (1–100), not just 80 and up.
+6. **Structure:** exactly two teams, sides from a coin flip, the chess clock, the 2-chamber mirrored board, and the 8-column recap.
 
 **Plan:**
 - **Split game facts from tournament rules.** `characters.json` keeps the facts: element, rarity, weapon type and art. The ruleset gains a per-character table of costs, points, allowed constellations, `bannable` and `maxPerTeam`, plus weapon pools. Each match then carries everything it was played under.
@@ -347,6 +357,12 @@ Each step ships on its own and keeps the offline mode working.
 - Start with Option A: the host's console is the authority, over a hosted relay (§4.1).
 - The relay is **Firebase Realtime Database** (§4.2).
 
-**Still open:**
-1. **Firebase project owner:** which club Google account owns the project, and where the database is located (§4.2.1).
-2. **Lineups on the broadcast before submission:** shown live (🟡 default), or held back until both teams submit, to make a reveal moment for viewers?
+**Answered (2026-11-30, second pass):**
+- Firebase owner: the developer's own account to start, transferable later. Location: US. No UofT student data is stored.
+- Lineup visibility is a match setting that applies to everyone but the team itself (enemy, host, broadcast): live, or on submit (default; per team, not both).
+- Retention: live room data is deleted after the match; archived matches are kept with no time limit, with removal on request and an end-of-season export.
+- Rules don't change mid-match.
+- Points calculation is out of scope; add an "any level" option.
+- Matches can always be downloaded and uploaded in a compact format.
+
+**Still open:** none as of 2026-11-30.
