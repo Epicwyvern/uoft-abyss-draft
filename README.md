@@ -2,11 +2,34 @@
 
 UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match. The host shares their screen over Discord and drives the interface while both teams call out their picks and bans.
 
-The tournament flow has five steps: **draft creation**, **draft**, **character verification**, **clear times**, and **winner announcement**. Version **0.1.1** covers the first two. Verification, clear times, and the winner screen are planned, not built.
+The tournament flow has five steps: **draft creation**, **draft**, **character verification**, **clear times**, and **winner announcement**. Version **0.1.2** covers the first three. Clear times and the winner screen are planned.
 
 **Live:** [epicwyvern.github.io/uoft-abyss-draft](https://epicwyvern.github.io/uoft-abyss-draft/)
 
 This is a host-side tool, not a networked client. Players don't connect to it, and every match is stored only in the host's browser.
+
+## What's new in 0.1.2
+
+Released November 30, 2026.
+
+- **Character verification:** after the draft, both teams' lineups are on one board, with Team 2 mirrored so the inner chambers line up. Each team's 8 picks are split into Chamber 1 and Chamber 2, four each. Drag a card onto another to swap them (or ⇄ then ⇄); the loadout moves with the character. A ⇄ in the Chamber 1 header swaps which player takes which chamber.
+- **On-card edits:** level (80/90/95/100), constellation (forbidden ones struck through; a red `C?` until set when it changes the cost), and Traveler's element.
+- **Weapon Select and Artifact Select:** calculator-style modals with search.
+  - Weapon Select lists only the character's weapon type, with a cost tag on each weapon, rarity filters and R1–R5.
+  - Artifacts are optional, as a 4-piece or 2 + 2.
+- **Live costs:**
+  - each card shows `character + weapon`
+  - each chamber is checked against 6, and each team against 8
+  - Exaiphanes Blade is free for everyone
+  - anything over a cap turns red
+
+  **Confirm** stays disabled while a team is over a cap or missing a constellation or weapon, and the reason is shown next to it. **Lock lineups** freezes both boards once both teams confirm.
+- **Draft recap:** each team's bans and picks in draft order, under the board. It replays the draft step by step on a loop, until stopped. Hovering a pick highlights its card on the board.
+- **Back to draft:** returning to the draft keeps the lineups. Only a pick that changed starts fresh.
+- **Rules as data:** caps, weapon costs, cost exceptions and levels are in the ruleset and editable under *Advanced: tournament rules*. Saved matches and rulesets from 0.1.1 still load.
+- **Data:** all 243 real weapons (3★–5★, cosmetic skins excluded), 59 artifact sets, and each character's weapon type, from Yatta.
+- **Element icons:** the coloured element dots are now the game's element icons, on the draft grid and on the verification cards.
+- **Image resilience:** a failed image is retried once after 3 seconds before falling back to its name.
 
 ## What's new in 0.1.1
 
@@ -48,11 +71,29 @@ The earlier **0.1.0** stage was discovery: studying the tournament rules and Exc
 1. The bonus team makes its bonus bans first: all joker bans, then all extra bans.
 2. The 20-step snake follows: T1 ban, T2 ban, six picks, T2 ban, T1 ban, then eight more picks. Each team ends with 2 bans and 8 picks.
 3. For each step, the host selects the character a player names (click, or type and press Enter) and locks it in.
-4. When all steps are filled, the screen shows **Draft complete**. *Continue to Verification* is a placeholder until verification exists.
+4. When all steps are filled, the screen shows **Draft complete**. Choose **Continue to Verification**.
+
+### Character verification
+
+Both teams are on one board. Team 1 is on the left, Team 2 is on the right and mirrored, so the inner chambers line up.
+
+1. Each team's 8 picks start in **Chamber 1** (picks 1–4) and **Chamber 2** (picks 5–8). Drag a card onto another card to swap them, or click ⇄ on one card and then ⇄ on another. The weapon, constellation, level and artifacts move with the character. The ⇄ in the Chamber 1 header swaps which player takes which chamber.
+2. On each card, click the **level** badge (80/90/95/100) or the **constellation** badge. Constellations that cost differently start as a red `C?`, and constellations that aren't permitted are struck through. Click Traveler's element dot to change its element (Cryo by default).
+3. Click the weapon tile to open **Weapon Select**. It lists only the character's weapon type, with a cost tag on each weapon, rarity filters, R1–R5 and search. Click the artifact tile to open **Artifact Select**, which offers 4-piece or 2 + 2 and is optional.
+4. Costs update live:
+   - each card shows its own cost (`character + weapon`)
+   - each chamber has a chip against 6
+   - each team has a total against 8
+   - anything over a cap turns red
+
+   **Confirm Team N** stays disabled while the team is over a cap or missing a constellation or weapon, and the reason is shown next to it.
+5. When both teams are confirmed, **Lock lineups** freezes the board. **Unlock** reopens it. *Continue to Clear Times* is a placeholder until that phase exists.
+6. The **draft recap** underneath shows each team's bans and picks in draft order. It replays the draft step by step, looping with a 5-second hold, until stopped. Hovering a pick highlights its card on the board.
+
+**Back to draft** keeps the lineups. If a pick is undone and changed, only that character's loadout starts fresh.
 
 ### Planned
 
-- **Character verification:** assign each team's picks to its two halves, record constellations, weapons and refinements, and check cost caps (8 per team, 6 per half). The Traveler element is chosen here (Cryo by default).
 - **Clear times:** six chamber times per team, resets, and the 10-second penalty for each reset beyond three.
 - **Winner announcement:** a side-by-side breakdown and the result.
 
@@ -66,8 +107,9 @@ The earlier **0.1.0** stage was discovery: studying the tournament rules and Exc
 
 ## Data and assets
 
-- **[data/characters.json](data/characters.json):** 123 characters with element, rarity, cost and points per constellation (including disallowed constellations), ban and pick limits, and their Enka IDs and image names. It was extracted from the tournament's cost and point sheets and matched against Enka's character data.
-- **[data/weapons.json](data/weapons.json):** the 76 five-star weapons, each marked standard (the 10 standard-banner weapons) or exclusive. It's prepared for verification. Refinement doesn't affect cost.
+- **[data/characters.json](data/characters.json):** 123 characters with element, rarity, weapon type, cost and points per constellation (including disallowed constellations), ban and pick limits, and their Enka IDs and image names. It was extracted from the tournament's cost and point sheets and matched against Enka's character data.
+- **[data/weapons.json](data/weapons.json):** all 243 real 3★–5★ weapons from Yatta. Each 5★ is marked standard (the 10 standard-banner weapons) or exclusive. Cosmetic weapon skins are excluded by Yatta's `isWeaponSkin` flag. Costs live in the ruleset, and refinement doesn't affect cost.
+- **[data/artifacts.json](data/artifacts.json):** the 59 artifact sets that can be worn as a 4-piece or 2 + 2. The circlet-only "Prayers" sets are excluded.
 - **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only image stored in the repository is a custom Lumine-and-Aether tall banner, which Enka doesn't have.
 
 Source research (Enka, Ambr/Yatta, and why genshin.dev and others weren't used) is in [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md).
@@ -108,13 +150,15 @@ npm run typecheck
 npm test
 ```
 
-The 50 unit tests cover:
+The 69 unit tests cover:
 - the 7.2a pick/ban order and per-team slot counts
 - bonus ban order and tier boundaries (including exactly 50 and 179/180)
 - availability: picked and banned characters, Traveler ×2, extra bans for both teams, joker bans for the opponent only, deny-bans
 - the coin flip and side choice
 - prep and chess clock behaviour (switching, pausing, adjusting, freezing at 0)
 - undo, reset, and automatic bonus bans from points
+- verification costs against the sheet's real match (Team 1 5 + 3 = 8, Team 2 3 + 3 = 6), chamber and team caps, weapon cost rules (Exaiphanes Blade free for everyone), Traveler in both chambers, missing or forbidden constellations, wrong weapon types, swaps, confirm and lock, and returning to the draft
+- the data files: 243 weapons, no skins, and a usable weapon for every character
 
 They check the rules engine, not the visual layout. The 0.1.1 flow was also walked through end to end in a real Chrome window: setup, coin flip, prep, and a partial draft with image loading, undo, and refresh.
 
@@ -131,7 +175,7 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 
 ## Remaining work
 
-- Character verification, clear times, and winner announcement (the rest of the five-step flow).
+- Clear times and winner announcement (the rest of the five-step flow).
 - A visual design pass using the typeface, UI, and asset references (side busts, character cards, banner art).
 - Saved ruleset presets, instead of JSON export and import only.
 - Match export for records, to replace the spreadsheet's Draft History tab.

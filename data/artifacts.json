@@ -1,0 +1,364 @@
+{
+ "_source": "Yatta /api/v2/en/reliquary (2026-11-30)",
+ "_notes": [
+  "The 4 \"Prayers for ...\" circlet-only sets are excluded",
+  "assetName is Yatta's icon (usually the flower). Never build it from the id: some sets have no flower",
+  "Icon URL: https://enka.network/ui/<assetName>.png"
+ ],
+ "artifacts": [
+  {
+   "id": 15048,
+   "name": "Heart of the Furnace",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15048_4"
+  },
+  {
+   "id": 15047,
+   "name": "Scarlet Proof",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15047_4"
+  },
+  {
+   "id": 15046,
+   "name": "Disenchantment in Deep Shadow",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15046_4"
+  },
+  {
+   "id": 15045,
+   "name": "Celestial Gift",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15045_4"
+  },
+  {
+   "id": 15044,
+   "name": "A Day Carved From Rising Winds",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15044_4"
+  },
+  {
+   "id": 15043,
+   "name": "Aubade of Morningstar and Moon",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15043_4"
+  },
+  {
+   "id": 15042,
+   "name": "Silken Moon's Serenade",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15042_4"
+  },
+  {
+   "id": 15041,
+   "name": "Night of the Sky's Unveiling",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15041_4"
+  },
+  {
+   "id": 15040,
+   "name": "Finale of the Deep Galleries",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15040_4"
+  },
+  {
+   "id": 15039,
+   "name": "Long Night's Oath",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15039_4"
+  },
+  {
+   "id": 15038,
+   "name": "Obsidian Codex",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15038_4"
+  },
+  {
+   "id": 15037,
+   "name": "Scroll of the Hero of Cinder City",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15037_4"
+  },
+  {
+   "id": 15036,
+   "name": "Unfinished Reverie",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15036_4"
+  },
+  {
+   "id": 15035,
+   "name": "Fragment of Harmonic Whimsy",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15035_4"
+  },
+  {
+   "id": 15034,
+   "name": "Nighttime Whispers in the Echoing Woods",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15034_4"
+  },
+  {
+   "id": 15033,
+   "name": "Song of Days Past",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15033_4"
+  },
+  {
+   "id": 15032,
+   "name": "Golden Troupe",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15032_4"
+  },
+  {
+   "id": 15031,
+   "name": "Marechaussee Hunter",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15031_4"
+  },
+  {
+   "id": 15030,
+   "name": "Vourukasha's Glow",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15030_4"
+  },
+  {
+   "id": 15029,
+   "name": "Nymph's Dream",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15029_4"
+  },
+  {
+   "id": 15028,
+   "name": "Flower of Paradise Lost",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15028_4"
+  },
+  {
+   "id": 15027,
+   "name": "Desert Pavilion Chronicle",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15027_4"
+  },
+  {
+   "id": 15026,
+   "name": "Gilded Dreams",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15026_4"
+  },
+  {
+   "id": 15025,
+   "name": "Deepwood Memories",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15025_4"
+  },
+  {
+   "id": 15024,
+   "name": "Echoes of an Offering",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15024_4"
+  },
+  {
+   "id": 15023,
+   "name": "Vermillion Hereafter",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15023_4"
+  },
+  {
+   "id": 15022,
+   "name": "Ocean-Hued Clam",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15022_4"
+  },
+  {
+   "id": 15021,
+   "name": "Husk of Opulent Dreams",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15021_4"
+  },
+  {
+   "id": 15020,
+   "name": "Emblem of Severed Fate",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15020_4"
+  },
+  {
+   "id": 15019,
+   "name": "Shimenawa's Reminiscence",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15019_4"
+  },
+  {
+   "id": 15018,
+   "name": "Pale Flame",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15018_4"
+  },
+  {
+   "id": 15017,
+   "name": "Tenacity of the Millelith",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15017_4"
+  },
+  {
+   "id": 15016,
+   "name": "Heart of Depth",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15016_4"
+  },
+  {
+   "id": 15015,
+   "name": "Retracing Bolide",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15015_4"
+  },
+  {
+   "id": 15014,
+   "name": "Archaic Petra",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15014_4"
+  },
+  {
+   "id": 15008,
+   "name": "Bloodstained Chivalry",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15008_4"
+  },
+  {
+   "id": 15007,
+   "name": "Noblesse Oblige",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15007_4"
+  },
+  {
+   "id": 15006,
+   "name": "Crimson Witch of Flames",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15006_4"
+  },
+  {
+   "id": 15005,
+   "name": "Thundering Fury",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15005_4"
+  },
+  {
+   "id": 15003,
+   "name": "Wanderer's Troupe",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15003_4"
+  },
+  {
+   "id": 15002,
+   "name": "Viridescent Venerer",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15002_4"
+  },
+  {
+   "id": 15001,
+   "name": "Gladiator's Finale",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_15001_4"
+  },
+  {
+   "id": 14004,
+   "name": "Maiden Beloved",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_14004_4"
+  },
+  {
+   "id": 14003,
+   "name": "Lavawalker",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_14003_4"
+  },
+  {
+   "id": 14002,
+   "name": "Thundersoother",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_14002_4"
+  },
+  {
+   "id": 14001,
+   "name": "Blizzard Strayer",
+   "maxRarity": 5,
+   "assetName": "UI_RelicIcon_14001_4"
+  },
+  {
+   "id": 10012,
+   "name": "Scholar",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10012_4"
+  },
+  {
+   "id": 10009,
+   "name": "The Exile",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10009_4"
+  },
+  {
+   "id": 10008,
+   "name": "Gambler",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10008_4"
+  },
+  {
+   "id": 10007,
+   "name": "Instructor",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10007_4"
+  },
+  {
+   "id": 10006,
+   "name": "Martial Artist",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10006_4"
+  },
+  {
+   "id": 10005,
+   "name": "Berserker",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10005_4"
+  },
+  {
+   "id": 10004,
+   "name": "Tiny Miracle",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10004_4"
+  },
+  {
+   "id": 10003,
+   "name": "Defender's Will",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10003_4"
+  },
+  {
+   "id": 10002,
+   "name": "Brave Heart",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10002_4"
+  },
+  {
+   "id": 10001,
+   "name": "Resolution of Sojourner",
+   "maxRarity": 4,
+   "assetName": "UI_RelicIcon_10001_4"
+  },
+  {
+   "id": 10013,
+   "name": "Traveling Doctor",
+   "maxRarity": 3,
+   "assetName": "UI_RelicIcon_10013_4"
+  },
+  {
+   "id": 10011,
+   "name": "Lucky Dog",
+   "maxRarity": 3,
+   "assetName": "UI_RelicIcon_10011_4"
+  },
+  {
+   "id": 10010,
+   "name": "Adventurer",
+   "maxRarity": 3,
+   "assetName": "UI_RelicIcon_10010_4"
+  }
+ ]
+}

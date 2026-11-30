@@ -8,7 +8,8 @@
   "Images are hotlinked: https://enka.network/ui/<prefix><assetName>.png. Prefixes: UI_AvatarIcon_Side_ (side bust), UI_AvatarIcon_ (card face), UI_Gacha_AvatarImg_ (splash), UI_Gacha_AvatarIcon_ (tall card)",
   "assetNames is a list for every character (uniform). Usually 1 entry; Traveler has 2 (PlayerGirl = Lumine, PlayerBoy = Aether) so both twins can be shown",
   "assetOverrides maps an asset kind to a local file that replaces the Enka image (used for the custom Traveler tall banner, which Enka does not have)",
-  "Traveler, EMC, Traveler 1 and Traveler 2 from the sheet are merged into one Traveler entry: unbannable, max 2 per team, element defaults to Cryo and is changed per pick in verification"
+  "Traveler, EMC, Traveler 1 and Traveler 2 from the sheet are merged into one Traveler entry: unbannable, max 2 per team, element defaults to Cryo and is changed per pick in verification",
+  "weaponType from Yatta /api/v2/en/avatar (2026-11-30)"
  ],
  "characters": [
   {
@@ -16,6 +17,7 @@
    "name": "Chasca",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     1,
     2,
@@ -56,6 +58,7 @@
    "name": "Albedo",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -96,6 +99,7 @@
    "name": "Clorinde",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     1,
@@ -136,6 +140,7 @@
    "name": "Alhaitham",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -177,6 +182,7 @@
    "name": "Ayato",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -218,6 +224,7 @@
    "name": "Arlecchino",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     1,
@@ -257,6 +264,7 @@
    "name": "Ayaka",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -298,6 +306,7 @@
    "name": "Jean",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -339,6 +348,7 @@
    "name": "Arataki Itto",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -380,6 +390,7 @@
    "name": "Cyno",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     1,
     1,
@@ -420,6 +431,7 @@
    "name": "Baizhu",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -461,6 +473,7 @@
    "name": "Columbina",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -500,6 +513,7 @@
    "name": "Dehya",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -541,6 +555,7 @@
    "name": "Citlali",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -581,6 +596,7 @@
    "name": "Kazuha",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -622,6 +638,7 @@
    "name": "Chiori",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -662,6 +679,7 @@
    "name": "Flins",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     1,
     2,
@@ -702,6 +720,7 @@
    "name": "Emilie",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     1,
@@ -742,6 +761,7 @@
    "name": "Furina",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     1,
@@ -782,6 +802,7 @@
    "name": "Diluc",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -823,6 +844,7 @@
    "name": "Escoffier",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     1,
     2,
@@ -863,6 +885,7 @@
    "name": "Mizuki",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     1,
@@ -904,6 +927,7 @@
    "name": "Navia",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -945,6 +969,7 @@
    "name": "Ineffa",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     2,
     3,
@@ -984,6 +1009,7 @@
    "name": "Kinich",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     1,
     2,
@@ -1024,6 +1050,7 @@
    "name": "Kokomi",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -1065,6 +1092,7 @@
    "name": "Durin",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     1,
     2,
@@ -1104,6 +1132,7 @@
    "name": "Eula",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -1145,6 +1174,7 @@
    "name": "Varka",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     1,
     2,
@@ -1185,6 +1215,7 @@
    "name": "Linnea",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     2,
     3,
@@ -1225,6 +1256,7 @@
    "name": "Mitya",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -1264,6 +1296,7 @@
    "name": "Lauma",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -1303,6 +1336,7 @@
    "name": "Mona",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -1344,6 +1378,7 @@
    "name": "Hutao",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -1385,6 +1420,7 @@
    "name": "Ganyu",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -1426,6 +1462,7 @@
    "name": "Venti",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     1,
@@ -1466,6 +1503,7 @@
    "name": "Xilonen",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     1,
     1,
@@ -1506,6 +1544,7 @@
    "name": "Keqing",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -1547,6 +1586,7 @@
    "name": "Nahida",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -1588,6 +1628,7 @@
    "name": "Mualani",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -1627,6 +1668,7 @@
    "name": "Klee",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     1,
@@ -1667,6 +1709,7 @@
    "name": "Lohen",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     1,
     2,
@@ -1707,6 +1750,7 @@
    "name": "Vesna",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     1,
     2,
@@ -1747,6 +1791,7 @@
    "name": "Zhongli",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -1788,6 +1833,7 @@
    "name": "Raiden Shogun",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -1829,6 +1875,7 @@
    "name": "Nefer",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -1869,6 +1916,7 @@
    "name": "Neuvillette",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     1,
@@ -1909,6 +1957,7 @@
    "name": "Lyney",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     1,
@@ -1949,6 +1998,7 @@
    "name": "Odette",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     2,
     3,
@@ -1988,6 +2038,7 @@
    "name": "Wanderer",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -2029,6 +2080,7 @@
    "name": "Zibai",
    "element": "Geo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     1,
     2,
@@ -2069,6 +2121,7 @@
    "name": "Varesa",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     1,
@@ -2109,6 +2162,7 @@
    "name": "Tighnari",
    "element": "Dendro",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2150,6 +2204,7 @@
    "name": "Nilou",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -2191,6 +2246,7 @@
    "name": "Mavuika",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     1,
     2,
@@ -2230,6 +2286,7 @@
    "name": "Qiqi",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -2271,6 +2328,7 @@
    "name": "Xianyun",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -2311,6 +2369,7 @@
    "name": "Gorou",
    "element": "Geo",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2352,6 +2411,7 @@
    "name": "Yae Miko",
    "element": "Electro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -2392,6 +2452,7 @@
    "name": "Collei",
    "element": "Dendro",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2433,6 +2494,7 @@
    "name": "Sigewinne",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2474,6 +2536,7 @@
    "name": "Nicole",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -2513,6 +2576,7 @@
    "name": "Sandrone",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Claymore",
    "costByCons": [
     1,
     2,
@@ -2553,6 +2617,7 @@
    "name": "Xiao",
    "element": "Anemo",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -2594,6 +2659,7 @@
    "name": "Illuga",
    "element": "Geo",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -2635,6 +2701,7 @@
    "name": "Alyosha",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -2676,6 +2743,7 @@
    "name": "Kaveh",
    "element": "Dendro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -2717,6 +2785,7 @@
    "name": "Tartaglia",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2758,6 +2827,7 @@
    "name": "Yoimiya",
    "element": "Pyro",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2799,6 +2869,7 @@
    "name": "Shenhe",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -2840,6 +2911,7 @@
    "name": "Faruzan",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -2881,6 +2953,7 @@
    "name": "Kachina",
    "element": "Geo",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -2922,6 +2995,7 @@
    "name": "Beidou",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -2963,6 +3037,7 @@
    "name": "Kirara",
    "element": "Dendro",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -3004,6 +3079,7 @@
    "name": "Vodyanitsa",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -3043,6 +3119,7 @@
    "name": "Amber",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -3084,6 +3161,7 @@
    "name": "Skirk",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     1,
     2,
@@ -3123,6 +3201,7 @@
    "name": "Ifa",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -3164,6 +3243,7 @@
    "name": "Ningguang",
    "element": "Geo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -3205,6 +3285,7 @@
    "name": "Dori",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -3246,6 +3327,7 @@
    "name": "Traveler",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -3290,6 +3372,7 @@
    "name": "Yelan",
    "element": "Hydro",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     1,
@@ -3330,6 +3413,7 @@
    "name": "Bennett",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -3371,6 +3455,7 @@
    "name": "Wriothesley",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Catalyst",
    "costByCons": [
     1,
     2,
@@ -3411,6 +3496,7 @@
    "name": "Jahoda",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -3452,6 +3538,7 @@
    "name": "Noelle",
    "element": "Geo",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -3493,6 +3580,7 @@
    "name": "Fischl",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -3534,6 +3622,7 @@
    "name": "Yaoyao",
    "element": "Dendro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -3575,6 +3664,7 @@
    "name": "Aino",
    "element": "Hydro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -3616,6 +3706,7 @@
    "name": "Chevreuse",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -3657,6 +3748,7 @@
    "name": "Aloy",
    "element": "Cryo",
    "rarity": 5,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -3698,6 +3790,7 @@
    "name": "Lanyan",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -3739,6 +3832,7 @@
    "name": "Yunjin",
    "element": "Geo",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -3780,6 +3874,7 @@
    "name": "Iansan",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -3821,6 +3916,7 @@
    "name": "Barbara",
    "element": "Hydro",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -3862,6 +3958,7 @@
    "name": "Gaming",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -3903,6 +4000,7 @@
    "name": "Charlotte",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -3944,6 +4042,7 @@
    "name": "Lynette",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -3985,6 +4084,7 @@
    "name": "Kujou Sara",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -4026,6 +4126,7 @@
    "name": "Candace",
    "element": "Hydro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -4067,6 +4168,7 @@
    "name": "Thoma",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -4108,6 +4210,7 @@
    "name": "Chongyun",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -4149,6 +4252,7 @@
    "name": "Prune",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -4190,6 +4294,7 @@
    "name": "Kuki",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -4231,6 +4336,7 @@
    "name": "Dahlia",
    "element": "Hydro",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -4272,6 +4378,7 @@
    "name": "Xiangling",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -4313,6 +4420,7 @@
    "name": "Diona",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -4354,6 +4462,7 @@
    "name": "Sayu",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -4395,6 +4504,7 @@
    "name": "Lisa",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -4436,6 +4546,7 @@
    "name": "Xingqiu",
    "element": "Hydro",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -4477,6 +4588,7 @@
    "name": "Xinyan",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -4518,6 +4630,7 @@
    "name": "Freminet",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -4559,6 +4672,7 @@
    "name": "Heizou",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -4600,6 +4714,7 @@
    "name": "Ororon",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -4641,6 +4756,7 @@
    "name": "Yanfei",
    "element": "Pyro",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -4682,6 +4798,7 @@
    "name": "Kaeya",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -4723,6 +4840,7 @@
    "name": "Sucrose",
    "element": "Anemo",
    "rarity": 4,
+   "weaponType": "Catalyst",
    "costByCons": [
     0,
     0,
@@ -4764,6 +4882,7 @@
    "name": "Razor",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Claymore",
    "costByCons": [
     0,
     0,
@@ -4805,6 +4924,7 @@
    "name": "Layla",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,
@@ -4846,6 +4966,7 @@
    "name": "Sethos",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Bow",
    "costByCons": [
     0,
     0,
@@ -4887,6 +5008,7 @@
    "name": "Mika",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -4928,6 +5050,7 @@
    "name": "Rosaria",
    "element": "Cryo",
    "rarity": 4,
+   "weaponType": "Polearm",
    "costByCons": [
     0,
     0,
@@ -4969,6 +5092,7 @@
    "name": "Valeriy",
    "element": "Electro",
    "rarity": 4,
+   "weaponType": "Sword",
    "costByCons": [
     0,
     0,

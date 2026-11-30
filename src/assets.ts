@@ -1,4 +1,4 @@
-import type { AssetKind, Character } from './data/characters';
+import type { AssetKind, Character, Element } from './data/characters';
 
 /** Single switch for the image host. Yatta mirror: 'https://gi.yatta.moe/assets/UI/' */
 export const ASSET_BASE = 'https://enka.network/ui/';
@@ -54,4 +54,28 @@ export function preloadAll(urls: string[], onProgress: (p: PreloadProgress) => v
   };
   onProgress({ done, total });
   for (let i = 0; i < concurrency; i++) next();
+}
+
+// ---------- element icons ----------
+
+/** Yatta's mirror of the same game files. */
+const YATTA_BASE = 'https://gi.yatta.moe/assets/UI/';
+
+/** The game's internal element names, used in the icon file names. */
+const ELEMENT_FILE: Record<Element, string> = {
+  Pyro: 'Fire',
+  Hydro: 'Water',
+  Anemo: 'Wind',
+  Electro: 'Electric',
+  Dendro: 'Grass',
+  Cryo: 'Ice',
+  Geo: 'Rock',
+};
+
+/**
+ * Element icon URL. All seven come from Yatta's mirror: Enka lacks the Cryo icon
+ * (UI_Buff_Element_Ice is 404), and one source keeps them consistent (checked 2026-11-30).
+ */
+export function elementIconUrl(element: Element): string {
+  return `${YATTA_BASE}UI_Buff_Element_${ELEMENT_FILE[element]}.png`;
 }

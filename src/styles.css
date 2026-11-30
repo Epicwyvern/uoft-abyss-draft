@@ -13,6 +13,12 @@
   --danger: #e0564c;
   --r5: #b9894b;
   --r4: #8a6bbf;
+  --r3: #5a86c4;
+  --r5bg: linear-gradient(160deg, #a8742e, #d9aa48);
+  --r4bg: linear-gradient(160deg, #7b56b5, #a473d6);
+  --r3bg: linear-gradient(160deg, #46699f, #6b97cf);
+  --accent: #f0a23a;
+  --ok: #5fcf7a;
 
   --Pyro: #ef7a35;
   --Hydro: #4cc2f1;
@@ -175,7 +181,7 @@ textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 0.8rem;
 .tile .art { flex: none; width: 100%; height: auto; aspect-ratio: 1; overflow: hidden; }
 .tile .art img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tile-name { background: #ece5d8; color: #3b4255; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile-el { position: absolute; top: 4px; left: 4px; width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.4); }
+.tile-el { position: absolute; top: 3px; left: 3px; width: 1.3rem; height: 1.3rem; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9)); }
 .tile-tag { position: absolute; top: 3px; right: 3px; background: rgba(0, 0, 0, 0.75); color: var(--gold); font-size: 0.6rem; font-weight: 800; padding: 1px 4px; border-radius: 4px; }
 .tile.selected { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); transform: translateY(-2px); }
 .tile.unavailable { filter: grayscale(1) brightness(0.45); cursor: not-allowed; }
@@ -215,6 +221,9 @@ textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 0.8rem;
 /* element colours */
 .el-Pyro { --el: var(--Pyro); } .el-Hydro { --el: var(--Hydro); } .el-Anemo { --el: var(--Anemo); }
 .el-Electro { --el: var(--Electro); } .el-Dendro { --el: var(--Dendro); } .el-Cryo { --el: var(--Cryo); } .el-Geo { --el: var(--Geo); }
-.tile-el, .art-fallback { background: var(--el); }
+.art-fallback, .el-icon-fallback { background: var(--el); }
+/* Element icons from the game; a coloured dot if the image can't load. */
+.el-icon { display: block; object-fit: contain; }
+.el-icon-fallback { border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.4); }
 .el-btn[class*='el-']:not(.active) { border-color: var(--el, var(--line)); }
 [class*='el-border-'] { border-left-width: 1px; }

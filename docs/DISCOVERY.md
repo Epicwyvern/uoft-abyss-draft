@@ -2,9 +2,9 @@
 
 > **Update 2026-11-29:** The draft phase now has its own spec in [DRAFT_PHASE.md](DRAFT_PHASE.md); it supersedes §0–1 below. That includes a new **Phase 0, Draft creation** (settings + coin flip) and the rule that **all rules are configurable data**. Asset/API research is in [ASSET_SOURCES.md](ASSET_SOURCES.md). The bracket is out of scope.
 
-This is a browser app the host runs alone, with no networking. The host drives it while everyone talks on Discord. It replaces `Excel Design/Draft Sheet.xlsx`.
+This is a browser app the host runs alone, with no networking. The host drives it while everyone talks on Discord. It replaces `Documentation/Draft Sheet.xlsx`.
 
-Sources: `Excel Design/7.2a Abyss Tourney Rules.docx`, `Draft Sheet.xlsx` (tabs: Draft, Character, Draft History, Brackets, Players and points), `Cost and Point sheet.xlsx`, `Context/Draft and clear times.PNG`.
+Sources: `Documentation/7.2a Abyss Tourney Rules.docx`, `Draft Sheet.xlsx` (tabs: Draft, Character, Draft History, Brackets, Players and points), `Cost and Point sheet.xlsx`, `Design Reference/Draft and clear times.PNG`.
 
 ---
 

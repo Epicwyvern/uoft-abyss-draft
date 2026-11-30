@@ -1,8 +1,19 @@
-import { cloneRuleset, defaultRuleset, type Ruleset, type Side } from '../config/ruleset';
+import { cloneRuleset, defaultRuleset, withRulesetDefaults, type Ruleset, type Side } from '../config/ruleset';
 import { suggestBonus, type BonusAllocation, type TeamKey } from './bonus';
 import { buildSteps, deriveDraft, tryLockIn, type DraftView, type RulesLookup, type Step } from './draft';
+import {
+  buildVerification,
+  deriveTeam,
+  patchLoadout,
+  swapChamberPlayers,
+  swapPositions,
+  type Catalog,
+  type Loadout,
+  type TeamVerification,
+  type VerificationState,
+} from './verification';
 
-export type Stage = 'settings' | 'coinflip' | 'prep' | 'draft';
+export type Stage = 'settings' | 'coinflip' | 'prep' | 'draft' | 'verification';
 export type Coin = 'heads' | 'tails';
 
 export interface TeamSettings {
@@ -53,6 +64,8 @@ export interface Match {
   clock: ClockState;
   /** Character ids filling steps in order (bonus bans first, then the snake). Undo pops. */
   log: string[];
+  /** Created when leaving the completed draft; kept (and reconciled) if the host goes back. */
+  verification: VerificationState | null;
 }
 
 export function newSettings(): MatchSettings {
@@ -84,6 +97,7 @@ export function newMatch(settings: MatchSettings = newSettings(), ruleset: Rules
     prep: { remainingMs: ruleset.timers.prepSeconds * 1000, since: null },
     clock: freshClock(ruleset),
     log: [],
+    verification: null,
   };
 }
 
@@ -115,6 +129,18 @@ export function matchSteps(match: Match): Step[] {
 
 export function matchDraft(match: Match): DraftView {
   return deriveDraft(matchSteps(match), match.log);
+}
+
+/** Each side's picked character ids, in that team's pick order. */
+export function matchPicks(match: Match): Record<Side, string[]> {
+  const view = matchDraft(match);
+  const of = (side: Side) => view.bySide[side].picks.map((s) => view.filled(s.index)).filter((id): id is string => !!id);
+  return { T1: of('T1'), T2: of('T2') };
+}
+
+/** Saved matches from before a field existed. */
+export function migrateMatch(m: Match): Match {
+  return { ...m, ruleset: withRulesetDefaults(m.ruleset), verification: m.verification ?? null };
 }
 
 // ---------- clocks ----------
@@ -171,16 +197,30 @@ export type Action =
   | { type: 'clockAdjust'; side: Side; deltaMs: number; now: number }
   | { type: 'resetDraft' } // clock comes back paused, so no timestamp is needed
   | { type: 'newMatch'; keepSettings: boolean }
+  | { type: 'startVerification' }
+  | { type: 'backToDraft' }
+  | { type: 'swapPicks'; side: Side; a: number; b: number }
+  | { type: 'swapChamberPlayers'; side: Side }
+  | { type: 'setLoadout'; side: Side; pick: number; patch: Partial<Omit<Loadout, 'characterId'>> }
+  | { type: 'confirmTeam'; side: Side; confirmed: boolean }
+  | { type: 'lockLineups'; locked: boolean }
   | { type: 'load'; match: Match };
 
-export function createReducer(lookup: RulesLookup) {
+export function createReducer(lookup: RulesLookup, catalog: Catalog) {
+  /** Applies a change to one team's lineup unless the lineups are locked. */
+  const editTeam = (match: Match, side: Side, f: (t: TeamVerification) => TeamVerification): Match => {
+    const v = match.verification;
+    if (match.stage !== 'verification' || !v || v.locked) return match;
+    return { ...match, verification: { ...v, teams: { ...v.teams, [side]: f(v.teams[side]) } } };
+  };
+
   return function reducer(match: Match, action: Action): Match {
     switch (action.type) {
       case 'updateSettings':
         return { ...match, settings: withAutoBonus(action.settings, match.ruleset) };
 
       case 'updateRuleset': {
-        const r = cloneRuleset(action.ruleset);
+        const r = withRulesetDefaults(cloneRuleset(action.ruleset));
         // Timers follow the ruleset until the draft begins.
         return {
           ...match,
@@ -228,6 +268,7 @@ export function createReducer(lookup: RulesLookup) {
         const base: Match = {
           ...match,
           log: [],
+          verification: null,
           clock: freshClock(r),
           prep: { remainingMs: r.timers.prepSeconds * 1000, since: null },
         };
@@ -277,13 +318,47 @@ export function createReducer(lookup: RulesLookup) {
       case 'resetDraft':
         // Back to step 1 with full clocks, paused so the host restarts deliberately.
         if (match.stage !== 'draft') return match;
-        return { ...match, log: [], clock: pausedClock(freshClock(match.ruleset)) };
+        return { ...match, log: [], verification: null, clock: pausedClock(freshClock(match.ruleset)) };
 
       case 'newMatch':
         return newMatch(action.keepSettings ? match.settings : newSettings(), match.ruleset);
 
       case 'load':
-        return action.match;
+        return migrateMatch(action.match);
+
+      case 'startVerification': {
+        if (match.stage !== 'draft' || !matchDraft(match).complete) return match;
+        const verification = buildVerification(match.ruleset.verification, matchPicks(match), catalog, match.verification);
+        // The clock already stopped when the last pick locked in.
+        return { ...match, stage: 'verification', verification };
+      }
+
+      case 'backToDraft':
+        if (match.stage !== 'verification' || match.verification?.locked) return match;
+        return { ...match, stage: 'draft' };
+
+      case 'swapPicks':
+        return editTeam(match, action.side, (t) => swapPositions(t, action.a, action.b));
+
+      case 'swapChamberPlayers':
+        return editTeam(match, action.side, swapChamberPlayers);
+
+      case 'setLoadout':
+        return editTeam(match, action.side, (t) => patchLoadout(t, action.pick, action.patch));
+
+      case 'confirmTeam':
+        return editTeam(match, action.side, (t) => {
+          if (!action.confirmed) return { ...t, confirmed: false };
+          const ok = deriveTeam(match.ruleset.verification, t, catalog).canConfirm;
+          return ok ? { ...t, confirmed: true } : t;
+        });
+
+      case 'lockLineups': {
+        const v = match.verification;
+        if (match.stage !== 'verification' || !v) return match;
+        if (action.locked && !(v.teams.T1.confirmed && v.teams.T2.confirmed)) return match;
+        return { ...match, verification: { ...v, locked: action.locked } };
+      }
     }
   };
 }

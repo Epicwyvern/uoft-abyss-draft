@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Side } from '../config/ruleset';
 import { CHARACTERS, CHARACTER_BY_ID, ELEMENTS, type Character, type Element } from '../data/characters';
 import { CharacterArt } from '../components/CharacterArt';
+import { ElementIcon } from '../components/ElementIcon';
 import { unavailableReason, type DraftView, type Step, type StepKind } from '../engine/draft';
 import { clockRemaining, matchDraft, sideOf, type Action, type Match } from '../engine/match';
 import { formatClock, useNow } from '../hooks/useNow';
@@ -104,8 +105,9 @@ export function DraftScreen({ match, dispatch }: Props) {
               <p>
                 {teamName('T1')} vs {teamName('T2')}
               </p>
-              <button className="primary big" disabled title="Phase 2 is not built yet">
-                Continue to Verification →
+              <button className="primary big" onClick={() => dispatch({ type: 'startVerification' })}>
+                {match.verification ? 'Back to Verification →' : 'Continue to Verification →'}
+                {match.verification && <small>Arrangements and loadouts are kept; changed picks start fresh</small>}
               </button>
             </div>
           ) : (
@@ -149,7 +151,7 @@ export function DraftScreen({ match, dispatch }: Props) {
                       onMouseEnter={() => setHovered(c.id)}
                     >
                       <CharacterArt char={c} kind="card" />
-                      <span className={`tile-el el-${c.element}`} />
+                      <ElementIcon element={c.element} className="tile-el" />
                       {jokerBy && <span className="tile-tag">JOKER · {jokerBy === 'T1' ? 'T1' : 'T2'}</span>}
                       {multi && <span className="tile-tag count">{owned}/{c.maxPerTeam}</span>}
                       <span className="tile-name">{c.name}</span>

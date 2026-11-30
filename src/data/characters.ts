@@ -3,6 +3,9 @@ import raw from '../../data/characters.json';
 export const ELEMENTS = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'] as const;
 export type Element = (typeof ELEMENTS)[number];
 
+export const WEAPON_TYPES = ['Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'] as const;
+export type WeaponType = (typeof WEAPON_TYPES)[number];
+
 export type AssetKind = 'sideBust' | 'card' | 'splash' | 'gachaCard';
 
 export interface Character {
@@ -10,6 +13,7 @@ export interface Character {
   name: string;
   element: Element;
   rarity: 4 | 5;
+  weaponType: WeaponType;
   costByCons: (number | null)[];
   pointsByCons: (number | null)[];
   allowedCons: number[];

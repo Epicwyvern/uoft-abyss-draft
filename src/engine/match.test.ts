@@ -14,7 +14,10 @@ import {
 
 const fake: Record<string, CharacterRules> = {};
 for (let i = 0; i < 40; i++) fake[`c${i}`] = { id: `c${i}`, bannable: true, maxPerTeam: 1 };
-const reducer = createReducer((id) => fake[id]);
+const reducer = createReducer((id) => fake[id], {
+  character: (id) => (fake[id] ? { id, name: id, costByCons: [0], weaponType: 'Sword', element: 'Cryo', elementSelectable: false } : undefined),
+  weapon: (id) => (id === 'w' ? { id, name: 'W', type: 'Sword', rarity: 4 } : undefined),
+});
 const run = (m: Match, ...actions: Action[]) => actions.reduce(reducer, m);
 
 function toDraft(opts: { bonusTeam?: 'A' | 'B' | null; joker?: number; extra?: number; prep?: boolean } = {}) {
@@ -169,5 +172,59 @@ describe('lock-in / undo / reset', () => {
     m = { ...m, settings: { ...m.settings, matchLabel: 'Semis' } };
     expect(run(m, { type: 'newMatch', keepSettings: true }).settings.matchLabel).toBe('Semis');
     expect(run(m, { type: 'newMatch', keepSettings: false }).settings.matchLabel).toBe('');
+  });
+});
+
+describe('verification stage', () => {
+  /** A finished draft: 4 bans + 16 picks with distinct fake characters. */
+  function complete() {
+    let m = toDraft();
+    for (let i = 0; i < 20; i++) m = run(m, { type: 'lockIn', characterId: `c${i}`, now: i });
+    return m;
+  }
+  const armAll = (m: Match) =>
+    (['T1', 'T2'] as const).reduce(
+      (acc, side) =>
+        [0, 1, 2, 3, 4, 5, 6, 7].reduce(
+          (a, pick) => run(a, { type: 'setLoadout', side, pick, patch: { weapon: { weaponId: 'w', refinement: 1 } } }),
+          acc,
+        ),
+      m,
+    );
+
+  it('starts only from a complete draft, with picks in team pick order', () => {
+    expect(run(toDraft(), { type: 'startVerification' }).stage).toBe('draft');
+    const m = run(complete(), { type: 'startVerification' });
+    expect(m.stage).toBe('verification');
+    expect(m.clock.runningSide).toBeNull();
+    // snake: T1 picks steps 3, 6, 7, 10, ... (log indices 2, 5, 6, 9, ...)
+    expect(m.verification!.teams.T1.loadouts.map((l) => l.characterId).slice(0, 4)).toEqual(['c2', 'c5', 'c6', 'c9']);
+    expect(m.verification!.teams.T1.order).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it('confirm needs a valid team; locking needs both confirmed and freezes edits', () => {
+    let m = run(complete(), { type: 'startVerification' });
+    m = run(m, { type: 'confirmTeam', side: 'T1', confirmed: true });
+    expect(m.verification!.teams.T1.confirmed).toBe(false); // no weapons yet
+    m = armAll(m);
+    m = run(m, { type: 'confirmTeam', side: 'T1', confirmed: true }, { type: 'lockLineups', locked: true });
+    expect(m.verification!.teams.T1.confirmed).toBe(true);
+    expect(m.verification!.locked).toBe(false);
+    m = run(m, { type: 'confirmTeam', side: 'T2', confirmed: true }, { type: 'lockLineups', locked: true });
+    expect(m.verification!.locked).toBe(true);
+    const locked = run(m, { type: 'swapPicks', side: 'T1', a: 0, b: 7 }, { type: 'backToDraft' });
+    expect(locked).toEqual(m);
+  });
+
+  it('any edit unconfirms; going back to the draft and undoing resets only that pick', () => {
+    let m = armAll(run(complete(), { type: 'startVerification' }));
+    m = run(m, { type: 'confirmTeam', side: 'T2', confirmed: true }, { type: 'swapPicks', side: 'T2', a: 0, b: 5 });
+    expect(m.verification!.teams.T2.confirmed).toBe(false);
+    m = run(m, { type: 'backToDraft' }, { type: 'undo', now: 0 }, { type: 'lockIn', characterId: 'c30', now: 0 });
+    m = run(m, { type: 'startVerification' });
+    const t2 = m.verification!.teams.T2;
+    expect(t2.order[0]).toBe(5); // arrangement kept
+    expect(t2.loadouts[7]).toMatchObject({ characterId: 'c30', weapon: null });
+    expect(t2.loadouts[6]!.weapon).not.toBeNull();
   });
 });

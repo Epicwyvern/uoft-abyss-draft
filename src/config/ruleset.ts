@@ -38,6 +38,28 @@ export interface Ruleset {
     overtime: 'freezeRed';
   };
   playersPerTeam: number;
+  verification: VerificationRules;
+}
+
+/** Phase 2 rules: lineup shape, cost caps and weapon costs. See docs/VERIFICATION_PHASE.md §4. */
+export interface VerificationRules {
+  chambers: number;
+  charactersPerChamber: number;
+  costCapPerChamber: number;
+  costCapPerTeam: number;
+  /** Refinement never changes cost. */
+  weaponCost: {
+    /** 5-star weapons outside the standard banner. */
+    exclusive5: number;
+    standard5: number;
+    /** 4-star and below. */
+    lowerRarity: number;
+  };
+  /** Cost exceptions. No characterId = applies to everyone. Character-specific wins. */
+  weaponCostOverrides: { weaponId: string; characterId?: string; cost: number }[];
+  /** Display only; never affects cost. */
+  levels: number[];
+  defaultLevel: number;
 }
 
 const T1 = 'T1' as const;
@@ -76,8 +98,24 @@ export const defaultRuleset: Ruleset = {
     overtime: 'freezeRed',
   },
   playersPerTeam: 2,
+  verification: {
+    chambers: 2,
+    charactersPerChamber: 4,
+    costCapPerChamber: 6,
+    costCapPerTeam: 8,
+    weaponCost: { exclusive5: 1, standard5: 0, lowerRarity: 0 },
+    // Traveler's signature, free for everyone (every player gets it for free).
+    weaponCostOverrides: [{ weaponId: 'exaiphanes-blade', cost: 0 }],
+    levels: [80, 90, 95, 100],
+    defaultLevel: 90,
+  },
 };
 
 export function cloneRuleset(r: Ruleset): Ruleset {
   return structuredClone(r);
+}
+
+/** Rulesets saved before verification existed get the default verification rules. */
+export function withRulesetDefaults(r: Ruleset): Ruleset {
+  return r.verification ? r : { ...r, verification: structuredClone(defaultRuleset.verification) };
 }

@@ -50,7 +50,7 @@ The internal name often **differs from the display name** (26 of our 122 non-Tra
 
 **Architecture decision:** every character stores `enkaId` and `assetName` explicitly, including the ones whose names match. That keeps the structure uniform with no special-case aliases. The fields are generated from Enka's data, not typed by hand, and `enkaId` lets a script re-check or refresh them after a patch. Deriving names from display names would silently break on irregular cases like the ones above.
 
-## Asset types, mapped to the references in `Context/`
+## Asset types, mapped to the references in `Design Reference/`
 
 | Reference | URL prefix (`https://enka.network/ui/` + prefix + `assetName` + `.png`) | Size | Use |
 |---|---|---|---|
@@ -60,7 +60,7 @@ The internal name often **differs from the display name** (26 of our 122 non-Tra
 | (bonus) | `UI_Gacha_AvatarIcon_` | 320×1024, ~560 KB (**missing for Traveler**) | Lock-in reveal / tall card |
 | Weapons (Phase 2) | `UI_EquipIcon_<Type>_<Name>` (name from Yatta's weapon list) | 512×512 | Verification |
 
-**Traveler:** `assetNames: ['PlayerGirl', 'PlayerBoy']` (Lumine, Aether). Both twins are shown so neither is favoured (see DRAFT_PHASE §6). The art is the same for every element; only the badge changes. Enka has **no tall card** for Traveler, so a custom twin banner (`Context/Traveler Tall Banner.png`) is served locally through `assetOverrides.gachaCard`. It's the only local image.
+**Traveler:** `assetNames: ['PlayerGirl', 'PlayerBoy']` (Lumine, Aether). Both twins are shown so neither is favoured (see DRAFT_PHASE §6). The art is the same for every element; only the badge changes. Enka has **no tall card** for Traveler, so a custom twin banner (`Design Reference/Traveler Tall Banner.png`) is served locally through `assetOverrides.gachaCard`. It's the only local image.
 
 ## Handling in the app
 

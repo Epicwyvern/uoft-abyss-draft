@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { assetUrls } from '../assets';
 import type { AssetKind, Character } from '../data/characters';
+import { useImageRetry } from '../hooks/useImageRetry';
 
 interface Props {
   char: Character;
@@ -8,6 +8,8 @@ interface Props {
   /** Pick one assetName (byTeam Traveler). Omit to show all (split). */
   variant?: number;
   className?: string;
+  /** Lazy by default; pass false for images that are on screen at once. */
+  lazy?: boolean;
 }
 
 /** Diagonal split for characters with several asset names (Lumine | Aether). */
@@ -25,16 +27,13 @@ function splitClip(i: number, n: number): string | undefined {
 }
 
 /**
- * Renders a character image from Enka. Never breaks: any failed image falls back to an
- * element-coloured tile with the name.
+ * Renders a character image from Enka. Never breaks: a failed image is retried once, then
+ * falls back to an element-coloured tile with the name.
  */
-export function CharacterArt({ char, kind, variant, className = '' }: Props) {
+export function CharacterArt({ char, kind, variant, className = '', lazy = true }: Props) {
   const urls = assetUrls(char, kind, variant);
-  // Remember *which* image set failed, so reusing this component for another character retries.
-  const key = urls.join('|');
-  const [failedKey, setFailedKey] = useState<string | null>(null);
-  const failed = failedKey === key;
-  const setFailed = () => setFailedKey(key);
+  // Keyed by *which* image set, so reusing this component for another character starts over.
+  const { attempt, failed, onError } = useImageRetry(urls.join('|'));
 
   if (failed || urls.length === 0) {
     return (
@@ -47,13 +46,13 @@ export function CharacterArt({ char, kind, variant, className = '' }: Props) {
     <div className={`art art-${kind} ${className}`}>
       {urls.map((url, i) => (
         <img
-          key={url}
+          key={`${url}#${attempt}`}
           src={url}
           alt={urls.length > 1 ? '' : char.name}
           draggable={false}
-          loading="lazy"
+          loading={lazy ? 'lazy' : undefined}
           style={{ clipPath: splitClip(i, urls.length) }}
-          onError={setFailed}
+          onError={onError}
         />
       ))}
     </div>

@@ -1,8 +1,9 @@
 {
- "_source": "Ambr/Yatta /api/v2/en/weapon (2026-11-29); standard pool supplied by the user",
+ "_source": "Yatta /api/v2/en/weapon (2026-11-30); standard pool supplied by the user",
  "_notes": [
-  "Only 5-star weapons are listed; 4-star and below are always cost 0 (cost values live in the ruleset, not here)",
-  "pool: standard = the 10 standard-banner 5-stars; exclusive = every other 5-star",
+  "Every real 3-5 star weapon. Skins (isWeaponSkin: true, 26 entries: Morph pairs, Phantasmal Gift, Unbreakable, two Exaiphanes Blade skins) are excluded by that flag, never by name",
+  "pool (5-star only): standard = the 10 standard-banner 5-stars; exclusive = every other 5-star. Costs live in the ruleset, not here",
+  "yattaId grows with release order inside a type and rarity, so it sorts newest first",
   "Icon URL: https://enka.network/ui/<assetName>.png"
  ],
  "weapons": [
@@ -113,6 +114,294 @@
    "pool": "exclusive",
    "yattaId": 15509,
    "assetName": "UI_EquipIcon_Bow_Narukami"
+  },
+  {
+   "id": "alley-hunter",
+   "name": "Alley Hunter",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15410,
+   "assetName": "UI_EquipIcon_Bow_Outlaw"
+  },
+  {
+   "id": "blackcliff-warbow",
+   "name": "Blackcliff Warbow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15408,
+   "assetName": "UI_EquipIcon_Bow_Blackrock"
+  },
+  {
+   "id": "breezeborne-refrain",
+   "name": "Breezeborne Refrain",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15437,
+   "assetName": "UI_EquipIcon_Bow_Windtalker"
+  },
+  {
+   "id": "chain-breaker",
+   "name": "Chain Breaker",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15431,
+   "assetName": "UI_EquipIcon_Bow_Isikhulu"
+  },
+  {
+   "id": "cloudforged",
+   "name": "Cloudforged",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15426,
+   "assetName": "UI_EquipIcon_Bow_Ultimatum"
+  },
+  {
+   "id": "compound-bow",
+   "name": "Compound Bow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15407,
+   "assetName": "UI_EquipIcon_Bow_Exotic"
+  },
+  {
+   "id": "covenant-of-frost-and-snow",
+   "name": "Covenant of Frost and Snow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15436,
+   "assetName": "UI_EquipIcon_Bow_GlintstoneBow"
+  },
+  {
+   "id": "end-of-the-line",
+   "name": "End of the Line",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15418,
+   "assetName": "UI_EquipIcon_Bow_Fin"
+  },
+  {
+   "id": "fading-twilight",
+   "name": "Fading Twilight",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15411,
+   "assetName": "UI_EquipIcon_Bow_Fallensun"
+  },
+  {
+   "id": "favonius-warbow",
+   "name": "Favonius Warbow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15401,
+   "assetName": "UI_EquipIcon_Bow_Zephyrus"
+  },
+  {
+   "id": "flower-wreathed-feathers",
+   "name": "Flower-Wreathed Feathers",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15430,
+   "assetName": "UI_EquipIcon_Bow_Umpakati"
+  },
+  {
+   "id": "hamayumi",
+   "name": "Hamayumi",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15414,
+   "assetName": "UI_EquipIcon_Bow_Bakufu"
+  },
+  {
+   "id": "ibis-piercer",
+   "name": "Ibis Piercer",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15419,
+   "assetName": "UI_EquipIcon_Bow_Ibis"
+  },
+  {
+   "id": "jade-vista",
+   "name": "Jade Vista",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15435,
+   "assetName": "UI_EquipIcon_Bow_ShatteredMirror"
+  },
+  {
+   "id": "kings-squire",
+   "name": "King's Squire",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15417,
+   "assetName": "UI_EquipIcon_Bow_Arakalari"
+  },
+  {
+   "id": "mitternachts-waltz",
+   "name": "Mitternachts Waltz",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15412,
+   "assetName": "UI_EquipIcon_Bow_Nachtblind"
+  },
+  {
+   "id": "mouuns-moon",
+   "name": "Mouun's Moon",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15416,
+   "assetName": "UI_EquipIcon_Bow_Maria"
+  },
+  {
+   "id": "predator",
+   "name": "Predator",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15415,
+   "assetName": "UI_EquipIcon_Bow_Predator"
+  },
+  {
+   "id": "prototype-crescent",
+   "name": "Prototype Crescent",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15406,
+   "assetName": "UI_EquipIcon_Bow_Proto"
+  },
+  {
+   "id": "rainbow-serpents-rain-bow",
+   "name": "Rainbow Serpent's Rain Bow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15434,
+   "assetName": "UI_EquipIcon_Bow_ElegguaBow"
+  },
+  {
+   "id": "range-gauge",
+   "name": "Range Gauge",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15427,
+   "assetName": "UI_EquipIcon_Bow_Mechanic"
+  },
+  {
+   "id": "royal-bow",
+   "name": "Royal Bow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15404,
+   "assetName": "UI_EquipIcon_Bow_Theocrat"
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15405,
+   "assetName": "UI_EquipIcon_Bow_Recluse"
+  },
+  {
+   "id": "sacrificial-bow",
+   "name": "Sacrificial Bow",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15403,
+   "assetName": "UI_EquipIcon_Bow_Fossil"
+  },
+  {
+   "id": "scion-of-the-blazing-sun",
+   "name": "Scion of the Blazing Sun",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15424,
+   "assetName": "UI_EquipIcon_Bow_Gurabad"
+  },
+  {
+   "id": "sequence-of-solitude",
+   "name": "Sequence of Solitude",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15432,
+   "assetName": "UI_EquipIcon_Bow_Stinger"
+  },
+  {
+   "id": "snare-hook",
+   "name": "Snare Hook",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15433,
+   "assetName": "UI_EquipIcon_Bow_Ilmarinen"
+  },
+  {
+   "id": "song-of-stillness",
+   "name": "Song of Stillness",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15425,
+   "assetName": "UI_EquipIcon_Bow_Vorpal"
+  },
+  {
+   "id": "the-stringless",
+   "name": "The Stringless",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15402,
+   "assetName": "UI_EquipIcon_Bow_Troupe"
+  },
+  {
+   "id": "the-viridescent-hunt",
+   "name": "The Viridescent Hunt",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15409,
+   "assetName": "UI_EquipIcon_Bow_Viridescent"
+  },
+  {
+   "id": "windblume-ode",
+   "name": "Windblume Ode",
+   "type": "Bow",
+   "rarity": 4,
+   "yattaId": 15413,
+   "assetName": "UI_EquipIcon_Bow_Fleurfair"
+  },
+  {
+   "id": "messenger",
+   "name": "Messenger",
+   "type": "Bow",
+   "rarity": 3,
+   "yattaId": 15305,
+   "assetName": "UI_EquipIcon_Bow_Msg"
+  },
+  {
+   "id": "raven-bow",
+   "name": "Raven Bow",
+   "type": "Bow",
+   "rarity": 3,
+   "yattaId": 15301,
+   "assetName": "UI_EquipIcon_Bow_Crowfeather"
+  },
+  {
+   "id": "recurve-bow",
+   "name": "Recurve Bow",
+   "type": "Bow",
+   "rarity": 3,
+   "yattaId": 15303,
+   "assetName": "UI_EquipIcon_Bow_Curve"
+  },
+  {
+   "id": "sharpshooters-oath",
+   "name": "Sharpshooter's Oath",
+   "type": "Bow",
+   "rarity": 3,
+   "yattaId": 15302,
+   "assetName": "UI_EquipIcon_Bow_Arjuna"
+  },
+  {
+   "id": "slingshot",
+   "name": "Slingshot",
+   "type": "Bow",
+   "rarity": 3,
+   "yattaId": 15304,
+   "assetName": "UI_EquipIcon_Bow_Sling"
   },
   {
    "id": "a-thousand-floating-dreams",
@@ -304,6 +593,270 @@
    "assetName": "UI_EquipIcon_Catalyst_VaresaTransformer"
   },
   {
+   "id": "ash-graven-drinking-horn",
+   "name": "Ash-Graven Drinking Horn",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14427,
+   "assetName": "UI_EquipIcon_Catalyst_ConchSprayer"
+  },
+  {
+   "id": "ballad-of-the-boundless-blue",
+   "name": "Ballad of the Boundless Blue",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14426,
+   "assetName": "UI_EquipIcon_Catalyst_DandelionPoem"
+  },
+  {
+   "id": "blackcliff-agate",
+   "name": "Blackcliff Agate",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14408,
+   "assetName": "UI_EquipIcon_Catalyst_Blackrock"
+  },
+  {
+   "id": "blackmarrow-lantern",
+   "name": "Blackmarrow Lantern",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14433,
+   "assetName": "UI_EquipIcon_Catalyst_Ilmarinen"
+  },
+  {
+   "id": "clash-of-kings",
+   "name": "Clash of Kings",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14435,
+   "assetName": "UI_EquipIcon_Catalyst_SandMemoria"
+  },
+  {
+   "id": "dawning-frost",
+   "name": "Dawning Frost",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14434,
+   "assetName": "UI_EquipIcon_Catalyst_Ziedas"
+  },
+  {
+   "id": "dodoco-tales",
+   "name": "Dodoco Tales",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14413,
+   "assetName": "UI_EquipIcon_Catalyst_Ludiharpastum"
+  },
+  {
+   "id": "echoes-of-the-heart",
+   "name": "Echoes of the Heart",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14436,
+   "assetName": "UI_EquipIcon_Catalyst_GlintstoneCatalyst"
+  },
+  {
+   "id": "etherlight-spindlelute",
+   "name": "Etherlight Spindlelute",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14432,
+   "assetName": "UI_EquipIcon_Catalyst_SeeliesLute"
+  },
+  {
+   "id": "eye-of-perception",
+   "name": "Eye of Perception",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14409,
+   "assetName": "UI_EquipIcon_Catalyst_Truelens"
+  },
+  {
+   "id": "favonius-codex",
+   "name": "Favonius Codex",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14401,
+   "assetName": "UI_EquipIcon_Catalyst_Zephyrus"
+  },
+  {
+   "id": "flowing-purity",
+   "name": "Flowing Purity",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14425,
+   "assetName": "UI_EquipIcon_Catalyst_Vorpal"
+  },
+  {
+   "id": "frostbearer",
+   "name": "Frostbearer",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14412,
+   "assetName": "UI_EquipIcon_Catalyst_Everfrost"
+  },
+  {
+   "id": "fruit-of-fulfillment",
+   "name": "Fruit of Fulfillment",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14417,
+   "assetName": "UI_EquipIcon_Catalyst_Arakalari"
+  },
+  {
+   "id": "hakushin-ring",
+   "name": "Hakushin Ring",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14414,
+   "assetName": "UI_EquipIcon_Catalyst_Bakufu"
+  },
+  {
+   "id": "mappa-mare",
+   "name": "Mappa Mare",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14407,
+   "assetName": "UI_EquipIcon_Catalyst_Exotic"
+  },
+  {
+   "id": "oathsworn-eye",
+   "name": "Oathsworn Eye",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14415,
+   "assetName": "UI_EquipIcon_Catalyst_Jyanome"
+  },
+  {
+   "id": "prototype-amber",
+   "name": "Prototype Amber",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14406,
+   "assetName": "UI_EquipIcon_Catalyst_Proto"
+  },
+  {
+   "id": "ring-of-yaxche",
+   "name": "Ring of Yaxche",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14431,
+   "assetName": "UI_EquipIcon_Catalyst_Isikhulu"
+  },
+  {
+   "id": "royal-grimoire",
+   "name": "Royal Grimoire",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14404,
+   "assetName": "UI_EquipIcon_Catalyst_Theocrat"
+  },
+  {
+   "id": "sacrificial-fragments",
+   "name": "Sacrificial Fragments",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14403,
+   "assetName": "UI_EquipIcon_Catalyst_Fossil"
+  },
+  {
+   "id": "sacrificial-jade",
+   "name": "Sacrificial Jade",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14424,
+   "assetName": "UI_EquipIcon_Catalyst_Yue"
+  },
+  {
+   "id": "solar-pearl",
+   "name": "Solar Pearl",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14405,
+   "assetName": "UI_EquipIcon_Catalyst_Resurrection"
+  },
+  {
+   "id": "the-widsith",
+   "name": "The Widsith",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14402,
+   "assetName": "UI_EquipIcon_Catalyst_Troupe"
+  },
+  {
+   "id": "wandering-evenstar",
+   "name": "Wandering Evenstar",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14416,
+   "assetName": "UI_EquipIcon_Catalyst_Pleroma"
+  },
+  {
+   "id": "waveriding-whirl",
+   "name": "Waveriding Whirl",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14430,
+   "assetName": "UI_EquipIcon_Catalyst_Umpakati"
+  },
+  {
+   "id": "wine-and-song",
+   "name": "Wine and Song",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14410,
+   "assetName": "UI_EquipIcon_Catalyst_Outlaw"
+  },
+  {
+   "id": "winters-heavy-heart",
+   "name": "Winter's Heavy Heart",
+   "type": "Catalyst",
+   "rarity": 4,
+   "yattaId": 14437,
+   "assetName": "UI_EquipIcon_Catalyst_FrostScepter"
+  },
+  {
+   "id": "emerald-orb",
+   "name": "Emerald Orb",
+   "type": "Catalyst",
+   "rarity": 3,
+   "yattaId": 14304,
+   "assetName": "UI_EquipIcon_Catalyst_Jade"
+  },
+  {
+   "id": "magic-guide",
+   "name": "Magic Guide",
+   "type": "Catalyst",
+   "rarity": 3,
+   "yattaId": 14301,
+   "assetName": "UI_EquipIcon_Catalyst_Intro"
+  },
+  {
+   "id": "otherworldly-story",
+   "name": "Otherworldly Story",
+   "type": "Catalyst",
+   "rarity": 3,
+   "yattaId": 14303,
+   "assetName": "UI_EquipIcon_Catalyst_Lightnov"
+  },
+  {
+   "id": "thrilling-tales-of-dragon-slayers",
+   "name": "Thrilling Tales of Dragon Slayers",
+   "type": "Catalyst",
+   "rarity": 3,
+   "yattaId": 14302,
+   "assetName": "UI_EquipIcon_Catalyst_Pulpfic"
+  },
+  {
+   "id": "twin-nephrite",
+   "name": "Twin Nephrite",
+   "type": "Catalyst",
+   "rarity": 3,
+   "yattaId": 14305,
+   "assetName": "UI_EquipIcon_Catalyst_Phoney"
+  },
+  {
    "id": "a-teaspoon-of-transcendence",
    "name": "A Teaspoon of Transcendence",
    "type": "Claymore",
@@ -401,6 +954,262 @@
    "pool": "standard",
    "yattaId": 12502,
    "assetName": "UI_EquipIcon_Claymore_Wolfmound"
+  },
+  {
+   "id": "ultimate-overlords-mega-magic-sword",
+   "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12426,
+   "assetName": "UI_EquipIcon_Claymore_Champion"
+  },
+  {
+   "id": "akuoumaru",
+   "name": "Akuoumaru",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12416,
+   "assetName": "UI_EquipIcon_Claymore_Maria"
+  },
+  {
+   "id": "blackcliff-slasher",
+   "name": "Blackcliff Slasher",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12408,
+   "assetName": "UI_EquipIcon_Claymore_Blackrock"
+  },
+  {
+   "id": "blade-of-atonement",
+   "name": "Blade of Atonement",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12436,
+   "assetName": "UI_EquipIcon_Claymore_GlintstoneClaymore"
+  },
+  {
+   "id": "earth-shaker",
+   "name": "Earth Shaker",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12431,
+   "assetName": "UI_EquipIcon_Claymore_Isikhulu"
+  },
+  {
+   "id": "favonius-greatsword",
+   "name": "Favonius Greatsword",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12401,
+   "assetName": "UI_EquipIcon_Claymore_Zephyrus"
+  },
+  {
+   "id": "flame-forged-insight",
+   "name": "Flame-Forged Insight",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12432,
+   "assetName": "UI_EquipIcon_Claymore_Polilith"
+  },
+  {
+   "id": "forest-regalia",
+   "name": "Forest Regalia",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12417,
+   "assetName": "UI_EquipIcon_Claymore_Arakalari"
+  },
+  {
+   "id": "forged-by-the-golden-melody",
+   "name": "Forged by the Golden Melody",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12435,
+   "assetName": "UI_EquipIcon_Claymore_EscapeWheel"
+  },
+  {
+   "id": "fruitful-hook",
+   "name": "Fruitful Hook",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12430,
+   "assetName": "UI_EquipIcon_Claymore_Umpakati"
+  },
+  {
+   "id": "katsuragikiri-nagamasa",
+   "name": "Katsuragikiri Nagamasa",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12414,
+   "assetName": "UI_EquipIcon_Claymore_Bakufu"
+  },
+  {
+   "id": "lithic-blade",
+   "name": "Lithic Blade",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12410,
+   "assetName": "UI_EquipIcon_Claymore_Lapis"
+  },
+  {
+   "id": "luxurious-sea-lord",
+   "name": "Luxurious Sea-Lord",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12412,
+   "assetName": "UI_EquipIcon_Claymore_MillenniaTuna"
+  },
+  {
+   "id": "mailed-flower",
+   "name": "Mailed Flower",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12418,
+   "assetName": "UI_EquipIcon_Claymore_Fleurfair"
+  },
+  {
+   "id": "makhaira-aquamarine",
+   "name": "Makhaira Aquamarine",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12415,
+   "assetName": "UI_EquipIcon_Claymore_Pleroma"
+  },
+  {
+   "id": "master-key",
+   "name": "Master Key",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12433,
+   "assetName": "UI_EquipIcon_Claymore_Ilmarinen"
+  },
+  {
+   "id": "portable-power-saw",
+   "name": "Portable Power Saw",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12427,
+   "assetName": "UI_EquipIcon_Claymore_Mechanic"
+  },
+  {
+   "id": "prototype-archaic",
+   "name": "Prototype Archaic",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12406,
+   "assetName": "UI_EquipIcon_Claymore_Proto"
+  },
+  {
+   "id": "rainslasher",
+   "name": "Rainslasher",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12405,
+   "assetName": "UI_EquipIcon_Claymore_Perdue"
+  },
+  {
+   "id": "royal-greatsword",
+   "name": "Royal Greatsword",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12404,
+   "assetName": "UI_EquipIcon_Claymore_Theocrat"
+  },
+  {
+   "id": "sacrificial-greatsword",
+   "name": "Sacrificial Greatsword",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12403,
+   "assetName": "UI_EquipIcon_Claymore_Fossil"
+  },
+  {
+   "id": "serpent-spine",
+   "name": "Serpent Spine",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12409,
+   "assetName": "UI_EquipIcon_Claymore_Kione"
+  },
+  {
+   "id": "snow-tombed-starsilver",
+   "name": "Snow-Tombed Starsilver",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12411,
+   "assetName": "UI_EquipIcon_Claymore_Dragonfell"
+  },
+  {
+   "id": "talking-stick",
+   "name": "Talking Stick",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12424,
+   "assetName": "UI_EquipIcon_Claymore_BeastTamer"
+  },
+  {
+   "id": "the-bell",
+   "name": "The Bell",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12402,
+   "assetName": "UI_EquipIcon_Claymore_Troupe"
+  },
+  {
+   "id": "tidal-shadow",
+   "name": "Tidal Shadow",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12425,
+   "assetName": "UI_EquipIcon_Claymore_Vorpal"
+  },
+  {
+   "id": "whiteblind",
+   "name": "Whiteblind",
+   "type": "Claymore",
+   "rarity": 4,
+   "yattaId": 12407,
+   "assetName": "UI_EquipIcon_Claymore_Exotic"
+  },
+  {
+   "id": "bloodtainted-greatsword",
+   "name": "Bloodtainted Greatsword",
+   "type": "Claymore",
+   "rarity": 3,
+   "yattaId": 12302,
+   "assetName": "UI_EquipIcon_Claymore_Siegfry"
+  },
+  {
+   "id": "debate-club",
+   "name": "Debate Club",
+   "type": "Claymore",
+   "rarity": 3,
+   "yattaId": 12305,
+   "assetName": "UI_EquipIcon_Claymore_Reasoning"
+  },
+  {
+   "id": "ferrous-shadow",
+   "name": "Ferrous Shadow",
+   "type": "Claymore",
+   "rarity": 3,
+   "yattaId": 12301,
+   "assetName": "UI_EquipIcon_Claymore_Glaive"
+  },
+  {
+   "id": "skyrider-greatsword",
+   "name": "Skyrider Greatsword",
+   "type": "Claymore",
+   "rarity": 3,
+   "yattaId": 12306,
+   "assetName": "UI_EquipIcon_Claymore_Mitsurugi"
+  },
+  {
+   "id": "white-iron-greatsword",
+   "name": "White Iron Greatsword",
+   "type": "Claymore",
+   "rarity": 3,
+   "yattaId": 12303,
+   "assetName": "UI_EquipIcon_Claymore_Tin"
   },
   {
    "id": "bloodsoaked-ruins",
@@ -518,6 +1327,230 @@
    "pool": "exclusive",
    "yattaId": 13504,
    "assetName": "UI_EquipIcon_Pole_Kunwu"
+  },
+  {
+   "id": "the-catch",
+   "name": "\"The Catch\"",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13415,
+   "assetName": "UI_EquipIcon_Pole_Mori"
+  },
+  {
+   "id": "ballad-of-the-fjords",
+   "name": "Ballad of the Fjords",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13424,
+   "assetName": "UI_EquipIcon_Pole_Shanty"
+  },
+  {
+   "id": "blackcliff-pole",
+   "name": "Blackcliff Pole",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13404,
+   "assetName": "UI_EquipIcon_Pole_Blackrock"
+  },
+  {
+   "id": "crescent-pike",
+   "name": "Crescent Pike",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13403,
+   "assetName": "UI_EquipIcon_Pole_Exotic"
+  },
+  {
+   "id": "deathmatch",
+   "name": "Deathmatch",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13405,
+   "assetName": "UI_EquipIcon_Pole_Gladiator"
+  },
+  {
+   "id": "dialogues-of-the-desert-sages",
+   "name": "Dialogues of the Desert Sages",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13426,
+   "assetName": "UI_EquipIcon_Pole_Caduceus"
+  },
+  {
+   "id": "dragons-bane",
+   "name": "Dragon's Bane",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13401,
+   "assetName": "UI_EquipIcon_Pole_Stardust"
+  },
+  {
+   "id": "dragonspine-spear",
+   "name": "Dragonspine Spear",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13409,
+   "assetName": "UI_EquipIcon_Pole_Everfrost"
+  },
+  {
+   "id": "favonius-lance",
+   "name": "Favonius Lance",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13407,
+   "assetName": "UI_EquipIcon_Pole_Zephyrus"
+  },
+  {
+   "id": "footprint-of-the-rainbow",
+   "name": "Footprint of the Rainbow",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13431,
+   "assetName": "UI_EquipIcon_Pole_Isikhulu"
+  },
+  {
+   "id": "frostbreath",
+   "name": "Frostbreath",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13435,
+   "assetName": "UI_EquipIcon_Pole_FaesCrystalle"
+  },
+  {
+   "id": "kitain-cross-spear",
+   "name": "Kitain Cross Spear",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13414,
+   "assetName": "UI_EquipIcon_Pole_Bakufu"
+  },
+  {
+   "id": "lithic-spear",
+   "name": "Lithic Spear",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13406,
+   "assetName": "UI_EquipIcon_Pole_Lapis"
+  },
+  {
+   "id": "missive-windspear",
+   "name": "Missive Windspear",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13419,
+   "assetName": "UI_EquipIcon_Pole_Windvane"
+  },
+  {
+   "id": "moonpiercer",
+   "name": "Moonpiercer",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13417,
+   "assetName": "UI_EquipIcon_Pole_Arakalari"
+  },
+  {
+   "id": "mountain-bracing-bolt",
+   "name": "Mountain-Bracing Bolt",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13430,
+   "assetName": "UI_EquipIcon_Pole_Umpakati"
+  },
+  {
+   "id": "prospectors-drill",
+   "name": "Prospector's Drill",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13427,
+   "assetName": "UI_EquipIcon_Pole_Mechanic"
+  },
+  {
+   "id": "prospectors-shovel",
+   "name": "Prospector's Shovel",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13433,
+   "assetName": "UI_EquipIcon_Pole_Ilmarinen"
+  },
+  {
+   "id": "prototype-starglitter",
+   "name": "Prototype Starglitter",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13402,
+   "assetName": "UI_EquipIcon_Pole_Proto"
+  },
+  {
+   "id": "rightful-reward",
+   "name": "Rightful Reward",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13425,
+   "assetName": "UI_EquipIcon_Pole_Vorpal"
+  },
+  {
+   "id": "royal-spear",
+   "name": "Royal Spear",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13408,
+   "assetName": "UI_EquipIcon_Pole_Theocrat"
+  },
+  {
+   "id": "sacrificers-staff",
+   "name": "Sacrificer's Staff",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13434,
+   "assetName": "UI_EquipIcon_Pole_Krivule"
+  },
+  {
+   "id": "song-of-the-vigil",
+   "name": "Song of the Vigil",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13436,
+   "assetName": "UI_EquipIcon_Pole_GlintstonePolearm"
+  },
+  {
+   "id": "tamayuratei-no-ohanashi",
+   "name": "Tamayuratei no Ohanashi",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13432,
+   "assetName": "UI_EquipIcon_Pole_Aoandon"
+  },
+  {
+   "id": "wavebreakers-fin",
+   "name": "Wavebreaker's Fin",
+   "type": "Polearm",
+   "rarity": 4,
+   "yattaId": 13416,
+   "assetName": "UI_EquipIcon_Pole_Maria"
+  },
+  {
+   "id": "black-tassel",
+   "name": "Black Tassel",
+   "type": "Polearm",
+   "rarity": 3,
+   "yattaId": 13303,
+   "assetName": "UI_EquipIcon_Pole_Noire"
+  },
+  {
+   "id": "halberd",
+   "name": "Halberd",
+   "type": "Polearm",
+   "rarity": 3,
+   "yattaId": 13302,
+   "assetName": "UI_EquipIcon_Pole_Halberd"
+  },
+  {
+   "id": "white-tassel",
+   "name": "White Tassel",
+   "type": "Polearm",
+   "rarity": 3,
+   "yattaId": 13301,
+   "assetName": "UI_EquipIcon_Pole_Ruby"
   },
   {
    "id": "absolution",
@@ -689,6 +1722,310 @@
    "pool": "exclusive",
    "yattaId": 11520,
    "assetName": "UI_EquipIcon_Sword_Swanlake"
+  },
+  {
+   "id": "amenoma-kageuchi",
+   "name": "Amenoma Kageuchi",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11414,
+   "assetName": "UI_EquipIcon_Sword_Bakufu"
+  },
+  {
+   "id": "blackcliff-longsword",
+   "name": "Blackcliff Longsword",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11408,
+   "assetName": "UI_EquipIcon_Sword_Blackrock"
+  },
+  {
+   "id": "calamity-of-eshu",
+   "name": "Calamity of Eshu",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11432,
+   "assetName": "UI_EquipIcon_Sword_SacrificialNgombe"
+  },
+  {
+   "id": "cinnabar-spindle",
+   "name": "Cinnabar Spindle",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11415,
+   "assetName": "UI_EquipIcon_Sword_Opus"
+  },
+  {
+   "id": "emberwell",
+   "name": "Emberwell",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11436,
+   "assetName": "UI_EquipIcon_Sword_GlintstoneSword"
+  },
+  {
+   "id": "favonius-sword",
+   "name": "Favonius Sword",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11401,
+   "assetName": "UI_EquipIcon_Sword_Zephyrus"
+  },
+  {
+   "id": "festering-desire",
+   "name": "Festering Desire",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11413,
+   "assetName": "UI_EquipIcon_Sword_Magnum"
+  },
+  {
+   "id": "finale-of-the-deep",
+   "name": "Finale of the Deep",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11425,
+   "assetName": "UI_EquipIcon_Sword_Vorpal"
+  },
+  {
+   "id": "fleuve-cendre-ferryman",
+   "name": "Fleuve Cendre Ferryman",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11426,
+   "assetName": "UI_EquipIcon_Sword_Machination"
+  },
+  {
+   "id": "flute-of-ezpitzal",
+   "name": "Flute of Ezpitzal",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11431,
+   "assetName": "UI_EquipIcon_Sword_Isikhulu"
+  },
+  {
+   "id": "heretics-molten-blade",
+   "name": "Heretic's Molten Blade",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11435,
+   "assetName": "UI_EquipIcon_Sword_SerpentTooth"
+  },
+  {
+   "id": "iron-sting",
+   "name": "Iron Sting",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11407,
+   "assetName": "UI_EquipIcon_Sword_Exotic"
+  },
+  {
+   "id": "kagotsurube-isshin",
+   "name": "Kagotsurube Isshin",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11416,
+   "assetName": "UI_EquipIcon_Sword_Youtou"
+  },
+  {
+   "id": "lions-roar",
+   "name": "Lion's Roar",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11405,
+   "assetName": "UI_EquipIcon_Sword_Rockkiller"
+  },
+  {
+   "id": "moonweavers-dawn",
+   "name": "Moonweaver's Dawn",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11434,
+   "assetName": "UI_EquipIcon_Sword_Miekka"
+  },
+  {
+   "id": "new-bough",
+   "name": "New Bough",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11437,
+   "assetName": "UI_EquipIcon_Sword_SpikedStake"
+  },
+  {
+   "id": "prototype-rancour",
+   "name": "Prototype Rancour",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11406,
+   "assetName": "UI_EquipIcon_Sword_Proto"
+  },
+  {
+   "id": "royal-longsword",
+   "name": "Royal Longsword",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11404,
+   "assetName": "UI_EquipIcon_Sword_Theocrat"
+  },
+  {
+   "id": "sacrificial-sword",
+   "name": "Sacrificial Sword",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11403,
+   "assetName": "UI_EquipIcon_Sword_Fossil"
+  },
+  {
+   "id": "sapwood-blade",
+   "name": "Sapwood Blade",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11417,
+   "assetName": "UI_EquipIcon_Sword_Arakalari"
+  },
+  {
+   "id": "serenitys-call",
+   "name": "Serenity's Call",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11433,
+   "assetName": "UI_EquipIcon_Sword_Ilmarinen"
+  },
+  {
+   "id": "silver-light",
+   "name": "Silver Light",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11438,
+   "assetName": "UI_EquipIcon_Sword_Fajian"
+  },
+  {
+   "id": "sturdy-bone",
+   "name": "Sturdy Bone",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11430,
+   "assetName": "UI_EquipIcon_Sword_Umpakati"
+  },
+  {
+   "id": "sword-of-descension",
+   "name": "Sword of Descension",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11412,
+   "assetName": "UI_EquipIcon_Sword_Psalmus"
+  },
+  {
+   "id": "sword-of-narzissenkreuz",
+   "name": "Sword of Narzissenkreuz",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11428,
+   "assetName": "UI_EquipIcon_Sword_Purewill"
+  },
+  {
+   "id": "the-alley-flash",
+   "name": "The Alley Flash",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11410,
+   "assetName": "UI_EquipIcon_Sword_Outlaw"
+  },
+  {
+   "id": "the-black-sword",
+   "name": "The Black Sword",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11409,
+   "assetName": "UI_EquipIcon_Sword_Bloodstained"
+  },
+  {
+   "id": "the-dockhands-assistant",
+   "name": "The Dockhand's Assistant",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11427,
+   "assetName": "UI_EquipIcon_Sword_Mechanic"
+  },
+  {
+   "id": "the-flute",
+   "name": "The Flute",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11402,
+   "assetName": "UI_EquipIcon_Sword_Troupe"
+  },
+  {
+   "id": "toukabou-shigure",
+   "name": "Toukabou Shigure",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11422,
+   "assetName": "UI_EquipIcon_Sword_Kasabouzu"
+  },
+  {
+   "id": "wolf-fang",
+   "name": "Wolf-Fang",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11424,
+   "assetName": "UI_EquipIcon_Sword_Boreas"
+  },
+  {
+   "id": "xiphos-moonlight",
+   "name": "Xiphos' Moonlight",
+   "type": "Sword",
+   "rarity": 4,
+   "yattaId": 11418,
+   "assetName": "UI_EquipIcon_Sword_Pleroma"
+  },
+  {
+   "id": "cool-steel",
+   "name": "Cool Steel",
+   "type": "Sword",
+   "rarity": 3,
+   "yattaId": 11301,
+   "assetName": "UI_EquipIcon_Sword_Steel"
+  },
+  {
+   "id": "dark-iron-sword",
+   "name": "Dark Iron Sword",
+   "type": "Sword",
+   "rarity": 3,
+   "yattaId": 11304,
+   "assetName": "UI_EquipIcon_Sword_Darker"
+  },
+  {
+   "id": "fillet-blade",
+   "name": "Fillet Blade",
+   "type": "Sword",
+   "rarity": 3,
+   "yattaId": 11305,
+   "assetName": "UI_EquipIcon_Sword_Sashimi"
+  },
+  {
+   "id": "harbinger-of-dawn",
+   "name": "Harbinger of Dawn",
+   "type": "Sword",
+   "rarity": 3,
+   "yattaId": 11302,
+   "assetName": "UI_EquipIcon_Sword_Dawn"
+  },
+  {
+   "id": "skyrider-sword",
+   "name": "Skyrider Sword",
+   "type": "Sword",
+   "rarity": 3,
+   "yattaId": 11306,
+   "assetName": "UI_EquipIcon_Sword_Mitsurugi"
+  },
+  {
+   "id": "travelers-handy-sword",
+   "name": "Traveler's Handy Sword",
+   "type": "Sword",
+   "rarity": 3,
+   "yattaId": 11303,
+   "assetName": "UI_EquipIcon_Sword_Traveler"
   }
  ]
 }

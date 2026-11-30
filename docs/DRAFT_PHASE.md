@@ -2,7 +2,7 @@
 
 This document defines and guides the implementation of **draft creation** (settings and coin flip) and the **draft** itself. Verification, clear times, winner and bracket are out of scope.
 
-Sources: `Excel Design/7.2a Abyss Tourney Rules.docx`, `Draft Sheet.xlsx`, `Cost and Point sheet.xlsx`, the wireframes and references in `Context/`, and the user's answers on 2026-11-29. Asset research is in [ASSET_SOURCES.md](ASSET_SOURCES.md).
+Sources: `Documentation/7.2a Abyss Tourney Rules.docx`, `Draft Sheet.xlsx`, `Cost and Point sheet.xlsx`, the wireframes and references in `Design Reference/`, and the user's answers on 2026-11-29. Asset research is in [ASSET_SOURCES.md](ASSET_SOURCES.md).
 
 Markers: ✅ confirmed by the rules or the user · 🟡 my default, easy to change · ❓ open (§11)
 
@@ -14,7 +14,7 @@ Markers: ✅ confirmed by the rules or the user · 🟡 my default, easy to chan
 |---|---|---|
 | **0** | **Draft creation**: settings, then the coin flip | **This doc** |
 | **1** | **Draft**: prep timer, bonus bans, 20-step snake | **This doc** |
-| 2 | Verification (constellations, weapons, cost; Traveler element is set here) | Later |
+| 2 | Verification (constellations, weapons, cost; Traveler element is set here) | Built ([VERIFICATION_PHASE.md](VERIFICATION_PHASE.md)) |
 | 3 | Clear times | Later |
 | 4 | Winner | Later |
 
@@ -181,11 +181,11 @@ type DraftAction =
 | Selection grid tile | **Split tile:** Lumine and Aether halves, divided diagonally | Same split (the grid belongs to neither team) |
 | Pane splash on hover | Both splash arts side by side, or the custom tall banner | Same |
 | Pick slot (side bust) | Split bust, both twins | Team 1 → Lumine, Team 2 → Aether |
-| Tall card / reveal | The custom twin banner (`Context/Traveler Tall Banner.png`, Lumine + Aether) | Same |
+| Tall card / reveal | The custom twin banner (`Design Reference/Traveler Tall Banner.png`, Lumine + Aether) | Same |
 
 - `both` is the default because `byTeam` gets awkward when one team picks Traveler twice (two Lumines), and the split is neutral.
 - Data: every character has `assetNames: string[]` (normally 1; Traveler = `['PlayerGirl', 'PlayerBoy']`). The renderer **always** draws every name it's given, so Traveler isn't a special case in the components.
-- Enka has **no tall card** for Traveler. The custom banner is used through `assetOverrides.gachaCard`, a local file at `public/assets/traveler/traveler-tall-banner.png`. The file in `Context/` stays as the design reference, and a copy goes into `public/` when the project is set up. This is the **only** local image; everything else loads from Enka.
+- Enka has **no tall card** for Traveler. The custom banner is used through `assetOverrides.gachaCard`, a local file at `public/assets/traveler/traveler-tall-banner.png`. The file in `Design Reference/` stays as the design reference, and a copy goes into `public/` when the project is set up. This is the **only** local image; everything else loads from Enka.
 - Element badge: Cryo by default, for every Traveler tile.
 
 ## 7. Screen layout (wireframes; rough, not final)
@@ -212,7 +212,7 @@ type DraftAction =
 | Grid | Card portraits with filters for the 7 elements and search-as-you-type. Unavailable characters are dimmed. Joker-banned characters are dimmed **only when the blocked team is active**. Traveler shows a count like "1/2" for the active team. |
 | Hover / select | Shows the splash in the pane and a preview in the active slot. **Lock In** (button or Enter) commits it. |
 | Host controls | Lock In, Undo (Ctrl+Z), Pause clock, Reset. Small and out of the way, since the screen is shared. |
-| Complete | "Draft complete" banner and a "Continue to Verification" button (inactive for now). |
+| Complete | "Draft complete" banner and a "Continue to Verification" button (see [VERIFICATION_PHASE.md](VERIFICATION_PHASE.md)). |
 
 ## 8. Assets
 
@@ -238,7 +238,7 @@ Images load **directly from Enka**. Every character stores `enkaId` + `assetName
 4. ✅ Coin flip (0b): random calls, flip animation, winner picks a side, re-flip, manual sides.
 5. ✅ Prep screen and draft screen: full flow, undo, chess clock (pause, ±10s, freezes red), autosave, reset and new match.
 6. ✅ Enka images via `assetUrls()`: background preloading, fallback tile, Traveler split.
-7. ⏳ Visual polish (fonts and UI from `Context/`), later.
+7. ⏳ Visual polish (fonts and UI from `Design Reference/`), later.
 
 Verified 2026-11-29 in headless Chrome:
 - Settings → coin flip → prep → draft, using the sheet's real match (295 vs 460 → 2 extra bans).
