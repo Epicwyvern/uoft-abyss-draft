@@ -184,6 +184,8 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 ## Docs
 
 - [docs/DRAFT_PHASE.md](docs/DRAFT_PHASE.md): the draft creation and draft spec, with every rule and decision.
+- [docs/VERIFICATION_PHASE.md](docs/VERIFICATION_PHASE.md): the character verification spec.
+- [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): initial design for networked play (console, broadcast and team clients), the match format, and what the ruleset does and doesn't cover yet.
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.
 - [docs/DISCOVERY.md](docs/DISCOVERY.md): initial discovery across all five steps.
 

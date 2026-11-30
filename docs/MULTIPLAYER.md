@@ -1,0 +1,352 @@
+# Multiplayer: Discovery & Spec (initial)
+
+This document is the first design pass at **networking the draft tool**. Each team would act from its own client, while the host keeps control from a console and streams a view-only broadcast. Nothing here is built yet. It records what exists today, what we decided on 2026-11-30, and what is still open.
+
+It also gathers the earlier analysis of **what the ruleset controls** (§11), because networked play and other tournaments' rules both depend on the match format being complete.
+
+Markers: ✅ decided · 🟡 my default, easy to change · ❓ open (§13)
+
+---
+
+## 1. Why: three Discord calls
+
+An event runs in **three Discord calls**:
+
+| Call | Who | Purpose |
+|---|---|---|
+| 1. Main | Host, viewing party | The host shares the board here |
+| 2. Team 1 | Team 1's players | Private strategy |
+| 3. Team 2 | Team 2's players | Private strategy |
+
+The teams are kept apart on purpose, so they can talk strategy. Discord puts each person in one voice channel at a time, and you have to be in a call to watch its stream. So **the players can't see the board**. With teams in their own calls, the host also can't hear their picks directly.
+
+So the teams need to **see the board without the stream**, and eventually **make their own picks and bans** ✅. That's option (b) from the discussion: team clients that act for their own side, with the host in charge.
+
+## 2. What exists today (0.1.2)
+
+- **One browser, no networking.** The host drives everything. The match autosaves to that browser's `localStorage`.
+- **A pure, deterministic engine.**
+  - `createReducer(lookup, catalog)` applies an `Action` to a `Match` and returns the new `Match`.
+  - The draft is an ordered list of locked-in character ids. Everything on screen is derived from that list and the ruleset.
+  - Clocks are stored as timestamps (`remainingMs`, `runningSide`, `since`), not ticks. So any client can compute the time left from the state plus the current time.
+- **The match is already a versioned JSON document** (`Match`, `version: 1`), with `migrateMatch` for older saves. It contains:
+  - the settings
+  - a copy of the ruleset
+  - the coin flip and sides
+  - prep and clocks
+  - the draft log
+  - the verification state
+- **Rules are data** (`Ruleset`): the draft order, bonus-ban table, timers and verification rules. §11 lists what isn't data yet.
+
+The engine was built as one pure reducer, so it **can run unchanged on a server**. Most of the networking design follows from that.
+
+## 3. Clients and roles ✅
+
+| Client | Who opens it | Can do | Sees |
+|---|---|---|---|
+| **Broadcast** | The host, as a second window. **It is the host's stream** in the main call, which viewers tune into | Nothing. No controls, cursors or hover states of its own | Everything the console sees except host-only details: public state plus both teams' hovers (§5) |
+| **Console** | The host (the "dev console") | Everything in today's app: undo, override, edit either side, confirm, lock, pause, settings, coin flip, clear times | Everything, including both teams' private state |
+| **Team 1 / Team 2** | Each team's players, from their own call | Pick and ban on their own turns; edit their own side's verification and **Submit** it | Public state, plus their own team's private state |
+
+- The **console** grows out of today's app, which already has every host control. The **broadcast** is today's screens, read-only and laid out for 16:9.
+- So there are **three parties**: the host (console plus broadcast, on one machine), Team 1 and Team 2 ✅.
+- Teams **never confirm**. Confirming and locking lineups stay with the host ✅.
+- **Access by per-match secret links** ✅, pasted into each team's Discord text channel, e.g. `…/#room=ab12cd&role=t1&key=…`. No accounts or Discord login. The console can re-issue a link.
+- **One open client per team** ✅. Each team keeps exactly one link open, so there's no question of which teammate locks in. 🟡 If the same team link connects twice, the newer connection takes over, and the older one shows "Opened elsewhere".
+- **One match runs at a time** ✅. There's one room and one console, with no switching between matches.
+
+## 4. Architecture
+
+### 4.1 Who runs the rules
+
+Every client sends **requests**, and **one authority** checks them, applies them with the existing reducer, and publishes the result. The authority checks:
+- **role:** may this client do this?
+- **turn:** is it this team's step?
+- **legality:** the existing `unavailableReason` and verification rules
+- **freshness:** the log length the request was made against matches the current one
+
+Freshness rejects out-of-date requests. If the host undoes while Team 1 clicks Lock in, the click arrives against an old log and is refused, and Team 1's client shows the new state.
+
+After each change, the authority publishes **each role's own copy** of the state (§5). It sends the whole visible state, not individual changes, so reconnecting is simple: you get the latest version. A match is about 5 KB.
+
+There are two ways to place the authority. **Option A is the plan for now** ✅:
+
+**Option A: the host's console is the authority, over a hosted relay.**
+
+```
+ Team 1 client ──request──▶ ┌────────────────────┐ ──request──▶ Console (runs the reducer, decides)
+ Team 2 client ──request──▶ │  Relay (hosted DB)  │ ◀──state───        │
+ Team 1 client ◀──T1 copy── │  stores + pushes    │                    ▼
+ Team 2 client ◀──T2 copy── └────────────────────┘             Broadcast window (same machine)
+```
+
+- The relay is a hosted realtime database. It only stores and pushes data; **no server code is written or deployed**. The site stays on GitHub Pages.
+- The console runs the same reducer as today, so the rules are enforced by code that already exists and is tested.
+- **"The host's tab must be open" isn't a real drawback here.** The match can't run without the host anyway: they stream the broadcast and run the event. If their browser reloads, the console reads the latest state back from the relay and carries on.
+- The host is trusted, so enforcing the rules in the host's browser is fine. Team clients can only write requests, never state.
+
+**Option B: a server room is the authority** (Cloudflare Durable Objects).
+
+```
+ Team 1 / Team 2 / Console ──request──▶ Match room (server, runs the same reducer) ──each role's copy──▶ all clients
+```
+
+- More robust: the match survives the host's browser, the server's clock is the reference, and role filtering happens on the server.
+- More setup: a Cloudflare account, the `wrangler` CLI, and a small Worker to deploy and maintain.
+- **The requests and per-role copies are identical in both options**, so moving from A to B later only replaces the transport.
+
+### 4.2 Hosting options
+
+Requirements: free, very easy to set up, realtime push, presence (for connection and ready checks), a server clock (§6.3), and no deploy step beyond GitHub Pages.
+
+| Service | Free tier (verify before building) | Setup | Presence / server time | Fit |
+|---|---|---|---|---|
+| **Firebase Realtime Database** (Spark plan) | No card; about 100 simultaneous connections, 1 GB stored, 10 GB/month transfer. Doesn't pause when idle | Create a project, enable Realtime Database and anonymous sign-in, paste the config into the app. No backend code | Built in: `.info/connected` + `onDisconnect` for presence, `.info/serverTimeOffset` for clock sync | **Chosen ✅ (2026-11-30).** Covers every requirement out of the box; our usage is tiny |
+| Supabase Realtime | Free, but projects **pause after about a week of inactivity**. Restoring from the dashboard takes minutes, and a long-paused project may not be restorable | Easy (channels + presence) | Presence yes; server time needs a query | The main non-Google alternative. Considered, and set aside for the pre-match restore chore |
+| Ably / Pusher | Free tiers with message caps (ample for us) | Easy, but protecting team channels needs a token endpoint, i.e. some server code | Presence yes | Fine, but more setup than Firebase for no gain |
+| Cloudflare Durable Objects (PartyKit/PartyServer) | The Workers free plan includes Durable Objects | Account + CLI + deploy a Worker | The server is the clock; presence is code we write | **Option B**, if we outgrow A |
+| Peer-to-peer (PeerJS, Trystero) | Free | Easy | No | Rejected: fragile across home networks and school Wi-Fi, and it relies on public signalling servers |
+
+**Firebase layout for Option A:**
+
+```
+rooms/{roomId}/
+  requests/{pushId}        ← teams and console write requests (append-only)
+  host/{hostKey}           ← console writes: full state (console reloads, broadcast)
+  team/T1/{t1Key}          ← console writes: Team 1's copy (public + Team 1 private)
+  team/T2/{t2Key}          ← console writes: Team 2's copy
+  presence/{role}          ← each client, removed automatically on disconnect
+```
+
+- Security rules allow reading a copy only by its exact path, which contains that role's secret key. Listing parent paths is denied, so a team can't discover the other team's key. That matches "per-match secret links are good enough" ✅.
+- Only the console (identified by its anonymous sign-in) may write state paths. Teams may only append requests, and each request carries the team's key, which the console checks.
+
+**Why Firebase, and the trade-off we accepted.** It needs no server code, never pauses, and has presence and a server clock built in. It is a Google product. Concerns raised about Google (its advertising business, antitrust rulings, the Project Nimbus contract, emissions, product shutdowns) were weighed on 2026-11-30. None affects whether Firebase works, and the club chose it as the least-effort option. If the club later prefers not to depend on Google, Supabase is the fallback; the requests and per-role copies don't change (§4.1).
+
+### 4.2.1 Firebase setup and data handling
+
+- **Ownership:** create the project under a **shared club Google account**, not a personal one, so access survives changes of organizers.
+- **Plan:** stay on the free Spark plan with **no billing account**, so it can never charge anyone.
+- **Analytics:** **decline Google Analytics** when Firebase offers it during project creation. The tool doesn't need it.
+- **Location:** choose the Realtime Database location at creation (US, Belgium or Singapore); it can't be moved later. Check whether the club or UofT has rules for student data on outside services.
+- **Minimal data:** store Discord handles, not real names, and no emails or contact details. Players never create accounts; anonymous sign-in only identifies browsers.
+- **Tell players:** the event rules or Discord announcement should say that match data (handles, picks, lineups, clear times) is stored in Firebase to run matches and keep history, and how to ask for removal.
+- **Retention:** decide how long rooms and archived matches are kept (§10), and delete the rest.
+- **Config:** the Firebase config in the app's code is public by design; the security rules and per-match secret keys do the protecting.
+
+### 4.3 Offline fallback ✅
+
+Today's single-browser mode stays. If the service is down on match day, the host opens the console in **local mode** and runs the match as now, streaming the board in the main call. Every networked feature has to degrade to this.
+
+## 5. Visibility
+
+Three levels of information:
+
+| Level | Examples | Who sees it |
+|---|---|---|
+| **Public** | Locked-in picks and bans, clocks, the current step, confirmed lineups, clear times | Everyone |
+| **Team-private** | A team's hover; a team's verification lineup before it's submitted | That team and the host (console and broadcast). The opposing team only if the match setting allows (below) |
+| **Host-only** | Role keys, the audit log, server/connection details | Console |
+
+The server sends each role **its own filtered copy** of the match. A team client never receives the other team's private data, so it can't be read from the browser's dev tools either.
+
+### 5.1 Hover ✅
+
+- While it's their turn, a team can **hover** a character before locking in, like LoL's pre-lock.
+- The hover is always visible to **that team** and to **the host**: the console and the broadcast. The broadcast is the host's stream, so viewers in the main call follow the hovers too ✅.
+- The **opposing team** is set per match:
+  - **Hidden from enemy** (🟡 default): the enemy sees only locked-in picks.
+  - **Visible to enemy:** everyone sees the hover.
+
+  It's a **draft setting at match creation**.
+- Hovers are temporary and are never written to the draft log.
+- The opposing team's client **never receives** the other team's hover. Teams are in their own calls and don't watch the host's stream, so the setting holds in practice ✅.
+
+### 5.2 Verification lineups ✅
+
+- Each team edits its own side, then **Submits**. The host **Confirms**, as now, or sends a lineup back by un-submitting it.
+- The opposing team's view of a lineup is set per match:
+  - **Hidden until submitted** (🟡 default): a team sees the other team's lineup only after that team submits.
+  - **Open:** both teams watch each other's lineups being entered, as on today's single board.
+
+  It's a **draft setting at match creation**.
+- The **broadcast** shows lineups as they're entered, the same way it shows hovers 🟡 (❓ §13.2). Only the opposing team's client is restricted.
+- Any edit after Submit, by the team or by the host, un-submits that team, the same way edits un-confirm today.
+
+### 5.3 New settings
+
+```ts
+interface MatchSettings {
+  // …existing…
+  visibility: {
+    /** Can the opposing team see a team's hover? (The team itself, console and broadcast always do.) */
+    hoverToEnemy: 'hidden' | 'visible';             // 🟡 'hidden'
+    /** When can the opposing team see a team's verification lineup? */
+    lineupToEnemy: 'afterSubmit' | 'open';          // 🟡 'afterSubmit'
+  };
+}
+```
+
+These are per-match settings, not ruleset rules. They change what people see, not what's legal.
+
+## 6. Match flow when networked
+
+```
+Console creates the match (settings, ruleset, visibility) → room + role links
+  → Lobby: each team connects and presses Ready; console sees who is connected
+  → Coin flip: the host flips (server-side random) ✅
+  → Side choice: the winning team picks Team 1 or Team 2 on its own client ✅ (the console can override)
+  → Prep timer
+  → Draft: bonus bans → snake. On its turn a team hovers, then locks in; the console can do anything
+  → Draft complete → Verification: teams edit their own side → Submit → host Confirms → host Locks
+  → Clear times: the host enters times; teams see them ✅
+  → Winner (later)
+  → Match saved to the archive (§10)
+```
+
+### 6.1 Lobby, ready and connection checks ✅
+
+- Each client shows its **connection status**. The console shows for each team whether it's connected, and whether it's ready.
+- **Ready check:** both teams press Ready before the console can start the prep timer or draft. The host can override this.
+- **Reconnecting** reloads the latest state for that role. Hovers are kept for a short grace period 🟡.
+
+### 6.2 Draft input
+
+- A team client offers the same grid as today, limited to legal characters: search, filter, hover, **Lock in**. It's active only on that team's turns, including bonus bans when the team has them.
+- The console keeps every current control: lock in for either side, undo, reset. An override is just another request, sent with the host's role.
+- Each team has one open client ✅, so whoever is at that team's keyboard hovers and locks in.
+
+### 6.3 Clocks: reminder only ✅
+
+- **The server's time is the only time.** Each client measures how far its own clock is off from the server's when it connects and adjusts for it, so all clocks agree.
+- **Running out has no effect, and should stay that way.** At 0:00 the clock freezes red (`overtime: 'freezeRed'`, as now), and the draft goes on. The clock reminds teams to finish on time. Organizers nudge late teams over Discord.
+
+### 6.4 Pause ✅
+
+- **Pause** (console only) stops the clocks and rejects team requests until it's lifted. Every client shows a "Paused by host" banner.
+- It extends today's clock pause to cover team input as well.
+
+### 6.5 Clear times ✅
+
+The host enters the clear times in the console, and teams and the broadcast see them live. **No dispute features.** Disputes are handled in Discord.
+
+## 7. Audit log ✅
+
+Every accepted request is recorded with who sent it and when, using the server's time:
+
+```ts
+interface LogEntry {
+  seq: number;              // position in the room's history
+  at: number;               // server time (ms)
+  by: 'console' | 'T1' | 'T2' | 'server';
+  action: Action;           // the reducer action as applied
+}
+```
+
+- The console can show the log, e.g. "12:04:31 · Team 1 · lock in Furina (step 7)" and "12:05:02 · Host · undo".
+- Replaying the log through the reducer rebuilds the match exactly. This is what makes the archive (§10) and the draft replay work after the fact.
+- Rejected requests are not logged 🟡 (they could be logged for debugging).
+
+## 8. Match format
+
+Today's `Match` stays the core and gets a version bump:
+
+```ts
+interface MatchDocument {
+  schemaVersion: 2;
+  id: string;                      // room / archive id
+  createdAt: number;
+  ruleset: Ruleset;                // full copy, including the per-character rules from §11
+  settings: MatchSettings;         // + visibility (§5.3)
+  state: Match;                    // the current state, as today
+  log: LogEntry[];                 // the audit log (§7)
+  private: {                       // never sent to the opposing team
+    hover: Record<Side, string | null>;
+    // Unsubmitted verification edits are part of state.verification and are filtered by role.
+  };
+}
+```
+
+- **Draft lock-ins** gain a timestamp and who made them, from the log entry. The `Match.log` of character ids stays as it is, so the engine doesn't change.
+- **Verification** gains `submitted: boolean` per team, next to `confirmed`.
+- **Import validation:** a match or ruleset loaded from a file, or sent by a client, is checked properly against the format. Today's import only checks the basic structure.
+- `migrateMatch` grows into a migration for each version, so archived matches always load.
+
+## 9. Requests: who can send what
+
+| Request | Console | Team (own side) | Notes |
+|---|---|---|---|
+| `hover` | ✅ | ✅ on its turn | Never logged; filtered per §5.1 |
+| `lockIn` | ✅ any step | ✅ on its turn | Legality and freshness checks |
+| `undo`, `resetDraft` | ✅ | — | |
+| `ready` | override | ✅ | Lobby |
+| `flipCoin` | ✅ | — | Server-side random |
+| `chooseSide` | ✅ override | ✅ coin-flip winner only | |
+| `prepToggle/Reset/Skip`, `clockAdjust`, `pause/resume` | ✅ | — | |
+| `swapPicks`, `swapChamberPlayers`, `setLoadout` | ✅ either side | ✅ own side, until host confirms | |
+| `submitLineup` / `unsubmitLineup` | ✅ | ✅ own side | |
+| `confirmTeam`, `lockLineups` | ✅ | — | Teams never confirm |
+| `setClearTime` (later) | ✅ | — | |
+| `updateSettings`, `updateRuleset` | ✅ before the draft starts | — | Frozen once the draft starts; changes after that need an explicit host action and are logged |
+
+## 10. Match archive (separate from networking) ✅
+
+Storing finished matches to view later is useful **with or without** networking:
+
+- **Local first:** export and import a `MatchDocument` as a JSON file, and keep an archive list in the browser. This replaces the sheet's Draft History tab.
+- **Networked:** rooms persist their documents. The console lists past matches, and a read-only link opens any of them, with the draft replay.
+- The audit log makes the archive complete: the order, timestamps and overrides are all there.
+
+## 11. Rules as data: what is and isn't configurable
+
+Supporting other tournaments relies on the same match format, so it's planned together.
+
+**Configurable today (`Ruleset`):**
+- the pick/ban order (any length or pattern)
+- the bonus-ban table and the order of bonus bans
+- players per team
+- timers: the per-team clock, prep, and whether clocks run during bonus bans
+- verification: chambers, characters per chamber, the chamber and team caps, weapon costs by category, weapon cost exceptions, and levels
+
+**Still tied to 7.2a:**
+1. **Character costs and points are in `data/characters.json`, not the ruleset.** So are `bannable`, `maxPerTeam` and the allowed constellations. A new cost sheet means editing shared data, and archived matches would show the new costs.
+2. **What each step kind means is code:** ban, pick, joker and extra. That includes joker bans blocking only the opponent and deny-bans being allowed.
+3. **No mirror picks:** a character can be picked once per match across both teams.
+4. **Bonus bans** go to one team, before the snake, from a points difference the host enters by hand. The sheet's level bonus (+5 at level 95, +10 at 100) isn't implemented.
+5. **Structure:** exactly two teams, sides from a coin flip, the chess clock, the 2-chamber mirrored board, and the 8-column recap.
+
+**Plan:**
+- **Split game facts from tournament rules.** `characters.json` keeps the facts: element, rarity, weapon type and art. The ruleset gains a per-character table of costs, points, allowed constellations, `bannable` and `maxPerTeam`, plus weapon pools. Each match then carries everything it was played under.
+- **Ruleset presets as versioned files** (e.g. `rulesets/7.2a.json`), selectable in Settings, alongside JSON import and export.
+- **Named options for likely variations**, not a rules language. Each is an engine option with tests:
+  - `allowMirrorPicks`
+  - where bonus bans happen
+  - clock style (per team or per step; reminder only, per §6.3)
+
+  A genuinely new mechanic is a code change in the engine, with tests.
+
+## 12. Build plan
+
+Each step ships on its own and keeps the offline mode working.
+
+1. **Format first:** `MatchDocument` v2, per-version migrations, import validation, file export/import, and the local archive (§8, §10). Move character costs and points into the ruleset (§11). *No networking.*
+2. **Split console and broadcast** into two pages on one machine, kept in sync through the browser (e.g. `BroadcastChannel`). The host streams the broadcast and drives from the console. This tests the two-window setup before any server work. *No networking.*
+3. **Relay with read-only team views (Option A):** a Firebase project; the console publishes each role's copy; team links are view-only; presence and connection status. **This solves the three-call viewing problem.**
+4. **Team draft input:** lobby and ready check, team hover and lock-in, the visibility settings (§5), pause, the audit log, and the freshness check.
+5. **Team verification:** edit own side, Submit, host Confirm, hidden-until-submitted.
+6. **Clear times** (host entry, team view) and the networked archive.
+
+## 13. Open questions
+
+**Answered (2026-11-30):**
+- One link open per team, so there's no captain question.
+- The coin-flip winner chooses the side on its own client.
+- The broadcast is the host's stream, so it shows hovers. A team's hover reaches that team and the host, never the opposing team.
+- One match runs at a time.
+- Per-match secret links are enough.
+- Start with Option A: the host's console is the authority, over a hosted relay (§4.1).
+- The relay is **Firebase Realtime Database** (§4.2).
+
+**Still open:**
+1. **Firebase project owner:** which club Google account owns the project, and where the database is located (§4.2.1).
+2. **Lineups on the broadcast before submission:** shown live (🟡 default), or held back until both teams submit, to make a reveal moment for viewers?
