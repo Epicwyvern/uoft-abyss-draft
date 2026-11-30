@@ -30,7 +30,18 @@ export interface MatchSettings {
   bonusMode: 'auto' | 'manual';
   bonus: BonusAllocation;
   travelerDisplay: 'both' | 'byTeam';
+  /** Online play only: who sees what before it's final (docs/MULTIPLAYER.md §5). */
+  visibility: Visibility;
 }
+
+export interface Visibility {
+  /** Can the opposing team see a team's hover? (The team itself, console and broadcast always do.) */
+  hoverToEnemy: 'hidden' | 'visible';
+  /** 'onSubmit': a lineup is hidden from everyone but its team until that team submits. */
+  lineupVisibility: 'onSubmit' | 'live';
+}
+
+export const defaultVisibility: Visibility = { hoverToEnemy: 'hidden', lineupVisibility: 'onSubmit' };
 
 export interface CoinFlipState {
   calls: Record<TeamKey, Coin>;
@@ -78,6 +89,7 @@ export function newSettings(): MatchSettings {
     bonusMode: 'auto',
     bonus: { team: null, joker: 0, extra: 0 },
     travelerDisplay: 'both',
+    visibility: { ...defaultVisibility },
   };
 }
 
@@ -140,7 +152,14 @@ export function matchPicks(match: Match): Record<Side, string[]> {
 
 /** Saved matches from before a field existed. */
 export function migrateMatch(m: Match): Match {
-  return { ...m, ruleset: withRulesetDefaults(m.ruleset), verification: m.verification ?? null };
+  const v = m.verification;
+  const team = (t: TeamVerification): TeamVerification => ({ ...t, submitted: t.submitted ?? false });
+  return {
+    ...m,
+    ruleset: withRulesetDefaults(m.ruleset),
+    settings: { ...m.settings, visibility: { ...defaultVisibility, ...m.settings.visibility } },
+    verification: v ? { ...v, teams: { T1: team(v.teams.T1), T2: team(v.teams.T2) } } : null,
+  };
 }
 
 // ---------- clocks ----------
@@ -203,6 +222,8 @@ export type Action =
   | { type: 'swapChamberPlayers'; side: Side }
   | { type: 'setLoadout'; side: Side; pick: number; patch: Partial<Omit<Loadout, 'characterId'>> }
   | { type: 'confirmTeam'; side: Side; confirmed: boolean }
+  /** Online play: a team hands its lineup in (or takes it back / is sent back, which also unconfirms). */
+  | { type: 'setSubmitted'; side: Side; submitted: boolean }
   | { type: 'lockLineups'; locked: boolean }
   | { type: 'load'; match: Match };
 
@@ -352,6 +373,11 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
           const ok = deriveTeam(match.ruleset.verification, t, catalog).canConfirm;
           return ok ? { ...t, confirmed: true } : t;
         });
+
+      case 'setSubmitted':
+        return editTeam(match, action.side, (t) =>
+          action.submitted ? { ...t, submitted: true } : { ...t, submitted: false, confirmed: false },
+        );
 
       case 'lockLineups': {
         const v = match.verification;

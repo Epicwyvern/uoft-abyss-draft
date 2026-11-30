@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react';
+import { useRoom } from '../net/RoomContext';
+import { serverNow } from '../net/time';
 
-/** Current time, re-rendering every `intervalMs` while `active`. */
+/**
+ * Current (server) time, re-rendering every `intervalMs` while `active`. Online, clocks freeze
+ * on screen while the host is disconnected (docs/MULTIPLAYER.md §6.4).
+ */
 export function useNow(active: boolean, intervalMs = 200): number {
-  const [now, setNow] = useState(() => Date.now());
+  const { frozenAt } = useRoom();
+  const [now, setNow] = useState(() => serverNow());
   useEffect(() => {
     if (!active) return;
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), intervalMs);
+    setNow(serverNow());
+    const id = setInterval(() => setNow(serverNow()), intervalMs);
     return () => clearInterval(id);
   }, [active, intervalMs]);
-  return active ? now : Date.now();
+  const t = active ? now : serverNow();
+  return frozenAt !== null ? Math.min(t, frozenAt) : t;
 }
 
 /** m:ss, rounding up so a clock reads 0:00 only when time is truly gone. */

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Side } from '../config/ruleset';
 import type { TeamKey } from '../engine/bonus';
 import type { Action, Coin, Match } from '../engine/match';
+import { isHost, useRoom } from '../net/RoomContext';
+import { serverNow } from '../net/time';
 import { teamLabel } from './SettingsScreen';
 
 interface Props {
@@ -11,6 +14,8 @@ interface Props {
 const FLIP_MS = 1400;
 
 export function CoinFlipScreen({ match, dispatch }: Props) {
+  const room = useRoom();
+  const host = isHost(room);
   const flip = match.coinFlip;
   const { settings } = match;
   const [flipping, setFlipping] = useState(false);
@@ -32,6 +37,10 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
   };
 
   const sides = match.sides;
+  // Online, the winning team chooses on its own client; the console can still choose as an override.
+  const canChoose = host || (room.mode === 'team' && room.team === winner);
+  const choose = (winnerSide: Side) =>
+    host ? dispatch({ type: 'chooseSide', winnerSide }) : room.send({ type: 'chooseSide', winnerSide });
 
   return (
     <div className="screen coinflip">
@@ -43,7 +52,10 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
       <div className="calls">
         {(['A', 'B'] as TeamKey[]).map((k) => (
           <div className={`call ${winner === k ? 'won' : ''} ${winner && winner !== k ? 'lost' : ''}`} key={k}>
-            <div className="call-team">{name(k)}</div>
+            <div className="call-team">
+              {name(k)}
+              {room.team === k && <span className="you-tag">you</span>}
+            </div>
             <div className="call-side">{flip.calls[k] === 'heads' ? 'Heads' : 'Tails'}</div>
           </div>
         ))}
@@ -54,25 +66,34 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
         <div className="coin-face tails">T</div>
       </div>
 
-      {!flip.result && (
-        <button className="primary big" disabled={flipping} onClick={doFlip}>
-          {flipping ? 'Flipping…' : 'Flip coin'}
-        </button>
-      )}
+      {!flip.result &&
+        (host ? (
+          <button className="primary big" disabled={flipping} onClick={doFlip}>
+            {flipping ? 'Flipping…' : 'Flip coin'}
+          </button>
+        ) : (
+          <p className="muted">Waiting for the host to flip…</p>
+        ))}
 
       {flip.result && winner && !sides && (
         <div className="choose">
           <h2>
-            {flip.result === 'heads' ? 'Heads' : 'Tails'}! {name(winner)} wins the flip and chooses a side:
+            {flip.result === 'heads' ? 'Heads' : 'Tails'}! {name(winner)} wins the flip
+            {canChoose ? ' and chooses a side:' : '.'}
           </h2>
-          <div className="row center">
-            <button className="primary big" onClick={() => dispatch({ type: 'chooseSide', winnerSide: 'T1' })}>
-              Team 1 <small>(left · bans first)</small>
-            </button>
-            <button className="primary big" onClick={() => dispatch({ type: 'chooseSide', winnerSide: 'T2' })}>
-              Team 2 <small>(right)</small>
-            </button>
-          </div>
+          {canChoose ? (
+            <div className="row center">
+              <button className="primary big" onClick={() => choose('T1')}>
+                Team 1 <small>(left · bans first)</small>
+              </button>
+              <button className="primary big" onClick={() => choose('T2')}>
+                Team 2 <small>(right)</small>
+              </button>
+            </div>
+          ) : (
+            <p className="muted">Waiting for {name(winner)} to choose a side…</p>
+          )}
+          {room.mode === 'console' && <p className="muted small">The winning team chooses on its own link. Choosing here overrides it.</p>}
         </div>
       )}
 
@@ -81,27 +102,35 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
           <h2>
             Team 1: {name(sides.T1)} · Team 2: {name(sides.T2)}
           </h2>
-          <button className="primary big" onClick={() => dispatch({ type: 'beginDraft', now: Date.now() })}>
-            {match.ruleset.timers.prepEnabled ? 'Continue → Prep time' : 'Continue → Draft'}
-          </button>
+          {host ? (
+            <button className="primary big" onClick={() => dispatch({ type: 'beginDraft', now: serverNow() })}>
+              {match.ruleset.timers.prepEnabled ? 'Continue → Prep time' : 'Continue → Draft'}
+            </button>
+          ) : (
+            <p className="muted">Waiting for the host to start…</p>
+          )}
         </div>
       )}
 
-      <footer className="row center secondary-actions">
-        <button onClick={() => dispatch({ type: 'reflip', teamAHeads: Math.random() < 0.5 })} disabled={flipping}>
-          Re-flip
-        </button>
-        <button onClick={() => setManual((m) => !m)}>Set sides manually</button>
-        <button onClick={() => dispatch({ type: 'backToSettings' })}>← Back to setup</button>
-      </footer>
-      {manual && (
-        <div className="row center">
-          {(['A', 'B'] as TeamKey[]).map((k) => (
-            <button key={k} onClick={() => { dispatch({ type: 'setSides', t1: k }); setManual(false); }}>
-              {name(k)} is Team 1
+      {host && (
+        <>
+          <footer className="row center secondary-actions">
+            <button onClick={() => dispatch({ type: 'reflip', teamAHeads: Math.random() < 0.5 })} disabled={flipping}>
+              Re-flip
             </button>
-          ))}
-        </div>
+            <button onClick={() => setManual((m) => !m)}>Set sides manually</button>
+            <button onClick={() => dispatch({ type: 'backToSettings' })}>← Back to setup</button>
+          </footer>
+          {manual && (
+            <div className="row center">
+              {(['A', 'B'] as TeamKey[]).map((k) => (
+                <button key={k} onClick={() => { dispatch({ type: 'setSides', t1: k }); setManual(false); }}>
+                  {name(k)} is Team 1
+                </button>
+              ))}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

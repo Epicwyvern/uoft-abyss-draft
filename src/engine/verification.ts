@@ -38,6 +38,11 @@ export interface TeamVerification {
   /** chamberPlayers[c] = index into the team's player list. */
   chamberPlayers: number[];
   confirmed: boolean;
+  /**
+   * Online play: the team has handed its lineup in (docs/MULTIPLAYER.md §5.2). Edits don't clear it;
+   * the team must take it back first, and the host can send it back. Unused in local mode.
+   */
+  submitted: boolean;
 }
 
 export interface VerificationState {
@@ -112,7 +117,20 @@ function newTeam(rules: VerificationRules, picks: string[], catalog: Catalog): T
     loadouts: picks.map((id) => newLoadout(rules, mustChar(catalog, id))),
     chamberPlayers: Array.from({ length: rules.chambers }, (_, i) => i),
     confirmed: false,
+    submitted: false,
   };
+}
+
+/**
+ * The same team with every choice reset to defaults: what a viewer gets while a lineup is hidden.
+ * Only the picks (already public from the draft) survive, so nothing private leaks.
+ */
+export function blankTeam(rules: VerificationRules, team: TeamVerification, catalog: Catalog): TeamVerification {
+  return newTeam(
+    rules,
+    team.loadouts.map((l) => l.characterId),
+    catalog,
+  );
 }
 
 /**
@@ -136,7 +154,7 @@ export function buildVerification(
       changed = true;
       return newLoadout(rules, mustChar(catalog, id));
     });
-    return { ...old, loadouts, confirmed: old.confirmed && !changed };
+    return { ...old, loadouts, confirmed: old.confirmed && !changed, submitted: (old.submitted ?? false) && !changed };
   };
   return { teams: { T1: team('T1'), T2: team('T2') }, locked: false };
 }

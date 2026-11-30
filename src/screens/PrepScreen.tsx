@@ -1,5 +1,7 @@
 import { formatClock, useNow } from '../hooks/useNow';
 import { prepRemaining, type Action, type Match } from '../engine/match';
+import { isHost, useRoom } from '../net/RoomContext';
+import { serverNow } from '../net/time';
 import { teamLabel } from './SettingsScreen';
 
 interface Props {
@@ -8,6 +10,7 @@ interface Props {
 }
 
 export function PrepScreen({ match, dispatch }: Props) {
+  const room = useRoom();
   const running = match.prep.since !== null;
   const now = useNow(running);
   const left = prepRemaining(match.prep, now);
@@ -22,15 +25,21 @@ export function PrepScreen({ match, dispatch }: Props) {
         </span>
       </header>
       <div className={`big-clock ${left === 0 ? 'expired' : ''}`}>{formatClock(left)}</div>
-      <div className="row center">
-        <button className="primary big" onClick={() => dispatch({ type: 'prepToggle', now: Date.now() })}>
-          {running ? 'Pause' : left === match.ruleset.timers.prepSeconds * 1000 ? 'Start prep' : 'Resume'}
-        </button>
-        <button onClick={() => dispatch({ type: 'prepReset' })}>Reset</button>
-      </div>
-      <button className="primary big" onClick={() => dispatch({ type: 'prepSkip', now: Date.now() })}>
-        Start the draft →
-      </button>
+      {isHost(room) ? (
+        <>
+          <div className="row center">
+            <button className="primary big" onClick={() => dispatch({ type: 'prepToggle', now: serverNow() })}>
+              {running ? 'Pause' : left === match.ruleset.timers.prepSeconds * 1000 ? 'Start prep' : 'Resume'}
+            </button>
+            <button onClick={() => dispatch({ type: 'prepReset' })}>Reset</button>
+          </div>
+          <button className="primary big" onClick={() => dispatch({ type: 'prepSkip', now: serverNow() })}>
+            Start the draft →
+          </button>
+        </>
+      ) : (
+        <p className="muted center-text">The host starts the draft when prep is over.</p>
+      )}
     </div>
   );
 }

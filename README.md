@@ -1,12 +1,31 @@
 # UofT Spiral Abyss Draft
 
-UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match. The host shares their screen over Discord and drives the interface while both teams call out their picks and bans.
+UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match.
 
-The tournament flow has five steps: **draft creation**, **draft**, **character verification**, **clear times**, and **winner announcement**. Version **0.1.2** covers the first three. Clear times and the winner screen are planned.
+The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.3** covers the first three. Clear times and the winner screen are planned.
 
 **Live:** [epicwyvern.github.io/uoft-abyss-draft](https://epicwyvern.github.io/uoft-abyss-draft/)
 
-This is a host-side tool, not a networked client. Players don't connect to it, and every match is stored only in the host's browser.
+A match can run two ways:
+- **Offline:** the host drives everything in one browser and shares their screen, as in earlier versions.
+- **Online** (new in 0.1.3, in testing): each team picks, bans and enters its lineup from its own link, while the host runs the match from a console and streams a read-only broadcast window. See [Online play](#online-play-in-testing).
+
+## What's new in 0.1.3
+
+Released November 30, 2026.
+
+- **Online play:** built for events that run in three Discord calls, where each team strategises in its own call and can't watch the host's stream.
+  - **Go online →** on Draft Setup turns the host's tab into the **console** and creates three links: one per team, posted in each team's text channel, and a **broadcast** window the host shares in the main call.
+  - **Lobby and ready check:** teams press Ready before the coin flip (the host can start anyway).
+  - **Coin flip:** the winning team chooses its side on its own link.
+  - **Draft:** the team on the clock clicks a character (its **hover**) and presses **Lock in**. The broadcast and console follow the hover live; the enemy team sees it only if the match allows. The console keeps every host control, including undo.
+  - **Team Verification:** each team first sees only its own two chambers, edits them and presses **Submit lineup**. The host **Confirms** it or **Sends it back** (**Force submit** for emergencies). After confirmation the team sees the full board.
+  - **Two new match settings:** draft hover hidden from or visible to the enemy team (default hidden), and Team Verification lineups hidden from everyone until that team submits, or live (default hidden).
+  - **Console bar:** connection dots for each team and the broadcast, **Pause** (stops the clocks and team input), **Links** (copy, open, or replace a leaked link), **Log** (every action with who did it and when), and **End online** (deletes the room; the match stays in the host's browser).
+  - **Resilience:** if the host disconnects, teams see a banner and the clocks stop; when the console reopens, the clocks get the time back. Requests that arrive after the board has changed, such as a lock-in right after an undo, are refused and the team is told why.
+  - **Relay:** Firebase Realtime Database (free plan, US region), with security rules in [database.rules.json](database.rules.json). Rooms idle for 48 hours are deleted.
+- **Renamed:** character verification is now **Team Verification** throughout the app.
+- **Offline mode is unchanged:** without going online, everything works as in 0.1.2. Saved matches from 0.1.2 still load.
 
 ## What's new in 0.1.2
 
@@ -71,9 +90,9 @@ The earlier **0.1.0** stage was discovery: studying the tournament rules and Exc
 1. The bonus team makes its bonus bans first: all joker bans, then all extra bans.
 2. The 20-step snake follows: T1 ban, T2 ban, six picks, T2 ban, T1 ban, then eight more picks. Each team ends with 2 bans and 8 picks.
 3. For each step, the host selects the character a player names (click, or type and press Enter) and locks it in.
-4. When all steps are filled, the screen shows **Draft complete**. Choose **Continue to Verification**.
+4. When all steps are filled, the screen shows **Draft complete**. Choose **Continue to Team Verification**.
 
-### Character verification
+### Team Verification
 
 Both teams are on one board. Team 1 is on the left, Team 2 is on the right and mirrored, so the inner chambers line up.
 
@@ -91,6 +110,21 @@ Both teams are on one board. Team 1 is on the left, Team 2 is on the right and m
 6. The **draft recap** underneath shows each team's bans and picks in draft order. It replays the draft step by step, looping with a 5-second hold, until stopped. Hovering a pick highlights its card on the board.
 
 **Back to draft** keeps the lineups. If a pick is undone and changed, only that character's loadout starts fresh.
+
+### Online play (in testing)
+
+Each team can play from its own link while the host runs the match and streams a broadcast window. Design and setup: [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md).
+
+1. On **Draft Setup**, choose the two **Online play** options (draft hover: hidden from or visible to the enemy; Team Verification lineups: hidden until each team submits, or live), then **Go online →**. The page becomes the **console**, with a bar along the bottom.
+2. **Links** gives a link for each team (post it in that team's Discord text channel) and one for the **broadcast** (open it on the host's machine and share it in the main call). **New link** replaces a team's link if it leaks.
+3. Teams open their links and press **Ready**. The host starts with the coin flip, and the winning team chooses its side on its own link.
+4. In the draft, the team on the clock clicks a character (its hover) and presses **Lock in**. The console can still do everything, including undo.
+5. In Team Verification, each team edits only its own two chambers and presses **Submit lineup**. The host **Confirms** it, or **Sends it back**; **Force submit** is for emergencies. After confirmation, the team sees the full board.
+6. **Pause** stops the clocks and team input. If the host disconnects, teams see a banner and the clocks stop until the host is back. **Log** lists every action with who made it and when. **End online** deletes the room; the match stays in the host's browser.
+
+The host must run the console from the same browser the whole match (not a private window): the console link only works in the browser that pressed **Go online**. Reloading the console tab is safe.
+
+Setting `firebaseConfig` to `null` in [src/net/firebaseConfig.ts](src/net/firebaseConfig.ts) switches online play to a **test mode** where links only work in other tabs of the same browser.
 
 ### Planned
 
@@ -121,6 +155,7 @@ Source research (Enka, Ambr/Yatta, and why genshin.dev and others weren't used) 
 - Vitest 3 for the rules engine tests
 - Plain CSS
 - Enka.Network for character and weapon art
+- Firebase Realtime Database and anonymous sign-in for online play (loaded only when a match goes online)
 - GitHub Pages and GitHub Actions for hosting and deployment
 
 ## Local setup
@@ -150,7 +185,7 @@ npm run typecheck
 npm test
 ```
 
-The 69 unit tests cover:
+The 91 unit tests cover:
 - the 7.2a pick/ban order and per-team slot counts
 - bonus ban order and tier boundaries (including exactly 50 and 179/180)
 - availability: picked and banned characters, Traveler ×2, extra bans for both teams, joker bans for the opponent only, deny-bans
@@ -159,14 +194,18 @@ The 69 unit tests cover:
 - undo, reset, and automatic bonus bans from points
 - verification costs against the sheet's real match (Team 1 5 + 3 = 8, Team 2 3 + 3 = 6), chamber and team caps, weapon cost rules (Exaiphanes Blade free for everyone), Traveler in both chambers, missing or forbidden constellations, wrong weapon types, swaps, confirm and lock, and returning to the draft
 - the data files: 243 weapons, no skins, and a usable weapon for every character
+- online play: turn and legality checks on team requests, refusing out-of-date lock-ins, hover and lineup visibility for each viewer (nothing hidden leaks into another viewer's copy), submit, confirm, send back and force submit, pause, clock credit after a host outage, wrong-key requests, connection tracking, and deleting ended and idle rooms
 
-They check the rules engine, not the visual layout. The 0.1.1 flow was also walked through end to end in a real Chrome window: setup, coin flip, prep, and a partial draft with image loading, undo, and refresh.
+They check the rules engine, not the visual layout. The 0.1.3 online flow was also run end to end in headless Edge against the live Firebase project, with each team in its own browser profile: lobby, coin flip, a full 20-step draft from the team links, Team Verification with submit and confirm, pause, and ending the session. The security rules were probed separately: a second user holding only one team's link could not read the full state, list or find the other team's copy, write any match data, read the request queue, or delete the room.
 
 ## Deployment and limitations
 
 Every push to `main` runs the tests, builds the app, and publishes `dist/` to GitHub Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
 
-- **Single host:** state lives in one browser's local storage. There's no sync between devices or viewers, and clearing site data erases the saved match.
+- **Offline storage:** offline, the match lives in one browser's local storage, and clearing site data erases it.
+- **Online play is new:** it has been tested end to end but not yet at a live event, on phones, or across different networks. Offline mode is the fallback if anything goes wrong on match day.
+- **One console browser:** online, the room belongs to the browser that went online. Clearing that browser's site data mid-match locks the host out of the room.
+- **Same link twice:** opening a team's link in two places isn't blocked; both copies work.
 - **Image dependency:** art depends on Enka's CDN being available. Images that fail show element-coloured tiles, and the draft keeps working.
 - **First load:** background caching downloads roughly 250 MB of splash art the first time. Browsers then cache it for up to 180 days.
 - **Visual design:** the current dark theme is functional styling. The Genshin-style typeface and UI treatment from the design references haven't been applied yet.
@@ -178,14 +217,16 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 - Clear times and winner announcement (the rest of the five-step flow).
 - A visual design pass using the typeface, UI, and asset references (side busts, character cards, banner art).
 - Saved ruleset presets, instead of JSON export and import only.
-- Match export for records, to replace the spreadsheet's Draft History tab.
+- Match export and a match archive, to replace the spreadsheet's Draft History tab ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) §10).
+- A Team Verification option for any level (1–100), not just 80 and above.
+- A weekly GitHub Action that checks image links and adds new characters, weapons and artifact sets.
 - A per-patch script to fill in Enka IDs and image names for new characters.
 
 ## Docs
 
 - [docs/DRAFT_PHASE.md](docs/DRAFT_PHASE.md): the draft creation and draft spec, with every rule and decision.
-- [docs/VERIFICATION_PHASE.md](docs/VERIFICATION_PHASE.md): the character verification spec.
-- [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): initial design for networked play (console, broadcast and team clients), the match format, and what the ruleset does and doesn't cover yet.
+- [docs/VERIFICATION_PHASE.md](docs/VERIFICATION_PHASE.md): the Team Verification spec.
+- [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): online play: design, decisions, build status, and Firebase setup (§12.2).
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.
 - [docs/DISCOVERY.md](docs/DISCOVERY.md): initial discovery across all five steps.
 

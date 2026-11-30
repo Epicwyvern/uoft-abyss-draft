@@ -4,11 +4,14 @@ import { CHARACTERS } from '../data/characters';
 import { buildSteps } from '../engine/draft';
 import type { TeamKey } from '../engine/bonus';
 import { teamTotal, type Action, type Match, type MatchSettings, type TeamSettings } from '../engine/match';
+import { useRoom } from '../net/RoomContext';
 import { RulesetEditor } from './RulesetEditor';
 
 interface Props {
   match: Match;
   dispatch: (a: Action) => void;
+  /** Offline app only: start an online session for this match. */
+  onGoOnline?: () => void;
 }
 
 const TEAM_KEYS: TeamKey[] = ['A', 'B'];
@@ -34,7 +37,8 @@ function usePreload(): PreloadProgress | null {
   return progress;
 }
 
-export function SettingsScreen({ match, dispatch }: Props) {
+export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
+  const room = useRoom();
   const { settings, ruleset } = match;
   const players = ruleset.playersPerTeam;
   const progress = usePreload();
@@ -55,6 +59,10 @@ export function SettingsScreen({ match, dispatch }: Props) {
   if (bonus.team && bonus.joker + bonus.extra === 0) problems.push('A bonus team is set but has 0 bonus bans.');
 
   const start = () => dispatch({ type: 'startCoinFlip', teamAHeads: Math.random() < 0.5 });
+  // Online: both teams press Ready before the coin flip; the host can start anyway (§6.1).
+  const notReady = room.mode === 'console' ? TEAM_KEYS.filter((k) => !room.ready[k]) : [];
+  const vis = settings.visibility;
+  const setVis = (patch: Partial<MatchSettings['visibility']>) => update({ visibility: { ...vis, ...patch } });
 
   return (
     <div className="screen settings">
@@ -237,6 +245,47 @@ export function SettingsScreen({ match, dispatch }: Props) {
       </section>
 
       <section className="card">
+        <h2>Online play</h2>
+        <p className="muted small">
+          Each team gets its own link to pick, ban and enter its lineup. These choices only matter online.
+        </p>
+        <div className="row">
+          <label className="field">
+            <span>Draft hover</span>
+            <select value={vis.hoverToEnemy} onChange={(e) => setVis({ hoverToEnemy: e.target.value as typeof vis.hoverToEnemy })}>
+              <option value="hidden">Hidden from the enemy team</option>
+              <option value="visible">Visible to the enemy team</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Team Verification lineups</span>
+            <select
+              value={vis.lineupVisibility}
+              onChange={(e) => setVis({ lineupVisibility: e.target.value as typeof vis.lineupVisibility })}
+            >
+              <option value="onSubmit">Hidden from everyone until that team submits</option>
+              <option value="live">Live: everyone sees changes as they're made</option>
+            </select>
+          </label>
+          {onGoOnline && (
+            <button className="primary" onClick={onGoOnline}>
+              Go online →
+            </button>
+          )}
+        </div>
+        {room.mode === 'console' && (
+          <div className="ready-row">
+            {TEAM_KEYS.map((k) => (
+              <span key={k} className={`ready-pill ${room.ready[k] ? 'on' : ''}`}>
+                <span className={`dot ${room.connected[k] ? 'on' : ''}`} />
+                {teamLabel(settings, k)}: {!room.connected[k] ? 'not connected' : room.ready[k] ? 'ready' : 'connected, not ready'}
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="card">
         <button className="link" onClick={() => setShowRules((s) => !s)}>
           {showRules ? '▾' : '▸'} Advanced: tournament rules
         </button>
@@ -257,9 +306,18 @@ export function SettingsScreen({ match, dispatch }: Props) {
             {p}
           </div>
         ))}
-        <button className="primary big" disabled={problems.length > 0} onClick={start}>
-          Start Draft → Coin flip
-        </button>
+        {notReady.length > 0 && problems.length === 0 ? (
+          <div className="row center">
+            <span className="muted">Waiting for {notReady.map((k) => teamLabel(settings, k)).join(' and ')} to press Ready…</span>
+            <button onClick={start} title="Skip the ready check">
+              Start anyway
+            </button>
+          </div>
+        ) : (
+          <button className="primary big" disabled={problems.length > 0} onClick={start}>
+            Start Draft → Coin flip
+          </button>
+        )}
       </footer>
     </div>
   );

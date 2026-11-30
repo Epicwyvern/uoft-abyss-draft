@@ -180,7 +180,8 @@ The server sends each role **its own filtered copy** of the match. A team client
 - In "On submit" mode the host can't see or edit a team's lineup before it's submitted, but can **force-submit** it from the console if something goes wrong (§9). After submission the host can edit or un-submit it as usual; un-submitting hides it again until the team resubmits.
 - **Trust note:** in Option A the host's console is the authority, so a team's unsubmitted edits pass through the host's browser. The console doesn't display them, but they're not cryptographically hidden from the host. The host is trusted, so this is acceptable; Option B would keep them on the server.
 - Local (offline) mode has a single board, so this setting doesn't apply there.
-- Any edit after Submit, by the team or by the host, un-submits that team, the same way edits un-confirm today.
+- A team can't edit after it submits; it presses **Take back to edit** first (until the host confirms). A host edit after submission un-confirms the team but keeps it submitted, so the lineup doesn't disappear from the host's view. **Send back** un-submits it.
+- **The team client** shows only the team's own two chambers until the host confirms its lineup, then switches to the full board the broadcast sees (2026-11-30).
 
 ### 5.3 New settings
 
@@ -248,7 +249,7 @@ Every accepted request is recorded with who sent it and when, using the server's
 interface LogEntry {
   seq: number;              // position in the room's history
   at: number;               // server time (ms)
-  by: 'console' | 'T1' | 'T2' | 'server';
+  by: 'console' | 'A' | 'B' | 'server';   // teams by link (A/B), since sides change per match
   action: Action;           // the reducer action as applied
 }
 ```
@@ -351,6 +352,32 @@ Each step ships on its own and keeps the offline mode working.
 4. **Team draft input:** lobby and ready check, team hover and lock-in, the visibility settings (§5), pause, the audit log, and the freshness check.
 5. **Team verification:** edit own side, Submit, host Confirm, hidden-until-submitted.
 6. **Clear times** (host entry, team view) and the networked archive.
+
+**Status (2026-11-30):** steps 2–5 are built, ahead of step 1 (the archive isn't needed to play online). Step 3 waits only on the Firebase project; until it's configured, online play runs in **same-browser test mode** (tabs of one browser share the room through `localStorage`).
+
+| Piece | Where |
+|---|---|
+| Rules of online play: request checks, per-viewer filtering, pause, outage credit | `src/net/authority.ts` |
+| Console side of a room (reads requests, publishes copies, audit log, re-issue links, end/sweep) | `src/net/host.ts` |
+| Team / broadcast side | `src/net/client.ts` |
+| Relay interface + in-memory test relay; same-browser relay; Firebase relay | `src/net/relay.ts`, `localRelay.ts`, `firebaseRelay.ts` |
+| Links, paths, request and view types | `src/net/protocol.ts` |
+| Console bar (status, Pause, Links, Log, End online), lobby | `src/net/ConsoleBar.tsx`, `src/screens/LobbyScreen.tsx` |
+| Security rules | `database.rules.json` |
+
+**Notes from the build:**
+- Match state and views are stored in the relay as JSON strings, because Firebase drops empty arrays and `null`s.
+- The 48-hour cleanup (§4.2.1) has no server to run it. Whenever a console opens a room, it deletes any room idle for 48 hours; the security rules allow exactly that.
+- "Opened elsewhere" for a second copy of a team link (§3) isn't built; both copies would work.
+
+### 12.2 Firebase setup (one time)
+
+1. Sign in to the Firebase console with the owning Google account and **create a project** (decline Google Analytics).
+2. **Build → Authentication → Get started → Sign-in method → Anonymous → Enable.**
+3. **Build → Realtime Database → Create database**, location **United States (us-central1)**, start in **locked mode**.
+4. In the database's **Rules** tab, paste the contents of `database.rules.json` and **Publish**.
+5. **Project settings → Your apps → Web (`</>`)** → register the app (no hosting) → copy the `firebaseConfig` object into `src/net/firebaseConfig.ts`, replacing `null`.
+6. Push. The site rebuilds, and "Go online" now uses Firebase: team links work from any device.
 
 ### 12.1 Testing ✅
 

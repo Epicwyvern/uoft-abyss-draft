@@ -1,10 +1,20 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from 'react';
 import type { Side, VerificationRules } from '../config/ruleset';
 import { CHARACTER_BY_ID, ELEMENTS, type Character, type Element } from '../data/characters';
 import { ARTIFACT_BY_ID, WEAPON_BY_ID } from '../data/equipment';
 import { CharacterArt } from '../components/CharacterArt';
 import { ElementIcon } from '../components/ElementIcon';
-import { matchDraft, type Action, type Match } from '../engine/match';
+import { matchDraft, sideOf, type Action, type Match } from '../engine/match';
+import { isHost, useRoom } from '../net/RoomContext';
 import { consMatters, deriveTeam, type Loadout, type PickCost, type TeamVerification, type TeamView } from '../engine/verification';
 import { catalog } from '../state/useMatch';
 import { teamLabel } from './SettingsScreen';
@@ -37,6 +47,9 @@ interface SelectState {
 }
 
 export function VerificationScreen({ match, dispatch }: Props) {
+  const room = useRoom();
+  const host = isHost(room);
+  const online = room.mode !== 'local';
   const v = match.verification!;
   const rules = match.ruleset.verification;
   const sides = match.sides!;
@@ -49,6 +62,20 @@ export function VerificationScreen({ match, dispatch }: Props) {
     [rules, v],
   );
   const readOnly = v.locked;
+
+  const mySide = room.team ? sideOf(match, room.team) : null;
+  // A team works on its own lineup alone until the host confirms it; then it sees the full board.
+  const ownOnly = room.mode === 'team' && !!mySide && !v.teams[mySide].confirmed;
+  const shownSides: Side[] = ownOnly ? [mySide!] : SIDES;
+  const hidden = (side: Side) => room.hiddenLineups.includes(side);
+  /** Who may edit this side's lineup right now. */
+  const canEdit = (side: Side): boolean => {
+    if (readOnly || hidden(side)) return false;
+    if (room.mode === 'local') return true;
+    if (room.mode === 'console') return true; // the authority refuses what's not allowed
+    if (room.mode === 'team') return side === mySide && !v.teams[side].submitted && !v.teams[side].confirmed;
+    return false;
+  };
 
   const [swapSrc, setSwapSrc] = useState<BoardPos | null>(null);
   const [drag, setDrag] = useState<BoardPos | null>(null);
@@ -69,10 +96,69 @@ export function VerificationScreen({ match, dispatch }: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [select, popover]);
 
+  // Teams send requests (always for their own side); the host dispatches directly.
   const setLoadout = (side: Side, pick: number, patch: Partial<Omit<Loadout, 'characterId'>>) =>
-    dispatch({ type: 'setLoadout', side, pick, patch });
+    host ? dispatch({ type: 'setLoadout', side, pick, patch }) : room.send({ type: 'setLoadout', pick, patch });
 
-  const swap = (side: Side, a: number, b: number) => dispatch({ type: 'swapPicks', side, a, b });
+  const swap = (side: Side, a: number, b: number) =>
+    host ? dispatch({ type: 'swapPicks', side, a, b }) : room.send({ type: 'swapPicks', a, b });
+
+  const swapPlayers = (side: Side) => (host ? dispatch({ type: 'swapChamberPlayers', side }) : room.send({ type: 'swapChamberPlayers' }));
+
+  /** The buttons under a team's lineup, by who's looking. */
+  const footer = (side: Side): ReactNode => {
+    const t = v.teams[side];
+    const tv = views[side];
+    if (room.mode === 'local') {
+      return (
+        <button className={t.confirmed ? '' : 'primary'} disabled={readOnly || (!t.confirmed && !tv.canConfirm)} onClick={() => dispatch({ type: 'confirmTeam', side, confirmed: !t.confirmed })}>
+          {t.confirmed ? 'Unconfirm' : `Confirm ${teamName(side)}`}
+        </button>
+      );
+    }
+    if (room.mode === 'console') {
+      if (t.confirmed) return <button disabled={readOnly} onClick={() => dispatch({ type: 'confirmTeam', side, confirmed: false })}>Unconfirm</button>;
+      if (!t.submitted) {
+        return (
+          <button disabled={readOnly} title="Emergency only: submits the lineup as it stands" onClick={() => dispatch({ type: 'setSubmitted', side, submitted: true })}>
+            Force submit
+          </button>
+        );
+      }
+      return (
+        <>
+          <button className="primary" disabled={readOnly || !tv.canConfirm} onClick={() => dispatch({ type: 'confirmTeam', side, confirmed: true })}>
+            Confirm {teamName(side)}
+          </button>
+          <button disabled={readOnly} title="Return the lineup to the team for changes" onClick={() => dispatch({ type: 'setSubmitted', side, submitted: false })}>
+            Send back
+          </button>
+        </>
+      );
+    }
+    if (room.mode === 'team' && side === mySide) {
+      if (t.confirmed) return null;
+      if (t.submitted) {
+        return <button onClick={() => room.send({ type: 'submitLineup', submitted: false })}>Take back to edit</button>;
+      }
+      return (
+        <button className="primary" disabled={!tv.canConfirm || room.paused} onClick={() => room.send({ type: 'submitLineup', submitted: true })}>
+          Submit lineup
+        </button>
+      );
+    }
+    return null;
+  };
+
+  /** Online status line under a team's lineup. */
+  const status = (side: Side): string | null => {
+    if (!online) return null;
+    const t = v.teams[side];
+    if (t.confirmed) return 'Confirmed by the host';
+    if (t.submitted) return room.mode === 'team' && side === mySide ? 'Submitted. Waiting for the host to confirm…' : 'Submitted';
+    if (hidden(side)) return `Hidden until ${teamName(side)} submits`;
+    return room.mode === 'team' && side === mySide ? null : 'Not submitted yet';
+  };
 
   const onSwapButton = (side: Side, pos: number) => {
     if (swapSrc && swapSrc.side === side && swapSrc.pos !== pos) {
@@ -94,22 +180,26 @@ export function VerificationScreen({ match, dispatch }: Props) {
   const selectLoadout = select ? v.teams[select.side].loadouts[select.pick] : undefined;
 
   return (
-    <div className="verify">
+    <div className={`verify mode-${room.mode}`}>
       <header className="v-top">
-        <h1>Verification</h1>
+        <h1>Team Verification</h1>
         <div className="v-top-mid">
           {settings.matchLabel && <span className="v-label">{settings.matchLabel}</span>}
-          <span className="muted small">
-            Drag a card onto another (or ⇄ then ⇄) to swap · click the level / C# badges · click the weapon or artifact tiles
-          </span>
+          {(host || ownOnly) && (
+            <span className="muted small">
+              Drag a card onto another (or ⇄ then ⇄) to swap · click the level / C# badges · click the weapon or artifact tiles
+            </span>
+          )}
         </div>
-        <button disabled={readOnly} title={readOnly ? 'Unlock the lineups first' : 'Lineups are kept'} onClick={() => dispatch({ type: 'backToDraft' })}>
-          ← Back to draft
-        </button>
+        {host && (
+          <button disabled={readOnly} title={readOnly ? 'Unlock the lineups first' : 'Lineups are kept'} onClick={() => dispatch({ type: 'backToDraft' })}>
+            ← Back to draft
+          </button>
+        )}
       </header>
 
-      <div className="v-board">
-        {SIDES.map((side) => (
+      <div className={`v-board ${ownOnly ? 'single' : ''}`}>
+        {shownSides.map((side) => (
           <TeamPanel
             key={side}
             side={side}
@@ -118,14 +208,17 @@ export function VerificationScreen({ match, dispatch }: Props) {
             team={v.teams[side]}
             tv={views[side]}
             rules={rules}
-            readOnly={readOnly}
+            readOnly={!canEdit(side)}
+            hidden={hidden(side)}
+            you={side === mySide}
+            status={status(side)}
+            footer={footer(side)}
             variant={variantFor(side)}
             swapSrc={swapSrc}
             dropPos={dropPos}
             highlight={highlight}
             onSwapButton={onSwapButton}
-            onSwapPlayers={() => dispatch({ type: 'swapChamberPlayers', side })}
-            onConfirm={(confirmed) => dispatch({ type: 'confirmTeam', side, confirmed })}
+            onSwapPlayers={() => swapPlayers(side)}
             onPopover={openPopover}
             onSelect={(kind, pick) => setSelect({ kind, side, pick })}
             drag={{
@@ -150,7 +243,7 @@ export function VerificationScreen({ match, dispatch }: Props) {
         ))}
       </div>
 
-      <div className="v-continue">
+      {host && <div className="v-continue">
         {readOnly ? (
           <>
             <span className="v-locked">🔒 Lineups locked</span>
@@ -169,7 +262,8 @@ export function VerificationScreen({ match, dispatch }: Props) {
         <button className="primary" disabled title="Clear Times is the next phase; it isn't built yet">
           Continue to Clear Times →
         </button>
-      </div>
+      </div>}
+      {!host && readOnly && <div className="v-continue"><span className="v-locked">🔒 Lineups locked</span></div>}
 
       <DraftRecap
         view={view}
@@ -242,20 +336,25 @@ interface TeamPanelProps {
   tv: TeamView;
   rules: VerificationRules;
   readOnly: boolean;
+  /** Online: this viewer can't see the lineup yet; the cards show defaults under an overlay. */
+  hidden: boolean;
+  /** This is the viewing team's own lineup. */
+  you: boolean;
+  status: string | null;
+  footer: ReactNode;
   variant: number | undefined;
   swapSrc: BoardPos | null;
   dropPos: BoardPos | null;
   highlight: Highlight | null;
   onSwapButton: (side: Side, pos: number) => void;
   onSwapPlayers: () => void;
-  onConfirm: (confirmed: boolean) => void;
   onPopover: (kind: Popover['kind'], side: Side, pick: number, el: HTMLElement) => void;
   onSelect: (kind: SelectState['kind'], pick: number) => void;
   drag: DragHandlers;
 }
 
 function TeamPanel(props: TeamPanelProps) {
-  const { side, name, players, team, tv, rules, readOnly } = props;
+  const { side, name, players, team, tv, rules, readOnly, hidden } = props;
   // Mirrored heights: the inner chambers (T1 Chamber 2, T2 Chamber 1) sit low and line up.
   const lowIndex = side === 'T1' ? 1 : 0;
   const playerName = (c: number) => {
@@ -265,23 +364,35 @@ function TeamPanel(props: TeamPanelProps) {
   const shown = tv.errors.slice(0, 2).join(' · ') + (tv.errors.length > 2 ? ` · +${tv.errors.length - 2} more` : '');
 
   return (
-    <section className={`v-team ${side}`}>
+    <section className={`v-team ${side} ${hidden ? 'hidden' : ''}`}>
       <div className="v-team-head">
         <div className={`v-check ${team.confirmed ? 'on' : ''}`} title={team.confirmed ? 'Confirmed' : 'Not confirmed'}>
           ✓
         </div>
         <div>
-          <div className="v-team-name">{name}</div>
+          <div className="v-team-name">
+            {name}
+            {props.you && <span className="you-tag">you</span>}
+          </div>
           <div className="v-costline">
-            Character costs {tv.characterCost} · Weapon costs {tv.weaponCost}
+            {hidden ? '—' : `Character costs ${tv.characterCost} · Weapon costs ${tv.weaponCost}`}
           </div>
         </div>
-        <div className={`v-total ${tv.over ? 'over' : ''}`}>
-          {tv.total} / {rules.costCapPerTeam}
+        <div className={`v-total ${!hidden && tv.over ? 'over' : ''}`}>
+          {hidden ? '?' : tv.total} / {rules.costCapPerTeam}
           <small>team</small>
         </div>
       </div>
 
+      <div className="v-chambers-wrap">
+      {hidden && (
+        <div className="v-hidden-overlay">
+          <div>
+            <b>Lineup hidden</b>
+            <span>Revealed when {name} submits</span>
+          </div>
+        </div>
+      )}
       <div className="v-chambers" style={{ gridTemplateColumns: `repeat(${tv.chambers.length}, 1fr)` }}>
         {tv.chambers.map((ch) => (
           <div key={ch.index} className={`v-chamber ${ch.index === lowIndex ? 'low' : ''} ${ch.over ? 'over' : ''}`}>
@@ -307,17 +418,16 @@ function TeamPanel(props: TeamPanelProps) {
         ))}
       </div>
 
+      </div>
+
       <div className="v-foot">
-        <button
-          className={team.confirmed ? '' : 'primary'}
-          disabled={readOnly || (!team.confirmed && !tv.canConfirm)}
-          onClick={() => props.onConfirm(!team.confirmed)}
-        >
-          {team.confirmed ? 'Unconfirm' : `Confirm ${name}`}
-        </button>
-        <div className="v-reason" title={tv.errors.join('\n')}>
-          {shown}
-        </div>
+        {props.footer}
+        {props.status && <span className={`v-status ${team.confirmed ? 'ok' : team.submitted ? 'sub' : ''}`}>{props.status}</span>}
+        {!hidden && !team.confirmed && (
+          <div className="v-reason" title={tv.errors.join('\n')}>
+            {shown}
+          </div>
+        )}
       </div>
     </section>
   );

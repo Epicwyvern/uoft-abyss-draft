@@ -186,7 +186,7 @@ function VerificationEditor({ rules, onChange }: { rules: VerificationRules; onC
 
   return (
     <div>
-      <h3>Verification</h3>
+      <h3>Team Verification</h3>
       <div className="row">
         <NumberField label="Chambers" min={1} value={rules.chambers} onChange={(chambers) => set({ chambers })} />
         <NumberField label="Characters per chamber" min={1} value={rules.charactersPerChamber} onChange={(charactersPerChamber) => set({ charactersPerChamber })} />
