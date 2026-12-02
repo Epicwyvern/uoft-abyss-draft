@@ -3,6 +3,7 @@ import type { TeamKey } from '../engine/bonus';
 import { unavailableReason, type RulesLookup } from '../engine/draft';
 import { matchDraft, sideOf, type Action, type Match } from '../engine/match';
 import { blankTeam, deriveTeam, type Catalog } from '../engine/verification';
+import { runLabel } from '../engine/clearTimes';
 import type { AuditEntry, ConsoleAction, RoomView, TeamRequest, Viewer } from './protocol';
 
 /**
@@ -66,7 +67,7 @@ function sideName(match: Match, side: Side): string {
 // ---------- console ----------
 
 /** Actions the host types fast (settings fields): accepted, but not worth an audit line each. */
-const QUIET: ReadonlySet<string> = new Set(['updateSettings', 'updateRuleset']);
+const QUIET: ReadonlySet<string> = new Set(['updateSettings', 'updateRuleset', 'setAbyss']);
 
 export function applyConsole(s: RoomState, action: ConsoleAction, now: number, deps: Deps): Result {
   const m = s.match;
@@ -141,6 +142,14 @@ function describe(a: Action, before: Match, deps: Deps): string {
     case 'swapChamberPlayers':
     case 'setLoadout':
       return `edit ${sideName(before, a.side)}'s lineup (${a.type})`;
+    case 'setRunTime':
+      return `${sideName(before, a.side)} ${runLabel(before.ruleset.clearTimes, a.chamber, a.room)}: ${a.seconds === null ? 'cleared' : `${a.seconds}s`}`;
+    case 'setResets':
+      return `${sideName(before, a.side)} chamber ${a.chamber + 1} resets: ${a.resets}`;
+    case 'setRunNote':
+      return `${sideName(before, a.side)} ${runLabel(before.ruleset.clearTimes, a.chamber, a.room)} note: ${a.note.trim() || '(removed)'}`;
+    case 'announceWinner':
+      return 'announce winner';
     default:
       return a.type;
   }

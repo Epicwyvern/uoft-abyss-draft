@@ -15,8 +15,8 @@ Markers: ✅ confirmed by the rules or the user · 🟡 my default, easy to chan
 | **0** | **Draft creation**: settings, then the coin flip | **This doc** |
 | **1** | **Draft**: prep timer, bonus bans, 20-step snake | **This doc** |
 | 2 | Verification (constellations, weapons, cost; Traveler element is set here) | Built ([VERIFICATION_PHASE.md](VERIFICATION_PHASE.md)) |
-| 3 | Clear times | Later |
-| 4 | Winner | Later |
+| 3 | Clear times | Built ([CLEAR_TIMES_PHASE.md](CLEAR_TIMES_PHASE.md)) |
+| 4 | Winner | Built ([CLEAR_TIMES_PHASE.md](CLEAR_TIMES_PHASE.md)) |
 
 One host runs the app in a browser and screen-shares it over Discord, clicking what the players say. There's no networking. v1 has to **work correctly and be fast to operate**; visual polish comes later.
 

@@ -79,3 +79,10 @@ const ELEMENT_FILE: Record<Element, string> = {
 export function elementIconUrl(element: Element): string {
   return `${YATTA_BASE}UI_Buff_Element_${ELEMENT_FILE[element]}.png`;
 }
+
+// ---------- abyss enemies ----------
+
+/** Enemy icons, hotlinked from alioth.wiki (Enka doesn't host monster icons; checked 2026-12-02). */
+export function monsterIconUrl(icon: string): string {
+  return `https://transform.alioth.wiki/i/gi/MonsterIcon/${icon}.png`;
+}

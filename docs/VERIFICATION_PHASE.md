@@ -15,7 +15,7 @@ Markers: ✅ confirmed by the rules, the sheet or the user · 🟡 my default, e
 | 0 | Draft creation (settings, coin flip) | Built |
 | 1 | Draft (prep, bonus bans, 20-step snake) | Built; ends on "Continue to Verification" |
 | **2** | **Verification**: arrange chambers, level/cons/weapon/artifacts/element, cost check | **This doc. Built in 0.1.2 (2026-11-30)** |
-| 3 | Clear times (**its own view**) ✅ | Later |
+| 3 | Clear times (**its own view**) ✅ | Built ([CLEAR_TIMES_PHASE.md](CLEAR_TIMES_PHASE.md)) |
 | 4 | Winner | Later |
 
 ```
@@ -206,7 +206,7 @@ The board alone left the lower part of the screen empty, and viewers who joined 
 
 - **Confirm Team N** turns the ✓ green; disabled while the team has any error or is over cap.
 - Any edit or swap un-confirms that team.
-- **Lock lineups** is enabled once both teams are confirmed. It freezes the board (no swaps, edits or Back to draft), and **Unlock** reopens it. **Continue to Clear Times** stays a disabled placeholder until that phase exists.
+- **Lock lineups** is enabled once both teams are confirmed. It freezes the board (no swaps, edits or Back to draft), and **Unlock** reopens it. **Continue to Clear Times** is enabled once the lineups are locked ([CLEAR_TIMES_PHASE.md](CLEAR_TIMES_PHASE.md)).
 - **Back to draft** returns to the completed draft screen, which reads "Back to Verification". Undo works there as usual. On return, the arrangement and every unchanged pick's loadout are kept. A changed pick starts fresh, and a team with a changed pick is unconfirmed.
 
 ### 7.4 Weapon Select and Artifact Select modals (weapon / artifact) ✅

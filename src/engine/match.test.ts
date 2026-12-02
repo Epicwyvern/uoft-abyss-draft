@@ -7,6 +7,7 @@ import {
   matchDraft,
   newMatch,
   newSettings,
+  parseMatchFile,
   prepRemaining,
   type Action,
   type Match,
@@ -226,5 +227,106 @@ describe('verification stage', () => {
     expect(t2.order[0]).toBe(5); // arrangement kept
     expect(t2.loadouts[7]).toMatchObject({ characterId: 'c30', weapon: null });
     expect(t2.loadouts[6]!.weapon).not.toBeNull();
+  });
+});
+
+describe('clear times and result stages', () => {
+  function locked() {
+    let m = toDraft();
+    for (let i = 0; i < 20; i++) m = run(m, { type: 'lockIn', characterId: `c${i}`, now: i });
+    m = run(m, { type: 'startVerification' });
+    for (const side of ['T1', 'T2'] as const)
+      for (let pick = 0; pick < 8; pick++) m = run(m, { type: 'setLoadout', side, pick, patch: { weapon: { weaponId: 'w', refinement: 1 } } });
+    return run(
+      m,
+      { type: 'confirmTeam', side: 'T1', confirmed: true },
+      { type: 'confirmTeam', side: 'T2', confirmed: true },
+      { type: 'lockLineups', locked: true },
+    );
+  }
+  const allTimes = (m: Match, t1: number, t2: number) => {
+    for (const side of ['T1', 'T2'] as const)
+      for (const chamber of [0, 1])
+        for (const room of [0, 1, 2]) m = run(m, { type: 'setRunTime', side, chamber, room, seconds: side === 'T1' ? t1 : t2 });
+    return m;
+  };
+
+  it('starts only from locked lineups, with an empty 2 × 3 board per team', () => {
+    let m = locked();
+    expect(run({ ...m, verification: { ...m.verification!, locked: false } }, { type: 'startClearTimes' }).stage).toBe('verification');
+    m = run(m, { type: 'startClearTimes' });
+    expect(m.stage).toBe('clearTimes');
+    expect(m.clearTimes!.times.T1).toEqual([[null, null, null], [null, null, null]]);
+    expect(m.clearTimes!.resets).toEqual({ T1: [0, 0], T2: [0, 0] });
+  });
+
+  it('keeps times when going back to verification and returning', () => {
+    let m = run(locked(), { type: 'startClearTimes' }, { type: 'setRunTime', side: 'T1', chamber: 0, room: 0, seconds: 60 });
+    m = run(m, { type: 'backToVerification' });
+    expect(m.stage).toBe('verification');
+    m = run(m, { type: 'startClearTimes' });
+    expect(m.clearTimes!.times.T1[0]![0]).toBe(60);
+  });
+
+  it('announces only when all 12 runs are in, and edits are frozen on the result screen', () => {
+    let m = allTimes(run(locked(), { type: 'startClearTimes' }), 50, 60);
+    m = run(m, { type: 'setRunTime', side: 'T2', chamber: 1, room: 2, seconds: null });
+    expect(run(m, { type: 'announceWinner' }).stage).toBe('clearTimes');
+    m = run(m, { type: 'setRunTime', side: 'T2', chamber: 1, room: 2, seconds: 60 }, { type: 'announceWinner' });
+    expect(m.stage).toBe('result');
+    expect(run(m, { type: 'setRunTime', side: 'T1', chamber: 0, room: 0, seconds: 1 })).toBe(m);
+    expect(run(m, { type: 'backToClearTimes' }).stage).toBe('clearTimes');
+  });
+
+  it('a new match drops the clear times; saves from before this phase still load', () => {
+    const m = run(locked(), { type: 'startClearTimes' });
+    expect(run(m, { type: 'newMatch', keepSettings: true }).clearTimes).toBeNull();
+    const { clearTimes: _drop, ...old } = m;
+    const ruleset = { ...old.ruleset } as Partial<Match['ruleset']>;
+    delete ruleset.clearTimes;
+    const loaded = run(newMatch(), { type: 'load', match: { ...old, ruleset } as Match });
+    expect(loaded.clearTimes).toBeNull();
+    expect(loaded.ruleset.clearTimes.resetPenaltySeconds).toBe(10);
+  });
+
+  describe('match files', () => {
+    const known = (id: string) => !!fake[id];
+
+    it('a downloaded match loads back exactly, at the same stage', () => {
+      let m = allTimes(run(locked(), { type: 'startClearTimes' }), 50, 60);
+      m = run(m, { type: 'announceWinner' });
+      const r = parseMatchFile(JSON.stringify(m), known);
+      expect(r.ok).toBe(true);
+      const loaded = run(newMatch(), { type: 'load', match: r.ok ? r.match : newMatch() });
+      expect(loaded.stage).toBe('result');
+      expect(loaded.clearTimes).toEqual(m.clearTimes);
+      expect(loaded.verification).toEqual(m.verification);
+    });
+
+    it('a match saved mid-draft comes back with its clock paused', () => {
+      const m = run(toDraft(), { type: 'lockIn', characterId: 'c0', now: 1000 });
+      expect(m.clock.runningSide).toBe('T2');
+      const r = parseMatchFile(JSON.stringify(m), known);
+      if (!r.ok) throw new Error(r.reason);
+      expect(r.match.clock).toMatchObject({ paused: true, runningSide: null, since: null });
+      expect(r.match.clock.remainingMs).toEqual(m.clock.remainingMs);
+      expect(r.match.log).toEqual(['c0']);
+    });
+
+    it('refuses files that are not matches this version can open', () => {
+      const m = run(toDraft(), { type: 'lockIn', characterId: 'c0', now: 1000 });
+      const reason = (text: string) => {
+        const r = parseMatchFile(text, known);
+        return r.ok ? null : r.reason;
+      };
+      expect(reason('not json')).toMatch(/valid JSON/);
+      expect(reason('[1, 2]')).toMatch(/isn't a match/);
+      expect(reason('{"hello": 1}')).toMatch(/isn't a match/);
+      expect(reason(JSON.stringify({ ...m, version: 2 }))).toMatch(/version 2/);
+      expect(reason(JSON.stringify({ ...m, stage: 'bracket' }))).toMatch(/stage/);
+      expect(reason(JSON.stringify({ ...m, sides: null }))).toMatch(/no sides/);
+      expect(reason(JSON.stringify({ ...m, log: ['c0', 'someone-new'] }))).toMatch(/someone-new/);
+      expect(reason(JSON.stringify({ ...m, stage: 'clearTimes', verification: null }))).toMatch(/no lineups/);
+    });
   });
 });

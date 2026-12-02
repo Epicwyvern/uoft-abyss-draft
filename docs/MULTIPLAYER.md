@@ -351,7 +351,7 @@ Each step ships on its own and keeps the offline mode working.
 3. **Relay with read-only team views (Option A):** a Firebase project; the console publishes each role's copy; team links are view-only; presence and connection status. **This solves the three-call viewing problem.**
 4. **Team draft input:** lobby and ready check, team hover and lock-in, the visibility settings (§5), pause, the audit log, and the freshness check.
 5. **Team verification:** edit own side, Submit, host Confirm, hidden-until-submitted.
-6. **Clear times** (host entry, team view) and the networked archive.
+6. **Clear times** (host entry, team view) and the networked archive. *Clear times built (2026-12-02); the archive isn't.*
 
 **Status (2026-11-30):** steps 2–5 are built, ahead of step 1 (the archive isn't needed to play online). Step 3 waits only on the Firebase project; until it's configured, online play runs in **same-browser test mode** (tabs of one browser share the room through `localStorage`).
 

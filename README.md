@@ -2,13 +2,29 @@
 
 UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match.
 
-The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.3** covers the first three. Clear times and the winner screen are planned.
+The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.4** covers all five.
 
 **Live:** [epicwyvern.github.io/uoft-abyss-draft](https://epicwyvern.github.io/uoft-abyss-draft/)
 
 A match can run two ways:
 - **Offline:** the host drives everything in one browser and shares their screen, as in earlier versions.
 - **Online** (new in 0.1.3, in testing): each team picks, bans and enters its lineup from its own link, while the host runs the match from a console and streams a read-only broadcast window. See [Online play](#online-play-in-testing).
+
+## What's new in 0.1.4
+
+Released December 2, 2026.
+
+- **Clear Times:** after locking lineups, **Continue to Clear Times →** opens one row per chamber: Team 1's player on the left, Team 2's on the right, and their three runs between them, numbered Floor-Chamber-Room (12-1-1 … 12-2-3).
+  - Type each run's time (`53` or `1:05`); **Enter** jumps to the next empty run. The faster time on each run gets a gold frame.
+  - Resets per player with **−** / **+**: three free, then +10 s each, shown as one red badge so a long count never overflows the card.
+  - Notes on any run (⚑), e.g. "game crashed, rerun".
+  - A scoreboard with each team's total so far and a fair lead that only compares runs both teams have finished.
+- **The real abyss on screen:** each run shows its boss (icon, name, HP) and level, each chamber shows its half's ley line disorder, and the Blessing of the Abyss Moon sits underneath. It comes from [alioth.wiki](https://alioth.wiki/en/gi/abyss) (the 7.2 rotation by default, or `latest`) and is saved with the match.
+- **Winner screen:** the totals count up, the winning team's name drops in with its players and their 8 character cards, then a run-by-run breakdown with resets and the margin. Equal totals show **TIE** for the host to settle.
+- **Download match** and **Load match…:** save a match as a file from the winner screen, and reopen it from Draft Setup (offline), at the stage it was saved.
+- **Rules:** a Clear Times section in the advanced rules (floor, runs per chamber, free resets, seconds per extra reset, abyss rotation).
+- **Online:** the host enters times; teams and the broadcast see them live, and the winner screen appears on every link.
+- Saved matches and rulesets from 0.1.3 still load.
 
 ## What's new in 0.1.3
 
@@ -106,7 +122,7 @@ Both teams are on one board. Team 1 is on the left, Team 2 is on the right and m
    - anything over a cap turns red
 
    **Confirm Team N** stays disabled while the team is over a cap or missing a constellation or weapon, and the reason is shown next to it.
-5. When both teams are confirmed, **Lock lineups** freezes the board. **Unlock** reopens it. *Continue to Clear Times* is a placeholder until that phase exists.
+5. When both teams are confirmed, **Lock lineups** freezes the board. **Unlock** reopens it. **Continue to Clear Times →** then opens the next step.
 6. The **draft recap** underneath shows each team's bans and picks in draft order. It replays the draft step by step, looping with a 5-second hold, until stopped. Hovering a pick highlights its card on the board.
 
 **Back to draft** keeps the lineups. If a pick is undone and changed, only that character's loadout starts fresh.
@@ -126,10 +142,24 @@ The host must run the console from the same browser the whole match (not a priva
 
 Setting `firebaseConfig` to `null` in [src/net/firebaseConfig.ts](src/net/firebaseConfig.ts) switches online play to a **test mode** where links only work in other tabs of the same browser.
 
-### Planned
+### Clear times
 
-- **Clear times:** six chamber times per team, resets, and the 10-second penalty for each reset beyond three.
-- **Winner announcement:** a side-by-side breakdown and the result.
+One row per chamber, each a matchup: Team 1's player on the left, Team 2's on the right, and that chamber's three runs between them. Runs are numbered Floor-Chamber-Room, so Chamber 1's player runs 12-1-1 to 12-1-3 (the first halves) and Chamber 2's runs 12-2-1 to 12-2-3 (the second halves). Spec: [docs/CLEAR_TIMES_PHASE.md](docs/CLEAR_TIMES_PHASE.md).
+
+1. Each run shows its enemy (icon, name, HP) and level, and each chamber shows its half's ley line disorder. The Blessing of the Abyss Moon sits underneath. This comes from [alioth.wiki](https://alioth.wiki/en/gi/abyss) when Clear Times opens (the 7.2 rotation by default) and is saved with the match. If alioth can't be reached, the screen still works with plain run numbers and a **Retry**.
+2. Click a time and type `53` or `1:05`. **Enter** saves and jumps to the next empty run, **Esc** cancels. The faster time on each run gets a gold frame.
+3. **−** / **+** on each player card count their resets. Three are free; each one after that adds 10 s, shown as a red badge (`4 over · +40 s`).
+4. Hover a time and press **⚑** to add a note, e.g. "game crashed, rerun" (technical errors don't count as resets).
+5. The scoreboard shows each team's total so far. The lead in the middle compares only the runs both teams have finished, so a team with fewer times in never looks ahead because of it.
+6. **Announce winner →** is enabled once all 12 times are in.
+
+### Winner
+
+Both totals count up, then the winning team's name drops in, with its players and their 8 character cards by chamber. Underneath: the margin, and a run-by-run table with each chamber's resets and penalties. Equal totals show **TIE**, and the host settles it. **Download match** saves the match as JSON; **New match** clears it. **Back to clear times** reopens editing.
+
+**Load match…** on Draft Setup (offline only) opens a downloaded file. The match reopens where it was saved, e.g. on the winner screen, after a confirm, and replaces the current one. Use it to move a match to another computer or to recover one if the browser's storage is cleared. A match saved mid-draft comes back with its clock paused. Files that aren't matches, are from another file version, or name characters this version doesn't have are refused with the reason.
+
+Online, only the host enters times; teams and the broadcast see them live, and the winner screen appears on every link.
 
 ## How the rules work
 
@@ -185,7 +215,7 @@ npm run typecheck
 npm test
 ```
 
-The 91 unit tests cover:
+The 117 unit tests cover:
 - the 7.2a pick/ban order and per-team slot counts
 - bonus ban order and tier boundaries (including exactly 50 and 179/180)
 - availability: picked and banned characters, Traveler ×2, extra bans for both teams, joker bans for the opponent only, deny-bans
@@ -194,6 +224,8 @@ The 91 unit tests cover:
 - undo, reset, and automatic bonus bans from points
 - verification costs against the sheet's real match (Team 1 5 + 3 = 8, Team 2 3 + 3 = 6), chamber and team caps, weapon cost rules (Exaiphanes Blade free for everyone), Traveler in both chambers, missing or forbidden constellations, wrong weapon types, swaps, confirm and lock, and returning to the draft
 - the data files: 243 weapons, no skins, and a usable weapon for every character
+- clear times: the sheet's numbers, reset penalties per player (3 + 3 is still free), ruleset-driven penalties, the like-for-like lead, ties, missing runs, time parsing (`53`, `1:05`), Floor-Chamber-Room numbering, and the stage flow (locked lineups only, times kept when going back, announce only when complete, edits frozen on the winner screen, old saves still load), and loading match files (exact round trip, clock paused, bad files refused)
+- the alioth.wiki parser on a trimmed copy of the real 7.2 data: Chamber 1 = first halves, P1/P2 disorder split, markup stripped, "7.2" not confused with "7.1-7.2", and "latest" skipping rotations that haven't opened
 - online play: turn and legality checks on team requests, refusing out-of-date lock-ins, hover and lineup visibility for each viewer (nothing hidden leaks into another viewer's copy), submit, confirm, send back and force submit, pause, clock credit after a host outage, wrong-key requests, connection tracking, and deleting ended and idle rooms
 
 They check the rules engine, not the visual layout. The 0.1.3 online flow was also run end to end in headless Edge against the live Firebase project, with each team in its own browser profile: lobby, coin flip, a full 20-step draft from the team links, Team Verification with submit and confirm, pause, and ending the session. The security rules were probed separately: a second user holding only one team's link could not read the full state, list or find the other team's copy, write any match data, read the request queue, or delete the room.
@@ -214,7 +246,7 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 
 ## Remaining work
 
-- Clear times and winner announcement (the rest of the five-step flow).
+- A live online test of Clear Times and the winner screen with real teams.
 - A visual design pass using the typeface, UI, and asset references (side busts, character cards, banner art).
 - Saved ruleset presets, instead of JSON export and import only.
 - Match export and a match archive, to replace the spreadsheet's Draft History tab ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) §10).
@@ -226,6 +258,7 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 
 - [docs/DRAFT_PHASE.md](docs/DRAFT_PHASE.md): the draft creation and draft spec, with every rule and decision.
 - [docs/VERIFICATION_PHASE.md](docs/VERIFICATION_PHASE.md): the Team Verification spec.
+- [docs/CLEAR_TIMES_PHASE.md](docs/CLEAR_TIMES_PHASE.md): the Clear Times and Winner spec.
 - [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): online play: design, decisions, build status, and Firebase setup (§12.2).
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.
 - [docs/DISCOVERY.md](docs/DISCOVERY.md): initial discovery across all five steps.

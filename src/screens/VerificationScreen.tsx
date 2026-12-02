@@ -259,8 +259,13 @@ export function VerificationScreen({ match, dispatch }: Props) {
             Lock lineups
           </button>
         )}
-        <button className="primary" disabled title="Clear Times is the next phase; it isn't built yet">
-          Continue to Clear Times →
+        <button
+          className="primary"
+          disabled={!readOnly}
+          title={readOnly ? '' : 'Lock the lineups first'}
+          onClick={() => dispatch({ type: 'startClearTimes' })}
+        >
+          {match.clearTimes ? 'Back to Clear Times →' : 'Continue to Clear Times →'}
         </button>
       </div>}
       {!host && readOnly && <div className="v-continue"><span className="v-locked">🔒 Lineups locked</span></div>}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { defaultRuleset, type BonusKind, type BonusTier, type DraftStepDef, type Ruleset, type VerificationRules } from '../config/ruleset';
+import { defaultRuleset, type BonusKind, type BonusTier, type ClearTimesRules, type DraftStepDef, type Ruleset, type VerificationRules } from '../config/ruleset';
+import { loadAbyssIndex, type AliothPhase } from '../data/abyss';
 import { CHARACTERS } from '../data/characters';
 import { WEAPONS } from '../data/equipment';
 
@@ -129,6 +130,7 @@ export function RulesetEditor({ ruleset, onChange }: Props) {
       </div>
 
       <VerificationEditor rules={ruleset.verification} onChange={(verification) => onChange({ ...ruleset, verification })} />
+      <ClearTimesEditor rules={ruleset.clearTimes} onChange={(clearTimes) => onChange({ ...ruleset, clearTimes })} />
 
       <div className="json-io">
         <button onClick={() => { setJson(JSON.stringify(ruleset, null, 2)); setJsonError(null); }}>Export / import JSON</button>
@@ -257,6 +259,44 @@ function VerificationEditor({ rules, onChange }: { rules: VerificationRules; onC
       </table>
       <button onClick={() => set({ weaponCostOverrides: [...overrides, { weaponId: FIVE_STARS[0]!.id, cost: 0 }] })}>+ Add exception</button>
       <p className="muted small">A character-specific exception beats an “Everyone” one. Refinement never changes cost.</p>
+    </div>
+  );
+}
+
+/** Clear Times rules: runs, resets and the abyss shown (docs/CLEAR_TIMES_PHASE.md §3). */
+function ClearTimesEditor({ rules, onChange }: { rules: ClearTimesRules; onChange: (r: ClearTimesRules) => void }) {
+  const set = (patch: Partial<ClearTimesRules>) => onChange({ ...rules, ...patch });
+  // alioth.wiki's rotation list, fetched the first time the field is used.
+  const [phases, setPhases] = useState<AliothPhase[] | null>(null);
+  const loadPhases = () => {
+    if (phases === null) void loadAbyssIndex().then((i) => setPhases(i.Phases), () => setPhases([]));
+  };
+  const known = phases?.find((p) => p.Ver === rules.abyssPhase);
+
+  return (
+    <div>
+      <h3>Clear Times</h3>
+      <div className="row">
+        <NumberField label="Floor" min={1} value={rules.floor} onChange={(floor) => set({ floor })} />
+        <NumberField label="Runs per chamber" min={1} value={rules.roomsPerChamber} onChange={(roomsPerChamber) => set({ roomsPerChamber })} />
+        <NumberField label="Free resets per player" value={rules.freeResetsPerPlayer} onChange={(freeResetsPerPlayer) => set({ freeResetsPerPlayer })} />
+        <NumberField label="Seconds per extra reset" value={rules.resetPenaltySeconds} onChange={(resetPenaltySeconds) => set({ resetPenaltySeconds })} />
+        <label className="field">
+          <span>Abyss rotation (alioth.wiki)</span>
+          <input list="abyss-phases" value={rules.abyssPhase} onFocus={loadPhases} onChange={(e) => set({ abyssPhase: e.target.value })} />
+          <datalist id="abyss-phases">
+            <option value="latest">Whatever is live on match day</option>
+            {phases?.map((p) => (
+              <option key={p._id} value={p.Ver}>{p.Time}</option>
+            ))}
+          </datalist>
+        </label>
+      </div>
+      <p className="muted small">
+        Runs are numbered {rules.floor}-1-1 … {rules.floor}-2-{rules.roomsPerChamber}. The rotation only changes the enemies shown, never the scoring.
+        {known && ` ${known.Ver} ran ${known.Time}.`}
+        {phases && rules.abyssPhase !== 'latest' && !known && ' alioth.wiki has no rotation with that name.'}
+      </p>
     </div>
   );
 }

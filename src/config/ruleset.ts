@@ -39,6 +39,20 @@ export interface Ruleset {
   };
   playersPerTeam: number;
   verification: VerificationRules;
+  clearTimes: ClearTimesRules;
+}
+
+/** Phase 3 rules: runs, resets and which abyss is shown. See docs/CLEAR_TIMES_PHASE.md §3. */
+export interface ClearTimesRules {
+  /** Shown in run numbers (12-1-1) and used to pick the floor from the abyss data. */
+  floor: number;
+  /** Runs per chamber (= per player). Chamber c runs `${floor}-${c}-1` … `${floor}-${c}-${roomsPerChamber}`. */
+  roomsPerChamber: number;
+  freeResetsPerPlayer: number;
+  /** Added to the team's total for each reset past the free ones. */
+  resetPenaltySeconds: number;
+  /** alioth.wiki phase label (its "Ver", e.g. '7.2'), or 'latest' for whatever is live. Display only. */
+  abyssPhase: string;
 }
 
 /** Phase 2 rules: lineup shape, cost caps and weapon costs. See docs/VERIFICATION_PHASE.md §4. */
@@ -109,13 +123,25 @@ export const defaultRuleset: Ruleset = {
     levels: [80, 90, 95, 100],
     defaultLevel: 90,
   },
+  clearTimes: {
+    floor: 12,
+    roomsPerChamber: 3,
+    freeResetsPerPlayer: 3,
+    resetPenaltySeconds: 10,
+    abyssPhase: '7.2',
+  },
 };
 
 export function cloneRuleset(r: Ruleset): Ruleset {
   return structuredClone(r);
 }
 
-/** Rulesets saved before verification existed get the default verification rules. */
+/** Rulesets saved before a phase existed get that phase's default rules. */
 export function withRulesetDefaults(r: Ruleset): Ruleset {
-  return r.verification ? r : { ...r, verification: structuredClone(defaultRuleset.verification) };
+  if (r.verification && r.clearTimes) return r;
+  return {
+    ...r,
+    verification: r.verification ?? structuredClone(defaultRuleset.verification),
+    clearTimes: r.clearTimes ?? structuredClone(defaultRuleset.clearTimes),
+  };
 }

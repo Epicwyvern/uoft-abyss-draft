@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { assetUrls, preloadAll, type PreloadProgress } from '../assets';
-import { CHARACTERS } from '../data/characters';
+import { CHARACTER_BY_ID, CHARACTERS } from '../data/characters';
 import { buildSteps } from '../engine/draft';
 import type { TeamKey } from '../engine/bonus';
-import { teamTotal, type Action, type Match, type MatchSettings, type TeamSettings } from '../engine/match';
+import { parseMatchFile, teamTotal, type Action, type Match, type MatchSettings, type TeamSettings } from '../engine/match';
 import { useRoom } from '../net/RoomContext';
 import { RulesetEditor } from './RulesetEditor';
 
@@ -15,6 +15,16 @@ interface Props {
 }
 
 const TEAM_KEYS: TeamKey[] = ['A', 'B'];
+
+const STAGE_NAMES: Record<Match['stage'], string> = {
+  settings: 'Draft Setup',
+  coinflip: 'the coin flip',
+  prep: 'prep time',
+  draft: 'the draft',
+  verification: 'Team Verification',
+  clearTimes: 'Clear Times',
+  result: 'the winner screen',
+};
 
 export function teamLabel(settings: MatchSettings, key: TeamKey): string {
   return settings.teams[key].name.trim() || `Team ${key}`;
@@ -43,6 +53,19 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
   const players = ruleset.playersPerTeam;
   const progress = usePreload();
   const [showRules, setShowRules] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  /** Opens a downloaded match file in place of this one (offline only). */
+  const loadFile = async (file: File) => {
+    setLoadError(null);
+    const result = parseMatchFile(await file.text(), (id) => CHARACTER_BY_ID.has(id));
+    if (!result.ok) return setLoadError(result.reason);
+    const m = result.match;
+    const names = `${teamLabel(m.settings, 'A')} vs ${teamLabel(m.settings, 'B')}`;
+    const what = m.settings.matchLabel ? `${m.settings.matchLabel} (${names})` : names;
+    if (confirm(`Open ${what}, saved at ${STAGE_NAMES[m.stage]}? It replaces the current setup.`)) dispatch({ type: 'load', match: m });
+  };
 
   const update = (patch: Partial<MatchSettings>) =>
     dispatch({ type: 'updateSettings', settings: { ...settings, ...patch } });
@@ -69,7 +92,26 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
       <header className="screen-head">
         <h1>Draft Setup</h1>
         <span className="muted">Ruleset: {ruleset.name}</span>
+        {room.mode === 'local' && (
+          <span className="load-match">
+            <button onClick={() => fileInput.current?.click()} title="Open a match saved with Download match">
+              Load match…
+            </button>
+            <input
+              ref={fileInput}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                e.target.value = ''; // so choosing the same file again still fires
+                if (f) void loadFile(f);
+              }}
+            />
+          </span>
+        )}
       </header>
+      {loadError && <p className="problem">Couldn't load that file: {loadError}</p>}
 
       <section className="card">
         <label className="field wide">

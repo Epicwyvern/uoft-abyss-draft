@@ -13,6 +13,8 @@ import { LobbyScreen } from './screens/LobbyScreen';
 import { PrepScreen } from './screens/PrepScreen';
 import { SettingsScreen, teamLabel } from './screens/SettingsScreen';
 import { VerificationScreen } from './screens/VerificationScreen';
+import { ClearTimesScreen } from './screens/ClearTimesScreen';
+import { WinnerScreen } from './screens/WinnerScreen';
 
 /**
  * The link decides the role (docs/MULTIPLAYER.md §3):
@@ -53,6 +55,18 @@ function MatchScreens({ match, dispatch, onGoOnline }: { match: Match; dispatch:
       // A saved match from before the lineups existed falls back to the draft screen.
       return match.verification ? (
         <VerificationScreen match={match} dispatch={dispatch} />
+      ) : (
+        <DraftScreen match={match} dispatch={dispatch} />
+      );
+    case 'clearTimes':
+      return match.clearTimes && match.verification ? (
+        <ClearTimesScreen match={match} dispatch={dispatch} />
+      ) : (
+        <DraftScreen match={match} dispatch={dispatch} />
+      );
+    case 'result':
+      return match.clearTimes && match.verification ? (
+        <WinnerScreen match={match} dispatch={dispatch} />
       ) : (
         <DraftScreen match={match} dispatch={dispatch} />
       );

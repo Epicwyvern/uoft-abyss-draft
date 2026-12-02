@@ -12,8 +12,17 @@ import {
   type TeamVerification,
   type VerificationState,
 } from './verification';
+import {
+  matchResult,
+  newClearTimes,
+  setResets,
+  setRunNote,
+  setRunTime,
+  type AbyssSnapshot,
+  type ClearTimesState,
+} from './clearTimes';
 
-export type Stage = 'settings' | 'coinflip' | 'prep' | 'draft' | 'verification';
+export type Stage = 'settings' | 'coinflip' | 'prep' | 'draft' | 'verification' | 'clearTimes' | 'result';
 export type Coin = 'heads' | 'tails';
 
 export interface TeamSettings {
@@ -77,6 +86,8 @@ export interface Match {
   log: string[];
   /** Created when leaving the completed draft; kept (and reconciled) if the host goes back. */
   verification: VerificationState | null;
+  /** Created when the locked lineups move on to Clear Times; kept if the host goes back. */
+  clearTimes: ClearTimesState | null;
 }
 
 export function newSettings(): MatchSettings {
@@ -110,6 +121,7 @@ export function newMatch(settings: MatchSettings = newSettings(), ruleset: Rules
     clock: freshClock(ruleset),
     log: [],
     verification: null,
+    clearTimes: null,
   };
 }
 
@@ -159,6 +171,52 @@ export function migrateMatch(m: Match): Match {
     ruleset: withRulesetDefaults(m.ruleset),
     settings: { ...m.settings, visibility: { ...defaultVisibility, ...m.settings.visibility } },
     verification: v ? { ...v, teams: { T1: team(v.teams.T1), T2: team(v.teams.T2) } } : null,
+    clearTimes: m.clearTimes ?? null,
+  };
+}
+
+const STAGES: readonly Stage[] = ['settings', 'coinflip', 'prep', 'draft', 'verification', 'clearTimes', 'result'];
+
+export type LoadResult = { ok: true; match: Match } | { ok: false; reason: string };
+
+/**
+ * Reads a downloaded match file. Checks it's really a match this app can open, upgrades it like a
+ * saved match, and stops any clock or prep timer: they'd otherwise count the time since the download.
+ * `knownCharacter` catches files that name characters this version doesn't have.
+ */
+export function parseMatchFile(text: string, knownCharacter: (id: string) => boolean): LoadResult {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: "This isn't a match file (it isn't valid JSON)." };
+  }
+  const m = raw as Partial<Match> | null;
+  if (!m || typeof m !== 'object' || Array.isArray(m) || typeof m.version !== 'number') return { ok: false, reason: "This isn't a match file." };
+  if (m.version !== 1) return { ok: false, reason: `This match file is version ${String(m.version)}; this app reads version 1.` };
+  if (!m.stage || !STAGES.includes(m.stage)) return { ok: false, reason: "This isn't a match file (it has no known stage)." };
+  if (!m.settings?.teams?.A || !m.settings.teams.B) return { ok: false, reason: 'The match file has no teams.' };
+  if (!m.ruleset || !Array.isArray(m.ruleset.draftOrder)) return { ok: false, reason: 'The match file has no ruleset.' };
+  if (!Array.isArray(m.log) || !m.log.every((id) => typeof id === 'string')) return { ok: false, reason: 'The match file has no draft log.' };
+  if (!m.clock?.remainingMs || !m.prep) return { ok: false, reason: 'The match file has no clocks.' };
+
+  const after = (stage: Stage) => STAGES.indexOf(m.stage!) >= STAGES.indexOf(stage);
+  if (after('prep') && !m.sides) return { ok: false, reason: 'The match file is past the coin flip but has no sides.' };
+  if (after('verification') && !m.verification) return { ok: false, reason: 'The match file is past the draft but has no lineups.' };
+  if (after('clearTimes') && !m.clearTimes) return { ok: false, reason: 'The match file is at Clear Times but has no times.' };
+
+  const ids = [...m.log, ...(m.verification ? [...m.verification.teams.T1.loadouts, ...m.verification.teams.T2.loadouts].map((l) => l.characterId) : [])];
+  const unknown = ids.find((id) => !knownCharacter(id));
+  if (unknown) return { ok: false, reason: `The match uses a character this version doesn't know ("${unknown}"). It may come from a newer version.` };
+
+  const match = migrateMatch(m as Match);
+  return {
+    ok: true,
+    match: {
+      ...match,
+      clock: { ...match.clock, paused: match.stage === 'draft' ? true : match.clock.paused, runningSide: null, since: null },
+      prep: { ...match.prep, since: null },
+    },
   };
 }
 
@@ -225,6 +283,15 @@ export type Action =
   /** Online play: a team hands its lineup in (or takes it back / is sent back, which also unconfirms). */
   | { type: 'setSubmitted'; side: Side; submitted: boolean }
   | { type: 'lockLineups'; locked: boolean }
+  | { type: 'startClearTimes' }
+  | { type: 'backToVerification' }
+  /** The abyss shown during Clear Times (fetched by the host). null clears it. */
+  | { type: 'setAbyss'; abyss: AbyssSnapshot | null }
+  | { type: 'setRunTime'; side: Side; chamber: number; room: number; seconds: number | null }
+  | { type: 'setResets'; side: Side; chamber: number; resets: number }
+  | { type: 'setRunNote'; side: Side; chamber: number; room: number; note: string }
+  | { type: 'announceWinner' }
+  | { type: 'backToClearTimes' }
   | { type: 'load'; match: Match };
 
 export function createReducer(lookup: RulesLookup, catalog: Catalog) {
@@ -233,6 +300,14 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
     const v = match.verification;
     if (match.stage !== 'verification' || !v || v.locked) return match;
     return { ...match, verification: { ...v, teams: { ...v.teams, [side]: f(v.teams[side]) } } };
+  };
+
+  /** Applies a change to the clear times while they're being entered. */
+  const editTimes = (match: Match, f: (ct: ClearTimesState) => ClearTimesState): Match => {
+    const ct = match.clearTimes;
+    if (match.stage !== 'clearTimes' || !ct) return match;
+    const next = f(ct);
+    return next === ct ? match : { ...match, clearTimes: next };
   };
 
   return function reducer(match: Match, action: Action): Match {
@@ -290,6 +365,7 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
           ...match,
           log: [],
           verification: null,
+          clearTimes: null,
           clock: freshClock(r),
           prep: { remainingMs: r.timers.prepSeconds * 1000, since: null },
         };
@@ -339,7 +415,7 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
       case 'resetDraft':
         // Back to step 1 with full clocks, paused so the host restarts deliberately.
         if (match.stage !== 'draft') return match;
-        return { ...match, log: [], verification: null, clock: pausedClock(freshClock(match.ruleset)) };
+        return { ...match, log: [], verification: null, clearTimes: null, clock: pausedClock(freshClock(match.ruleset)) };
 
       case 'newMatch':
         return newMatch(action.keepSettings ? match.settings : newSettings(), match.ruleset);
@@ -385,6 +461,41 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
         if (action.locked && !(v.teams.T1.confirmed && v.teams.T2.confirmed)) return match;
         return { ...match, verification: { ...v, locked: action.locked } };
       }
+
+      case 'startClearTimes': {
+        const v = match.verification;
+        if (match.stage !== 'verification' || !v?.locked) return match;
+        const clearTimes = newClearTimes(match.ruleset.clearTimes, match.ruleset.verification.chambers, match.clearTimes);
+        return { ...match, stage: 'clearTimes', clearTimes };
+      }
+
+      case 'backToVerification':
+        if (match.stage !== 'clearTimes') return match;
+        return { ...match, stage: 'verification' };
+
+      case 'setAbyss': {
+        const ct = match.clearTimes;
+        if ((match.stage !== 'clearTimes' && match.stage !== 'result') || !ct) return match;
+        return { ...match, clearTimes: { ...ct, abyss: action.abyss } };
+      }
+
+      case 'setRunTime':
+        return editTimes(match, (ct) => setRunTime(ct, action.side, action.chamber, action.room, action.seconds));
+
+      case 'setResets':
+        return editTimes(match, (ct) => setResets(ct, action.side, action.chamber, action.resets));
+
+      case 'setRunNote':
+        return editTimes(match, (ct) => setRunNote(ct, action.side, action.chamber, action.room, action.note));
+
+      case 'announceWinner':
+        if (match.stage !== 'clearTimes' || !match.clearTimes) return match;
+        if (!matchResult(match.ruleset.clearTimes, match.clearTimes)) return match;
+        return { ...match, stage: 'result' };
+
+      case 'backToClearTimes':
+        if (match.stage !== 'result') return match;
+        return { ...match, stage: 'clearTimes' };
     }
   };
 }
