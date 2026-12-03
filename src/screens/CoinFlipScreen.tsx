@@ -45,25 +45,27 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
   return (
     <div className="screen coinflip">
       <header className="screen-head">
+        {settings.matchLabel && <span className="kicker">{settings.matchLabel}</span>}
         <h1>Coin Flip</h1>
-        <span className="muted">{settings.matchLabel}</span>
+        <div className="g-rule" />
       </header>
 
       <div className="calls">
-        {(['A', 'B'] as TeamKey[]).map((k) => (
+        {(['A', 'B'] as TeamKey[]).flatMap((k, i) => [
+          ...(i === 1 ? [<span key="vs" className="vs">VS</span>] : []),
           <div className={`call ${winner === k ? 'won' : ''} ${winner && winner !== k ? 'lost' : ''}`} key={k}>
             <div className="call-team">
               {name(k)}
               {room.team === k && <span className="you-tag">you</span>}
             </div>
-            <div className="call-side">{flip.calls[k] === 'heads' ? 'Heads' : 'Tails'}</div>
-          </div>
-        ))}
+            <div className="call-side">calls {flip.calls[k] === 'heads' ? 'Heads' : 'Tails'}</div>
+          </div>,
+        ])}
       </div>
 
       <div className={`coin ${flipping ? 'flipping' : ''} ${flip.result ?? ''}`}>
-        <div className="coin-face heads">H</div>
-        <div className="coin-face tails">T</div>
+        <div className="coin-face heads"><span>Heads</span></div>
+        <div className="coin-face tails"><span>Tails</span></div>
       </div>
 
       {!flip.result &&
@@ -78,16 +80,20 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
       {flip.result && winner && !sides && (
         <div className="choose">
           <h2>
-            {flip.result === 'heads' ? 'Heads' : 'Tails'}! {name(winner)} wins the flip
-            {canChoose ? ' and chooses a side:' : '.'}
+            {flip.result === 'heads' ? 'Heads' : 'Tails'}! <b>{name(winner)}</b> wins the flip
+            {canChoose ? ' and chooses a side' : ''}
           </h2>
           {canChoose ? (
             <div className="row center">
               <button className="primary big" onClick={() => choose('T1')}>
-                Team 1 <small>(left · bans first)</small>
+                <span>
+                  Team 1<small>Left side · bans first</small>
+                </span>
               </button>
               <button className="primary big" onClick={() => choose('T2')}>
-                Team 2 <small>(right)</small>
+                <span>
+                  Team 2<small>Right side</small>
+                </span>
               </button>
             </div>
           ) : (
@@ -99,12 +105,13 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
 
       {sides && (
         <div className="choose">
-          <h2>
-            Team 1: {name(sides.T1)} · Team 2: {name(sides.T2)}
+          <h2 className="sides-chosen">
+            <span className="T1">Team 1 · {name(sides.T1)}</span>
+            <span className="T2">Team 2 · {name(sides.T2)}</span>
           </h2>
           {host ? (
             <button className="primary big" onClick={() => dispatch({ type: 'beginDraft', now: serverNow() })}>
-              {match.ruleset.timers.prepEnabled ? 'Continue → Prep time' : 'Continue → Draft'}
+              {match.ruleset.timers.prepEnabled ? 'Continue to prep time' : 'Continue to the draft'}
             </button>
           ) : (
             <p className="muted">Waiting for the host to start…</p>
@@ -119,7 +126,7 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
               Re-flip
             </button>
             <button onClick={() => setManual((m) => !m)}>Set sides manually</button>
-            <button onClick={() => dispatch({ type: 'backToSettings' })}>← Back to setup</button>
+            <button onClick={() => dispatch({ type: 'backToSettings' })}>Back to setup</button>
           </footer>
           {manual && (
             <div className="row center">

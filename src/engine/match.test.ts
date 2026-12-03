@@ -292,6 +292,23 @@ describe('clear times and result stages', () => {
   describe('match files', () => {
     const known = (id: string) => !!fake[id];
 
+    it('names its format; files from before formats are the 7.2 tourney', () => {
+      const m = run(toDraft(), { type: 'lockIn', characterId: 'c0', now: 1000 });
+      expect(m.format).toBe('abyss-7.2');
+      expect(run(m, { type: 'newMatch', keepSettings: false }).format).toBe('abyss-7.2');
+      const { format: _drop, ...old } = m;
+      const r = parseMatchFile(JSON.stringify(old), known);
+      expect(r.ok && r.match.format).toBe('abyss-7.2');
+    });
+
+    it("refuses a format this version doesn't have, or a stage outside the format", () => {
+      const r = parseMatchFile(JSON.stringify({ ...newMatch(), format: 'abyss-9.9' }), known);
+      expect(r.ok).toBe(false);
+      expect(!r.ok && r.reason).toContain('abyss-9.9');
+      const bad = parseMatchFile(JSON.stringify({ ...newMatch(), format: 42 }), known);
+      expect(bad.ok).toBe(false);
+    });
+
     it('a downloaded match loads back exactly, at the same stage', () => {
       let m = allTimes(run(locked(), { type: 'startClearTimes' }), 50, 60);
       m = run(m, { type: 'announceWinner' });

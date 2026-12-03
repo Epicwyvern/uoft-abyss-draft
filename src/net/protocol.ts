@@ -71,6 +71,8 @@ export type TeamRequest =
   | { type: 'hover'; characterId: string | null }
   /** `step` = the log length the team saw; a stale click (e.g. after an undo) is refused. */
   | { type: 'lockIn'; characterId: string; step: number }
+  /** Which Traveler twin one of the team's own picks shows in front. */
+  | { type: 'setTwin'; step: number; twin: number }
   | { type: 'swapPicks'; a: number; b: number }
   | { type: 'swapChamberPlayers' }
   | { type: 'setLoadout'; pick: number; patch: Partial<Omit<Loadout, 'characterId'>> }

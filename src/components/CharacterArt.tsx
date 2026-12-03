@@ -5,33 +5,27 @@ import { useImageRetry } from '../hooks/useImageRetry';
 interface Props {
   char: Character;
   kind: AssetKind;
-  /** Pick one assetName (byTeam Traveler). Omit to show all (split). */
+  /** Pick one assetName (byTeam Traveler). Omit to show all (Lumine and Aether side by side). */
   variant?: number;
+  /** When all are shown: which one leads (in front, or on the left of a split). Default 0. */
+  lead?: number;
   className?: string;
   /** Lazy by default; pass false for images that are on screen at once. */
   lazy?: boolean;
 }
 
-/** Diagonal split for characters with several asset names (Lumine | Aether). */
-function splitClip(i: number, n: number): string | undefined {
-  if (n < 2) return undefined;
-  const w = 100 / n;
-  const skew = 10;
-  const l = i * w;
-  const r = (i + 1) * w;
-  const tl = i === 0 ? 0 : l + skew;
-  const tr = i === n - 1 ? 100 : r + skew;
-  const bl = i === 0 ? 0 : l - skew;
-  const br = i === n - 1 ? 100 : r - skew;
-  return `polygon(${tl}% 0, ${tr}% 0, ${br}% 100%, ${bl}% 100%)`;
-}
-
 /**
  * Renders a character image from Enka. Never breaks: a failed image is retried once, then
  * falls back to an element-coloured tile with the name.
+ *
+ * Several asset names (Traveler) render as a pair: each twin gets their own half, with their
+ * face centred in it (`art-pair`, styled in styles.css). A 'figure' splash (a standing full-body
+ * portrait instead of the wide wish banner) is shown whole (`art-figure`).
  */
-export function CharacterArt({ char, kind, variant, className = '', lazy = true }: Props) {
-  const urls = assetUrls(char, kind, variant);
+export function CharacterArt({ char, kind, variant, lead = 0, className = '', lazy = true }: Props) {
+  const all = assetUrls(char, kind, variant);
+  const first = all.length > 1 ? lead % all.length : 0;
+  const urls = first ? [all[first]!, ...all.filter((_, i) => i !== first)] : all;
   // Keyed by *which* image set, so reusing this component for another character starts over.
   const { attempt, failed, onError } = useImageRetry(urls.join('|'));
 
@@ -42,16 +36,18 @@ export function CharacterArt({ char, kind, variant, className = '', lazy = true 
       </div>
     );
   }
+  const figure = kind === 'splash' && char.splashStyle === 'figure' && !char.assetOverrides.splash;
+  const pair = urls.length > 1;
   return (
-    <div className={`art art-${kind} ${className}`}>
+    <div className={`art art-${kind} ${figure ? 'art-figure' : ''} ${pair ? 'art-pair' : ''} ${className}`}>
       {urls.map((url, i) => (
         <img
           key={`${url}#${attempt}`}
           src={url}
-          alt={urls.length > 1 ? '' : char.name}
+          className={pair ? `pair-${i}` : undefined}
+          alt={i === 0 ? char.name : ''}
           draggable={false}
           loading={lazy ? 'lazy' : undefined}
-          style={{ clipPath: splitClip(i, urls.length) }}
           onError={onError}
         />
       ))}

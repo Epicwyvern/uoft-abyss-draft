@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clockRemaining } from '../engine/match';
+import { clockRemaining, matchSteps, sideOf, twinLead } from '../engine/match';
 import { applyConsole, applyTeam, creditOutage, newRoomState, viewFor, type Result, type RoomState } from './authority';
 import type { ConsoleAction, TeamRequest } from './protocol';
 import { deps, draftMatch, teamToMove, WEAPON } from './testkit';
@@ -179,5 +179,38 @@ describe('team verification', () => {
   it('settings are frozen once the match has started', () => {
     const s = newRoomState(draftMatch());
     expect(host(s, { type: 'updateSettings', settings: s.match.settings })).toMatchObject({ ok: false });
+  });
+});
+
+describe('Traveler twin in front (setTwin)', () => {
+  it('a team flips only its own picks, quietly; undo forgets the flip', () => {
+    let s = newRoomState(draftMatch());
+    s = completeDraft(s);
+    const steps = matchSteps(s.match);
+    const aSide = sideOf(s.match, 'A')!;
+    const aPick = steps.find((st) => st.kind === 'pick' && st.side === aSide)!;
+    const ban = steps.find((st) => st.kind === 'ban')!;
+    expect(twinLead(s.match, aPick)).toBe(aSide === 'T1' ? 0 : 1);
+
+    const audit = s.audit.length;
+    s = ok(team(s, 'A', { type: 'setTwin', step: aPick.index, twin: aSide === 'T1' ? 1 : 0 }));
+    expect(twinLead(s.match, aPick)).toBe(aSide === 'T1' ? 1 : 0);
+    expect(s.audit.length).toBe(audit); // display only: not logged
+
+    expect(team(s, 'B', { type: 'setTwin', step: aPick.index, twin: 0 })).toMatchObject({ ok: false, reason: 'Not your pick' });
+    const banSide = ban.side === aSide ? 'A' : 'B';
+    expect(team(s, banSide, { type: 'setTwin', step: ban.index, twin: 1 }).ok).toBe(false);
+  });
+
+  it('undo drops the flip for the step it removes', () => {
+    let s = newRoomState(draftMatch());
+    s = completeDraft(s);
+    const last = s.match.log.length - 1;
+    const step = matchSteps(s.match)[last]!;
+    expect(step.kind).toBe('pick'); // the test ruleset's snake ends on a pick
+    s = ok(host(s, { type: 'setTwin', step: last, twin: step.side === 'T1' ? 1 : 0 }));
+    expect(s.match.twins?.[last]).toBeDefined();
+    s = ok(host(s, { type: 'undo', now: 5000 }));
+    expect(s.match.twins?.[last]).toBeUndefined();
   });
 });

@@ -157,13 +157,26 @@ describe('validation', () => {
   });
 });
 
+describe('Traveler element', () => {
+  it('must be chosen before the lineup can be confirmed', () => {
+    const rows: Row[] = [...team1.slice(0, 7), ['traveler', 0, 'favonius-sword']];
+    let t = team(rows);
+    let v = deriveTeam(rules, t, catalog);
+    expect(v.errors).toContain('Traveler: element not set');
+    expect(v.canConfirm).toBe(false);
+    t = patchLoadout(t, 7, { element: 'Anemo' });
+    v = deriveTeam(rules, t, catalog);
+    expect(v.errors).not.toContain('Traveler: element not set');
+  });
+});
+
 describe('building and editing', () => {
   it('starts filled in pick order, cons unset only where it changes the cost', () => {
     const v = buildVerification(rules, { T1: ['mitya', 'diona', 'traveler'], T2: [] }, catalog);
     const t = v.teams.T1;
     expect(t.order).toEqual([0, 1, 2]);
     expect(t.loadouts.map((l) => l.cons)).toEqual([null, 0, 0]);
-    expect(t.loadouts[2]!.element).toBe('Cryo');
+    expect(t.loadouts[2]!.element).toBeNull(); // Traveler: the team picks the element
     expect(t.loadouts[0]!.level).toBe(90);
     expect(consMatters(CHARACTER_BY_ID.get('aloy')!)).toBe(false);
   });

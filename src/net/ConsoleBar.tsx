@@ -4,6 +4,7 @@ import { teamLabel } from '../screens/SettingsScreen';
 import type { HostRoom, HostSnapshot } from './host';
 import { linkFor, type RoomInfo } from './protocol';
 import { relayMode } from './createRelay';
+import { GIcon } from '../components/GIcon';
 
 interface Props {
   host: HostRoom;
@@ -43,7 +44,7 @@ export function ConsoleBar({ host, snap, onRoomChange, onEnd }: Props) {
       {panel === 'log' && <LogPanel snap={snap} />}
       <div className="console-row">
         <span className="console-title" title={`Room ${host.room.id}`}>
-          Online{relayMode === 'local' ? ' (test mode)' : ''}
+          <GIcon name="sparkle" /> Online{relayMode === 'local' ? ' (test mode)' : ''}
         </span>
         {(['A', 'B'] as TeamKey[]).map((k) => (
           <span key={k} className="conn" title={connected[k] ? 'Connected' : 'Not connected'}>
@@ -55,12 +56,12 @@ export function ConsoleBar({ host, snap, onRoomChange, onEnd }: Props) {
         </span>
         <span className="sep" />
         {state.paused ? (
-          <button className="primary" onClick={() => host.dispatch({ type: 'resume' })}>▶ Resume</button>
+          <button className="primary" onClick={() => host.dispatch({ type: 'resume' })}>Resume</button>
         ) : (
-          <button onClick={() => host.dispatch({ type: 'pause' })} title="Stops the clocks and team input">⏸ Pause</button>
+          <button onClick={() => host.dispatch({ type: 'pause' })} title="Stops the clocks and team input"><GIcon name="pause" /> Pause</button>
         )}
-        <button className={panel === 'links' ? 'active' : ''} onClick={() => toggle('links')}>Links</button>
-        <button className={panel === 'log' ? 'active' : ''} onClick={() => toggle('log')}>Log</button>
+        <button className={panel === 'links' ? 'active' : ''} onClick={() => toggle('links')}><GIcon name="link" /> Links</button>
+        <button className={panel === 'log' ? 'active' : ''} onClick={() => toggle('log')}><GIcon name="log" /> Log</button>
         {ending ? (
           <>
             <span className="problem">End and delete the room?</span>
@@ -68,7 +69,7 @@ export function ConsoleBar({ host, snap, onRoomChange, onEnd }: Props) {
             <button onClick={() => setEnding(false)}>No</button>
           </>
         ) : (
-          <button onClick={() => setEnding(true)} title="Delete the room; the match stays in this browser">End online</button>
+          <button onClick={() => setEnding(true)} title="Delete the room; the match stays in this browser"><GIcon name="power" /> End online</button>
         )}
       </div>
     </div>
@@ -108,7 +109,7 @@ function LinksPanel({ host, names, onRoomChange }: { host: HostRoom; names: (k: 
               <span className="muted small">{r.hint}</span>
             </div>
             <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} />
-            <button onClick={() => copy(url, r.viewer)}>{copied === r.viewer ? 'Copied ✓' : 'Copy'}</button>
+            <button onClick={() => copy(url, r.viewer)}>{copied === r.viewer ? <><GIcon name="check" /> Copied</> : 'Copy'}</button>
             {r.viewer === 'broadcast' ? (
               <button onClick={() => window.open(url, 'abyss-broadcast', 'popup,width=1600,height=900')}>Open</button>
             ) : (

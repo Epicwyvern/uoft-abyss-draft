@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { Side } from '../config/ruleset';
-import { monsterIconUrl } from '../assets';
+import { monsterIconUrl, twinArt } from '../assets';
 import { CharacterArt } from '../components/CharacterArt';
 import { ElementIcon } from '../components/ElementIcon';
 import { CHARACTER_BY_ID } from '../data/characters';
@@ -22,6 +22,7 @@ import { deriveTeam } from '../engine/verification';
 import { useImageRetry } from '../hooks/useImageRetry';
 import { isHost, useRoom } from '../net/RoomContext';
 import { catalog } from '../state/useMatch';
+import { GIcon } from '../components/GIcon';
 import { teamLabel } from './SettingsScreen';
 import './clearTimes.css';
 
@@ -73,7 +74,8 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
   const rules = match.ruleset.clearTimes;
   const chambers = ct.times.T1.length;
   const teamName = (side: Side) => teamLabel(match.settings, match.sides![side]);
-  const variantFor = (side: Side) => (match.settings.travelerDisplay === 'byTeam' ? (side === 'T1' ? 0 : 1) : undefined);
+  // Traveler: the side's default twin in front (Lumine for Team 1, Aether for Team 2).
+  const artFor = (side: Side) => twinArt(match.settings.travelerDisplay, side === 'T1' ? 0 : 1);
 
   const scores = useMemo(() => ({ T1: teamScore(rules, ct, 'T1'), T2: teamScore(rules, ct, 'T2') }), [rules, ct]);
   const ahead = useMemo(() => lead(rules, ct), [rules, ct]);
@@ -231,7 +233,7 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
             free={rules.freeResetsPerPlayer}
             penalty={resetPenalty(rules, ct.resets.T1[c] ?? 0)}
             total={scores.T1.chambers[c]!.total}
-            variant={variantFor('T1')}
+            art={artFor('T1')}
             editable={host}
             onResets={(n) => dispatch({ type: 'setResets', side: 'T1', chamber: c, resets: n })}
           />
@@ -300,7 +302,7 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
             free={rules.freeResetsPerPlayer}
             penalty={resetPenalty(rules, ct.resets.T2[c] ?? 0)}
             total={scores.T2.chambers[c]!.total}
-            variant={variantFor('T2')}
+            art={artFor('T2')}
             editable={host}
             onResets={(n) => dispatch({ type: 'setResets', side: 'T2', chamber: c, resets: n })}
           />
@@ -310,7 +312,7 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
       <div className="ct-floor">
         {abyss?.blessing && (
           <div className="ct-moon">
-            <div className="ct-moon-glyph">☾</div>
+            <div className="ct-moon-glyph"><GIcon name="moon" /></div>
             <div>
               <div className="ct-moon-kicker">Blessing of the Abyss Moon</div>
               <div className="ct-moon-name">{abyss.blessing.name}</div>
@@ -327,7 +329,7 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
 
       {host && (
         <footer className="ct-foot">
-          <button onClick={() => dispatch({ type: 'backToVerification' })}>← Verification</button>
+          <button onClick={() => dispatch({ type: 'backToVerification' })}><GIcon name="arrowLeft" /> Verification</button>
           <span className="muted small">
             Click a time to type it (<b>53</b> or <b>1:05</b>). Enter saves and jumps to the next run, Esc cancels. Hover a time and press ⚑ to add a note.
           </span>
@@ -337,7 +339,7 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
             title={done ? '' : 'Enter all the times first'}
             onClick={() => dispatch({ type: 'announceWinner' })}
           >
-            Announce winner →
+            Announce winner
           </button>
         </footer>
       )}
@@ -361,7 +363,7 @@ function PlayerCard(props: {
   free: number;
   penalty: number;
   total: number;
-  variant: number | undefined;
+  art: { variant?: number; lead: number };
   editable: boolean;
   onResets: (n: number) => void;
 }) {
@@ -373,7 +375,7 @@ function PlayerCard(props: {
       <div className="ct-busts">
         {lineup.members.map(({ char, element }, i) => (
           <div key={i} className="ct-bust" title={char.name}>
-            <CharacterArt char={char} kind="sideBust" variant={props.variant} lazy={false} />
+            <CharacterArt char={char} kind="sideBust" {...props.art} lazy={false} />
             <ElementIcon element={element} className="ct-bust-el" />
           </div>
         ))}

@@ -3,6 +3,7 @@ import type { Side } from '../config/ruleset';
 import { CHARACTER_BY_ID } from '../data/characters';
 import { CharacterArt } from '../components/CharacterArt';
 import type { DraftView, Step, StepKind } from '../engine/draft';
+import { GIcon } from '../components/GIcon';
 
 /** Presentation settings for the replay (not tournament rules). */
 export const REPLAY = {
@@ -98,7 +99,15 @@ export function DraftRecap({ view, snakeLength, teamName, variantFor, highlight,
           <Caption phase={phase} steps={steps} bonusCount={bonusCount} snakeLength={snakeLength} view={view} teamName={teamName} />
         </div>
         <button onClick={() => setPhase(playing ? { kind: 'idle' } : { kind: 'playing', i: 0 })}>
-          {playing ? '■ Stop' : '▶ Replay draft'}
+          {playing ? (
+            <>
+              <GIcon name="stop" /> Stop
+            </>
+          ) : (
+            <>
+              <GIcon name="replay" /> Replay draft
+            </>
+          )}
         </button>
       </div>
       <div className="v-recap-grid" onMouseLeave={() => onHighlight(null)}>

@@ -184,11 +184,11 @@ describe('real character data', () => {
     const ids = new Set(CHARACTERS.map((c) => c.id));
     expect(ids.size).toBe(CHARACTERS.length);
     const trav = CHARACTERS.find((c) => c.id === 'traveler')!;
-    expect(trav).toMatchObject({ bannable: false, maxPerTeam: 2, element: 'Cryo' });
+    expect(trav).toMatchObject({ bannable: false, maxPerTeam: 2, element: 'Omni', elementSelectable: true });
     expect(trav.assetNames).toEqual(['PlayerGirl', 'PlayerBoy']);
     for (const c of CHARACTERS) {
       expect(c.assetNames.length).toBeGreaterThan(0);
-      expect(['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo']).toContain(c.element);
+      expect(['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo', ...(c.elementSelectable ? ['Omni'] : [])]).toContain(c.element);
     }
   });
 });

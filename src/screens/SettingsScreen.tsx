@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { assetUrls, preloadAll, type PreloadProgress } from '../assets';
-import { CHARACTER_BY_ID, CHARACTERS } from '../data/characters';
+import { useEffect, useState } from 'react';
+import { preloadCharacterArt, type PreloadProgress } from '../assets';
+import { GIcon } from '../components/GIcon';
 import { buildSteps } from '../engine/draft';
 import type { TeamKey } from '../engine/bonus';
-import { parseMatchFile, teamTotal, type Action, type Match, type MatchSettings, type TeamSettings } from '../engine/match';
+import { formatById } from '../formats';
+import { teamTotal, type Action, type Match, type MatchSettings, type TeamSettings } from '../engine/match';
 import { useRoom } from '../net/RoomContext';
 import { RulesetEditor } from './RulesetEditor';
 
@@ -12,19 +13,11 @@ interface Props {
   dispatch: (a: Action) => void;
   /** Offline app only: start an online session for this match. */
   onGoOnline?: () => void;
+  /** Offline app only: back to the main menu. */
+  onMenu?: () => void;
 }
 
 const TEAM_KEYS: TeamKey[] = ['A', 'B'];
-
-const STAGE_NAMES: Record<Match['stage'], string> = {
-  settings: 'Draft Setup',
-  coinflip: 'the coin flip',
-  prep: 'prep time',
-  draft: 'the draft',
-  verification: 'Team Verification',
-  clearTimes: 'Clear Times',
-  result: 'the winner screen',
-};
 
 export function teamLabel(settings: MatchSettings, key: TeamKey): string {
   return settings.teams[key].name.trim() || `Team ${key}`;
@@ -36,37 +29,17 @@ function sized<T>(arr: T[], n: number, fill: T): T[] {
 
 function usePreload(): PreloadProgress | null {
   const [progress, setProgress] = useState<PreloadProgress | null>(null);
-  useEffect(() => {
-    // Small images first so the grid is ready quickly, then the heavy splash art.
-    const urls = [
-      ...CHARACTERS.flatMap((c) => [...assetUrls(c, 'card'), ...assetUrls(c, 'sideBust')]),
-      ...CHARACTERS.flatMap((c) => assetUrls(c, 'splash')),
-    ];
-    preloadAll(urls, setProgress);
-  }, []);
+  // Small images first so the grid is ready quickly, then the heavy splash art.
+  useEffect(() => preloadCharacterArt(setProgress), []);
   return progress;
 }
 
-export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
+export function SettingsScreen({ match, dispatch, onGoOnline, onMenu }: Props) {
   const room = useRoom();
   const { settings, ruleset } = match;
   const players = ruleset.playersPerTeam;
   const progress = usePreload();
   const [showRules, setShowRules] = useState(false);
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-
-  /** Opens a downloaded match file in place of this one (offline only). */
-  const loadFile = async (file: File) => {
-    setLoadError(null);
-    const result = parseMatchFile(await file.text(), (id) => CHARACTER_BY_ID.has(id));
-    if (!result.ok) return setLoadError(result.reason);
-    const m = result.match;
-    const names = `${teamLabel(m.settings, 'A')} vs ${teamLabel(m.settings, 'B')}`;
-    const what = m.settings.matchLabel ? `${m.settings.matchLabel} (${names})` : names;
-    if (confirm(`Open ${what}, saved at ${STAGE_NAMES[m.stage]}? It replaces the current setup.`)) dispatch({ type: 'load', match: m });
-  };
-
   const update = (patch: Partial<MatchSettings>) =>
     dispatch({ type: 'updateSettings', settings: { ...settings, ...patch } });
   const updateTeam = (key: TeamKey, patch: Partial<TeamSettings>) =>
@@ -90,28 +63,18 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
   return (
     <div className="screen settings">
       <header className="screen-head">
-        <h1>Draft Setup</h1>
-        <span className="muted">Ruleset: {ruleset.name}</span>
-        {room.mode === 'local' && (
-          <span className="load-match">
-            <button onClick={() => fileInput.current?.click()} title="Open a match saved with Download match">
-              Load match…
-            </button>
-            <input
-              ref={fileInput}
-              type="file"
-              accept=".json,application/json"
-              hidden
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                e.target.value = ''; // so choosing the same file again still fires
-                if (f) void loadFile(f);
-              }}
-            />
-          </span>
+        {onMenu && (
+          <button className="ghost head-back" onClick={onMenu} title="The match stays saved; Continue picks it up">
+            <GIcon name="arrowLeft" /> Main menu
+          </button>
         )}
+        <span className="kicker">{formatById(match.format)?.name ?? 'Spiral Abyss Draft'}</span>
+        <h1>Draft Setup</h1>
+        <div className="g-rule" />
+        <div className="head-meta">
+          <span className="muted">Ruleset: {ruleset.name}</span>
+        </div>
       </header>
-      {loadError && <p className="problem">Couldn't load that file: {loadError}</p>}
 
       <section className="card">
         <label className="field wide">
@@ -168,6 +131,7 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
         })}
       </div>
 
+      <div className="settings-grid">
       <section className="card">
         <h2>Bonus bans</h2>
         <div className="row">
@@ -279,12 +243,14 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
               value={settings.travelerDisplay}
               onChange={(e) => update({ travelerDisplay: e.target.value as MatchSettings['travelerDisplay'] })}
             >
-              <option value="both">Lumine + Aether (split)</option>
-              <option value="byTeam">Lumine for Team 1, Aether for Team 2</option>
+              <option value="both">Both twins (Team 1: Lumine in front, Team 2: Aether)</option>
+              <option value="byTeam">One twin (Team 1: Lumine, Team 2: Aether)</option>
             </select>
           </label>
         </div>
       </section>
+
+      </div>
 
       <section className="card">
         <h2>Online play</h2>
@@ -311,7 +277,7 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
           </label>
           {onGoOnline && (
             <button className="primary" onClick={onGoOnline}>
-              Go online →
+              Go online
             </button>
           )}
         </div>
@@ -357,7 +323,9 @@ export function SettingsScreen({ match, dispatch, onGoOnline }: Props) {
           </div>
         ) : (
           <button className="primary big" disabled={problems.length > 0} onClick={start}>
-            Start Draft → Coin flip
+            <span>
+              Start the match<small>Coin flip, then the draft</small>
+            </span>
           </button>
         )}
       </footer>

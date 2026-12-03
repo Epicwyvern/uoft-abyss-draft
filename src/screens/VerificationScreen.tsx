@@ -13,6 +13,7 @@ import { CHARACTER_BY_ID, ELEMENTS, type Character, type Element } from '../data
 import { ARTIFACT_BY_ID, WEAPON_BY_ID } from '../data/equipment';
 import { CharacterArt } from '../components/CharacterArt';
 import { ElementIcon } from '../components/ElementIcon';
+import { GIcon } from '../components/GIcon';
 import { matchDraft, sideOf, type Action, type Match } from '../engine/match';
 import { isHost, useRoom } from '../net/RoomContext';
 import { consMatters, deriveTeam, type Loadout, type PickCost, type TeamVerification, type TeamView } from '../engine/verification';
@@ -187,13 +188,13 @@ export function VerificationScreen({ match, dispatch }: Props) {
           {settings.matchLabel && <span className="v-label">{settings.matchLabel}</span>}
           {(host || ownOnly) && (
             <span className="muted small">
-              Drag a card onto another (or ⇄ then ⇄) to swap · click the level / C# badges · click the weapon or artifact tiles
+              Drag a card onto another to swap · click the level and C badges · click the weapon and artifact tiles
             </span>
           )}
         </div>
         {host && (
           <button disabled={readOnly} title={readOnly ? 'Unlock the lineups first' : 'Lineups are kept'} onClick={() => dispatch({ type: 'backToDraft' })}>
-            ← Back to draft
+            <GIcon name="arrowLeft" /> Back to draft
           </button>
         )}
       </header>
@@ -246,8 +247,8 @@ export function VerificationScreen({ match, dispatch }: Props) {
       {host && <div className="v-continue">
         {readOnly ? (
           <>
-            <span className="v-locked">🔒 Lineups locked</span>
-            <button onClick={() => dispatch({ type: 'lockLineups', locked: false })}>Unlock</button>
+            <span className="v-locked"><GIcon name="lock" /> Lineups locked</span>
+            <button onClick={() => dispatch({ type: 'lockLineups', locked: false })}><GIcon name="unlock" /> Unlock</button>
           </>
         ) : (
           <button
@@ -265,10 +266,10 @@ export function VerificationScreen({ match, dispatch }: Props) {
           title={readOnly ? '' : 'Lock the lineups first'}
           onClick={() => dispatch({ type: 'startClearTimes' })}
         >
-          {match.clearTimes ? 'Back to Clear Times →' : 'Continue to Clear Times →'}
+          {match.clearTimes ? 'Back to Clear Times' : 'Continue to Clear Times'}
         </button>
       </div>}
-      {!host && readOnly && <div className="v-continue"><span className="v-locked">🔒 Lineups locked</span></div>}
+      {!host && readOnly && <div className="v-continue"><span className="v-locked"><GIcon name="lock" /> Lineups locked</span></div>}
 
       <DraftRecap
         view={view}
@@ -372,7 +373,7 @@ function TeamPanel(props: TeamPanelProps) {
     <section className={`v-team ${side} ${hidden ? 'hidden' : ''}`}>
       <div className="v-team-head">
         <div className={`v-check ${team.confirmed ? 'on' : ''}`} title={team.confirmed ? 'Confirmed' : 'Not confirmed'}>
-          ✓
+          <GIcon name="check" />
         </div>
         <div>
           <div className="v-team-name">
@@ -406,7 +407,7 @@ function TeamPanel(props: TeamPanelProps) {
                 Chamber {ch.index + 1} <span>· {playerName(ch.index)}</span>
                 {ch.index === 0 && tv.chambers.length > 1 && (
                   <button className="v-mini" disabled={readOnly} title="Swap players between chambers" onClick={props.onSwapPlayers}>
-                    ⇄
+                    <GIcon name="swap" />
                   </button>
                 )}
               </div>
@@ -477,7 +478,12 @@ function Column(props: TeamPanelProps & { pick: number; pos: number; cost: PickC
         <CharacterArt char={char} kind="gachaCard" variant={variant} lazy={false} />
         <div className="v-shade" />
         {char.elementSelectable ? (
-          <button className="v-el" title={`${element} (click to change)`} onClick={act('element')} disabled={readOnly}>
+          <button
+            className={`v-el ${loadout.element ? '' : 'unset'}`}
+            title={loadout.element ? `${element} (click to change)` : 'Choose an element'}
+            onClick={act('element')}
+            disabled={readOnly}
+          >
             <ElementIcon element={element} />
           </button>
         ) : (
@@ -488,7 +494,7 @@ function Column(props: TeamPanelProps & { pick: number; pos: number; cost: PickC
         </span>
         {!readOnly && (
           <button className="v-swapbtn" title="Swap with another card" onClick={() => props.onSwapButton(side, pos)}>
-            ⇄
+            <GIcon name="swap" />
           </button>
         )}
         <div className="v-name">{char.name}</div>
@@ -519,7 +525,7 @@ function WeaponTile({ loadout, disabled, onClick }: { loadout: Loadout; disabled
   if (!w || !loadout.weapon) {
     return (
       <button className="v-tile empty req" title="Weapon (required)" disabled={disabled} onClick={onClick}>
-        <b>+</b>
+        <GIcon name="plus" />
       </button>
     );
   }
@@ -536,7 +542,7 @@ function ArtifactTile({ loadout, disabled, onClick }: { loadout: Loadout; disabl
   if (!a) {
     return (
       <button className="v-tile empty" title="Artifacts (optional)" disabled={disabled} onClick={onClick}>
-        <b>+</b>
+        <GIcon name="plus" />
       </button>
     );
   }

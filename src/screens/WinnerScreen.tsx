@@ -6,6 +6,7 @@ import type { Action, Match } from '../engine/match';
 import { isHost, useRoom } from '../net/RoomContext';
 import { exportMatchJson } from '../state/useMatch';
 import { chamberLineup, formatAbyssDates } from './ClearTimesScreen';
+import { GIcon } from '../components/GIcon';
 import { teamLabel } from './SettingsScreen';
 import './clearTimes.css';
 
@@ -51,7 +52,7 @@ export function WinnerScreen({ match, dispatch }: Props) {
     return (
       <div className="screen notice">
         <h1>Some times are missing</h1>
-        {host && <button onClick={() => dispatch({ type: 'backToClearTimes' })}>← Back to clear times</button>}
+        {host && <button onClick={() => dispatch({ type: 'backToClearTimes' })}><GIcon name="arrowLeft" /> Back to clear times</button>}
       </div>
     );
   }
@@ -174,7 +175,7 @@ export function WinnerScreen({ match, dispatch }: Props) {
 
       {host && (
         <footer className="wn-actions">
-          <button onClick={() => dispatch({ type: 'backToClearTimes' })}>← Back to clear times</button>
+          <button onClick={() => dispatch({ type: 'backToClearTimes' })}><GIcon name="arrowLeft" /> Back to clear times</button>
           <span>
             <button onClick={download}>Download match</button>{' '}
             <button

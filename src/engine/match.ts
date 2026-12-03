@@ -1,4 +1,5 @@
 import { cloneRuleset, defaultRuleset, withRulesetDefaults, type Ruleset, type Side } from '../config/ruleset';
+import { DEFAULT_FORMAT_ID, formatById, LEGACY_FORMAT_ID } from '../formats';
 import { suggestBonus, type BonusAllocation, type TeamKey } from './bonus';
 import { buildSteps, deriveDraft, tryLockIn, type DraftView, type RulesLookup, type Step } from './draft';
 import {
@@ -75,6 +76,8 @@ export interface PrepState {
 
 export interface Match {
   version: 1;
+  /** The format this match is played under (src/formats). Decides the flow and the screens. */
+  format: string;
   stage: Stage;
   ruleset: Ruleset;
   settings: MatchSettings;
@@ -88,6 +91,16 @@ export interface Match {
   verification: VerificationState | null;
   /** Created when the locked lineups move on to Clear Times; kept if the host goes back. */
   clearTimes: ClearTimesState | null;
+  /**
+   * Which twin a Traveler pick shows in front, by pick step index (0 = Lumine, 1 = Aether, the
+   * character's assetNames order). Missing = the side's default (twinLead). Display only.
+   */
+  twins?: Record<string, number>;
+}
+
+/** The twin a pick shows in front: as set on that pick, else Lumine for Team 1 and Aether for Team 2. */
+export function twinLead(match: Match, step: Step): number {
+  return match.twins?.[step.index] ?? (step.side === 'T1' ? 0 : 1);
 }
 
 export function newSettings(): MatchSettings {
@@ -109,9 +122,14 @@ function freshClock(r: Ruleset): ClockState {
   return { remainingMs: { T1: ms, T2: ms }, runningSide: null, since: null, paused: false };
 }
 
-export function newMatch(settings: MatchSettings = newSettings(), ruleset: Ruleset = defaultRuleset): Match {
+export function newMatch(
+  settings: MatchSettings = newSettings(),
+  ruleset: Ruleset = defaultRuleset,
+  format: string = DEFAULT_FORMAT_ID,
+): Match {
   return {
     version: 1,
+    format,
     stage: 'settings',
     ruleset: cloneRuleset(ruleset),
     settings,
@@ -168,6 +186,7 @@ export function migrateMatch(m: Match): Match {
   const team = (t: TeamVerification): TeamVerification => ({ ...t, submitted: t.submitted ?? false });
   return {
     ...m,
+    format: m.format ?? LEGACY_FORMAT_ID,
     ruleset: withRulesetDefaults(m.ruleset),
     settings: { ...m.settings, visibility: { ...defaultVisibility, ...m.settings.visibility } },
     verification: v ? { ...v, teams: { T1: team(v.teams.T1), T2: team(v.teams.T2) } } : null,
@@ -194,7 +213,12 @@ export function parseMatchFile(text: string, knownCharacter: (id: string) => boo
   const m = raw as Partial<Match> | null;
   if (!m || typeof m !== 'object' || Array.isArray(m) || typeof m.version !== 'number') return { ok: false, reason: "This isn't a match file." };
   if (m.version !== 1) return { ok: false, reason: `This match file is version ${String(m.version)}; this app reads version 1.` };
+  if (m.format !== undefined && typeof m.format !== 'string') return { ok: false, reason: "This isn't a match file (its format isn't a name)." };
+  // Files from before formats existed were all the first format.
+  const format = formatById(m.format ?? LEGACY_FORMAT_ID);
+  if (!format) return { ok: false, reason: `This match is for the format "${m.format}", which this version of the app doesn't have. It may come from a newer version.` };
   if (!m.stage || !STAGES.includes(m.stage)) return { ok: false, reason: "This isn't a match file (it has no known stage)." };
+  if (!format.stages.includes(m.stage)) return { ok: false, reason: `The match is at a stage (${m.stage}) that ${format.name} doesn't have.` };
   if (!m.settings?.teams?.A || !m.settings.teams.B) return { ok: false, reason: 'The match file has no teams.' };
   if (!m.ruleset || !Array.isArray(m.ruleset.draftOrder)) return { ok: false, reason: 'The match file has no ruleset.' };
   if (!Array.isArray(m.log) || !m.log.every((id) => typeof id === 'string')) return { ok: false, reason: 'The match file has no draft log.' };
@@ -269,6 +293,8 @@ export type Action =
   | { type: 'prepSkip'; now: number }
   | { type: 'lockIn'; characterId: string; now: number }
   | { type: 'undo'; now: number }
+  /** Which twin a filled Traveler pick shows in front (display only). */
+  | { type: 'setTwin'; step: number; twin: number }
   | { type: 'clockPause'; now: number }
   | { type: 'clockResume'; now: number }
   | { type: 'clockAdjust'; side: Side; deltaMs: number; now: number }
@@ -364,6 +390,7 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
         const base: Match = {
           ...match,
           log: [],
+          twins: {},
           verification: null,
           clearTimes: null,
           clock: freshClock(r),
@@ -393,9 +420,20 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
         return syncClock({ ...match, log }, action.now);
       }
 
-      case 'undo':
+      case 'undo': {
         if (match.stage !== 'draft' || match.log.length === 0) return match;
-        return syncClock({ ...match, log: match.log.slice(0, -1) }, action.now);
+        const last = match.log.length - 1;
+        const { [last]: _gone, ...twins } = match.twins ?? {};
+        return syncClock({ ...match, log: match.log.slice(0, -1), twins }, action.now);
+      }
+
+      case 'setTwin': {
+        const step = matchSteps(match)[action.step];
+        if (!step || step.kind !== 'pick' || action.step >= match.log.length) return match;
+        if (!Number.isInteger(action.twin) || action.twin < 0 || action.twin > 7) return match;
+        if (twinLead(match, step) === action.twin) return match;
+        return { ...match, twins: { ...match.twins, [action.step]: action.twin } };
+      }
 
       case 'clockPause': {
         const synced = syncClock(match, action.now);
@@ -415,10 +453,10 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
       case 'resetDraft':
         // Back to step 1 with full clocks, paused so the host restarts deliberately.
         if (match.stage !== 'draft') return match;
-        return { ...match, log: [], verification: null, clearTimes: null, clock: pausedClock(freshClock(match.ruleset)) };
+        return { ...match, log: [], twins: {}, verification: null, clearTimes: null, clock: pausedClock(freshClock(match.ruleset)) };
 
       case 'newMatch':
-        return newMatch(action.keepSettings ? match.settings : newSettings(), match.ruleset);
+        return newMatch(action.keepSettings ? match.settings : newSettings(), match.ruleset, match.format);
 
       case 'load':
         return migrateMatch(action.match);

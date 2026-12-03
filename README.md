@@ -93,6 +93,17 @@ The earlier **0.1.0** stage was discovery: studying the tournament rules and Exc
 
 ## Current capabilities
 
+### Main menu and formats
+
+The app opens on a main menu over the Spiral Abyss:
+- **Continue** reopens the match saved in this browser, showing its name, format and stage.
+- **Start a draft** asks for a format, then opens Draft Setup with that format's rules. There is one format so far: **7.2 Spiral Abyss Tourney**.
+- **Load a draft…** opens a downloaded match file.
+
+Starting or loading over a match in progress asks first. A refresh stays where it was, and **Main menu** on Draft Setup goes back without losing the match.
+
+A format decides a match's flow (stages and screens) and its starting rules. Every match and match file names its format. See [docs/FORMATS.md](docs/FORMATS.md).
+
 ### Draft creation
 
 1. Enter the match label, team names, player names, and each player's points. Team points are summed automatically.
@@ -157,7 +168,7 @@ One row per chamber, each a matchup: Team 1's player on the left, Team 2's on th
 
 Both totals count up, then the winning team's name drops in, with its players and their 8 character cards by chamber. Underneath: the margin, and a run-by-run table with each chamber's resets and penalties. Equal totals show **TIE**, and the host settles it. **Download match** saves the match as JSON; **New match** clears it. **Back to clear times** reopens editing.
 
-**Load match…** on Draft Setup (offline only) opens a downloaded file. The match reopens where it was saved, e.g. on the winner screen, after a confirm, and replaces the current one. Use it to move a match to another computer or to recover one if the browser's storage is cleared. A match saved mid-draft comes back with its clock paused. Files that aren't matches, are from another file version, or name characters this version doesn't have are refused with the reason.
+**Load a draft…** on the main menu opens a downloaded file. The match reopens where it was saved, e.g. on the winner screen, and replaces the saved one (after a confirm, if one is in progress). Use it to move a match to another computer or to recover one if the browser's storage is cleared. A match saved mid-draft comes back with its clock paused. Files that aren't matches, are from another file version, are for a format this version doesn't have, or name characters it doesn't know are refused with the reason. Files from before formats existed open as 7.2 Spiral Abyss Tourney.
 
 Online, only the host enters times; teams and the broadcast see them live, and the winner screen appears on every link.
 
@@ -174,7 +185,7 @@ Online, only the host enters times; teams and the broadcast see them live, and t
 - **[data/characters.json](data/characters.json):** 123 characters with element, rarity, weapon type, cost and points per constellation (including disallowed constellations), ban and pick limits, and their Enka IDs and image names. It was extracted from the tournament's cost and point sheets and matched against Enka's character data.
 - **[data/weapons.json](data/weapons.json):** all 243 real 3★–5★ weapons from Yatta. Each 5★ is marked standard (the 10 standard-banner weapons) or exclusive. Cosmetic weapon skins are excluded by Yatta's `isWeaponSkin` flag. Costs live in the ruleset, and refinement doesn't affect cost.
 - **[data/artifacts.json](data/artifacts.json):** the 59 artifact sets that can be worn as a 4-piece or 2 + 2. The circlet-only "Prayers" sets are excluded.
-- **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only image stored in the repository is a custom Lumine-and-Aether tall banner, which Enka doesn't have.
+- **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only image stored in the repository is a custom Lumine-and-Aether tall banner, which Enka doesn't have. The Spiral Abyss background, which Enka lacks too, is hotlinked from an extracted-texture repository through jsDelivr.
 
 Source research (Enka, Ambr/Yatta, and why genshin.dev and others weren't used) is in [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md).
 
@@ -260,6 +271,8 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 - [docs/VERIFICATION_PHASE.md](docs/VERIFICATION_PHASE.md): the Team Verification spec.
 - [docs/CLEAR_TIMES_PHASE.md](docs/CLEAR_TIMES_PHASE.md): the Clear Times and Winner spec.
 - [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): online play: design, decisions, build status, and Firebase setup (§12.2).
+- [docs/FORMATS.md](docs/FORMATS.md): formats: what one is and how to add one.
+- [docs/Modularity.md](docs/Modularity.md): how screens could become modular parts that formats switch off or extend (analysis, not built yet).
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.
 - [docs/DISCOVERY.md](docs/DISCOVERY.md): initial discovery across all five steps.
 

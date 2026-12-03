@@ -1,4 +1,4 @@
-import type { AssetKind, Character, Element } from './data/characters';
+import { CHARACTERS, type AssetKind, type Character, type Element } from './data/characters';
 
 /** Single switch for the image host. Yatta mirror: 'https://gi.yatta.moe/assets/UI/' */
 export const ASSET_BASE = 'https://enka.network/ui/';
@@ -8,6 +8,7 @@ const PREFIX: Record<AssetKind, string> = {
   card: 'UI_AvatarIcon_',
   splash: 'UI_Gacha_AvatarImg_',
   gachaCard: 'UI_Gacha_AvatarIcon_',
+  nameCard: 'UI_NameCardPic_',
 };
 
 /**
@@ -18,11 +19,22 @@ const PREFIX: Record<AssetKind, string> = {
 export function assetUrls(char: Character, kind: AssetKind, variant?: number): string[] {
   const override = char.assetOverrides[kind];
   if (override) return [import.meta.env.BASE_URL + override];
+  // One namecard per character (not per asset name): the wide "_P" version, ~100 KB.
+  if (kind === 'nameCard') return char.nameCard ? [`${ASSET_BASE}${PREFIX.nameCard}${char.nameCard}_P.png`] : [];
   const names =
     variant !== undefined && char.assetNames.length > 1
       ? [char.assetNames[variant % char.assetNames.length]!]
       : char.assetNames;
   return names.map((n) => `${ASSET_BASE}${PREFIX[kind]}${n}.png`);
+}
+
+/**
+ * Art props for a character that may have several asset names (Traveler), given the match's
+ * display setting and which twin leads: 'both' shows the pair with that twin in front,
+ * 'byTeam' shows that twin alone. Other characters ignore both.
+ */
+export function twinArt(display: 'both' | 'byTeam', lead: number): { variant?: number; lead: number } {
+  return display === 'byTeam' ? { variant: lead, lead } : { lead };
 }
 
 // ---------- background preloading (fills the browser cache) ----------
@@ -56,6 +68,20 @@ export function preloadAll(urls: string[], onProgress: (p: PreloadProgress) => v
   for (let i = 0; i < concurrency; i++) next();
 }
 
+/**
+ * Every character's grid card and side bust, then the heavy splash art the pick/ban cut-ins use.
+ * Runs once per page load, whichever screen asks first (setup, lobby or draft).
+ */
+export function preloadCharacterArt(onProgress: (p: PreloadProgress) => void = () => {}) {
+  preloadAll(
+    [
+      ...CHARACTERS.flatMap((c) => [...assetUrls(c, 'card'), ...assetUrls(c, 'sideBust')]),
+      ...CHARACTERS.flatMap((c) => assetUrls(c, 'splash')),
+    ],
+    onProgress,
+  );
+}
+
 // ---------- element icons ----------
 
 /** Yatta's mirror of the same game files. */
@@ -78,6 +104,35 @@ const ELEMENT_FILE: Record<Element, string> = {
  */
 export function elementIconUrl(element: Element): string {
   return `${YATTA_BASE}UI_Buff_Element_${ELEMENT_FILE[element]}.png`;
+}
+
+/**
+ * The Genius Invokation omni die (iridescent, blank: the game draws the knot on top, and so does
+ * ElementIcon). The only copy found online, 60×64 (checked 2026-12-03).
+ */
+export const OMNI_DIE_URL = `${YATTA_BASE}UI_Gcg_DiceS_Any.png`;
+
+/**
+ * Game UI textures Enka and Yatta don't mirror: an extracted-texture repo on GitHub
+ * (PandaLeei/gsgametextures), served by jsDelivr. Pinned to a commit, so the files never change
+ * under us and jsDelivr caches them for a year. Paths are as in the game: <Group>/<Sub>/<Name>.png.
+ */
+const TEXTURES_BASE = 'https://cdn.jsdelivr.net/gh/PandaLeei/gsgametextures@c908d67b979d9a7fb93a3cfe71f1e2c306a17e2a/Texture2D/UI/';
+
+/** The Abyssal Moon Spire (floors 9–12) background, 1024×576: behind every screen. */
+export const ABYSS_SPIRE_BG_URL = `${TEXTURES_BASE}Tower/Bg3/UI_Tower_Bg3.png`;
+/** The Spire's domain picture, 512×256: the 7.2 format's art on the picker. */
+export const ABYSS_SPIRE_PIC_URL = `${TEXTURES_BASE}DungeonPic/Tower/UI_DungeonPic_Tower_2.png`;
+
+// ---------- voice lines ----------
+
+/**
+ * A voice-over clip on Yatta's mirror (Ogg, ~80 KB, CORS open, cached for months; checked
+ * 2026-12-03). `lang` is a folder name (EN, JP, CHS, KR); `avatarId` is the character's Yatta id
+ * (enkaId, or one of voiceIds for the Traveler twins); `audioId` comes from data/quotes.json.
+ */
+export function voiceLineUrl(lang: string, avatarId: string, audioId: string): string {
+  return `${YATTA_BASE.replace('/UI/', '/Audio/')}${lang}/${avatarId}/${audioId}.ogg`;
 }
 
 // ---------- abyss enemies ----------

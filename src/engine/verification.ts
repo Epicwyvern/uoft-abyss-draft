@@ -1,5 +1,5 @@
 import type { Side, VerificationRules } from '../config/ruleset';
-import type { Element } from '../data/characters';
+import type { CharElement, Element } from '../data/characters';
 
 /**
  * Phase 2: each team arranges its picks into chambers and records what each character brings.
@@ -56,7 +56,7 @@ export interface VCharacter {
   name: string;
   costByCons: (number | null)[];
   weaponType: string;
-  element: Element;
+  element: CharElement;
   elementSelectable: boolean;
 }
 
@@ -107,7 +107,7 @@ export function newLoadout(rules: VerificationRules, char: VCharacter): Loadout 
     level: rules.defaultLevel,
     weapon: null,
     artifacts: null,
-    element: char.elementSelectable ? char.element : null,
+    element: null, // elementSelectable: chosen by the team; until then the lineup can't be confirmed
   };
 }
 

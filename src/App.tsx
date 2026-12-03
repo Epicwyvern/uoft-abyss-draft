@@ -1,20 +1,27 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import type { Action, Match } from './engine/match';
+import { newMatch, newSettings, type Action, type Match } from './engine/match';
+import type { FormatDef } from './formats';
+import { FORMAT_SCREENS } from './formats/screens';
 import { RoomClient, type ClientSnapshot } from './net/client';
 import { ConsoleBar, Toast } from './net/ConsoleBar';
 import { getRelay } from './net/createRelay';
 import { HostRoom, sweepOldRooms } from './net/host';
 import { newRoomInfo, parseRoute, routeHash, type Route } from './net/protocol';
-import { LOCAL_ROOM, RoomContext, useRoom, type RoomCtx } from './net/RoomContext';
-import { appDeps, forgetRoom, loadRoom, loadSavedMatch, saveMatch, saveRoom, useMatch } from './state/useMatch';
-import { CoinFlipScreen } from './screens/CoinFlipScreen';
-import { DraftScreen } from './screens/DraftScreen';
-import { LobbyScreen } from './screens/LobbyScreen';
-import { PrepScreen } from './screens/PrepScreen';
-import { SettingsScreen, teamLabel } from './screens/SettingsScreen';
-import { VerificationScreen } from './screens/VerificationScreen';
-import { ClearTimesScreen } from './screens/ClearTimesScreen';
-import { WinnerScreen } from './screens/WinnerScreen';
+import { LOCAL_ROOM, RoomContext, type RoomCtx } from './net/RoomContext';
+import {
+  appDeps,
+  forgetRoom,
+  loadLocalView,
+  loadRoom,
+  loadSavedMatch,
+  saveLocalView,
+  saveMatch,
+  saveRoom,
+  useMatch,
+} from './state/useMatch';
+import { FormatSelect, MainMenu } from './screens/MainMenu';
+import { teamLabel } from './screens/SettingsScreen';
+import { GIcon } from './components/GIcon';
 
 /**
  * The link decides the role (docs/MULTIPLAYER.md §3):
@@ -36,57 +43,58 @@ export default function App() {
   return <ClientApp key={`${route.room}/${route.viewer}/${route.key}`} route={route} />;
 }
 
-function MatchScreens({ match, dispatch, onGoOnline }: { match: Match; dispatch: (a: Action) => void; onGoOnline?: () => void }) {
-  const room = useRoom().mode;
-  switch (match.stage) {
-    case 'settings':
-      return room === 'team' || room === 'broadcast' ? (
-        <LobbyScreen match={match} />
-      ) : (
-        <SettingsScreen match={match} dispatch={dispatch} onGoOnline={onGoOnline} />
-      );
-    case 'coinflip':
-      return <CoinFlipScreen match={match} dispatch={dispatch} />;
-    case 'prep':
-      return <PrepScreen match={match} dispatch={dispatch} />;
-    case 'draft':
-      return <DraftScreen match={match} dispatch={dispatch} />;
-    case 'verification':
-      // A saved match from before the lineups existed falls back to the draft screen.
-      return match.verification ? (
-        <VerificationScreen match={match} dispatch={dispatch} />
-      ) : (
-        <DraftScreen match={match} dispatch={dispatch} />
-      );
-    case 'clearTimes':
-      return match.clearTimes && match.verification ? (
-        <ClearTimesScreen match={match} dispatch={dispatch} />
-      ) : (
-        <DraftScreen match={match} dispatch={dispatch} />
-      );
-    case 'result':
-      return match.clearTimes && match.verification ? (
-        <WinnerScreen match={match} dispatch={dispatch} />
-      ) : (
-        <DraftScreen match={match} dispatch={dispatch} />
-      );
+/** The match's format draws the screen for its stage (src/formats/screens.ts). */
+function MatchScreens(props: { match: Match; dispatch: (a: Action) => void; onGoOnline?: () => void; onMenu?: () => void }) {
+  const Screens = FORMAT_SCREENS[props.match.format];
+  if (!Screens) {
+    return (
+      <Notice
+        title="Unknown format"
+        text={`This match is played under "${props.match.format}", which this version of the app doesn't have. Reload to get the latest version.`}
+      />
+    );
   }
+  return <Screens {...props} />;
 }
 
 
 // ---------- offline ----------
 
+type LocalScreen = 'menu' | 'formats' | 'match';
+
+/** Main menu → format → Draft Setup → the match. The match itself autosaves; a refresh stays put. */
 function LocalApp() {
   const [match, dispatch] = useMatch();
+  const [screen, setScreenState] = useState<LocalScreen>(() => (loadLocalView() === 'match' && loadSavedMatch() ? 'match' : 'menu'));
+  const setScreen = (s: LocalScreen) => {
+    setScreenState(s);
+    saveLocalView(s === 'match' ? 'match' : 'menu');
+    scrollTo(0, 0);
+  };
+  // Read when a menu opens, after the autosave has run.
+  const saved = useMemo(() => (screen === 'match' ? null : loadSavedMatch()), [screen]);
+
   const goOnline = () => {
     const room = newRoomInfo();
     saveRoom(room);
     saveMatch(match);
     location.hash = routeHash(room, 'console');
   };
+  const open = (m: Match) => {
+    dispatch({ type: 'load', match: m });
+    setScreen('match');
+  };
+  const start = (f: FormatDef) => open(newMatch(newSettings(), f.ruleset, f.id));
+
   return (
     <RoomContext.Provider value={LOCAL_ROOM}>
-      <MatchScreens match={match} dispatch={dispatch} onGoOnline={goOnline} />
+      {screen === 'menu' ? (
+        <MainMenu saved={saved} onContinue={() => setScreen('match')} onStart={() => setScreen('formats')} onLoad={open} />
+      ) : screen === 'formats' ? (
+        <FormatSelect saved={saved} onPick={start} onBack={() => setScreen('menu')} />
+      ) : (
+        <MatchScreens match={match} dispatch={dispatch} onGoOnline={goOnline} onMenu={() => setScreen('menu')} />
+      )}
     </RoomContext.Provider>
   );
 }
@@ -106,7 +114,7 @@ function ConsoleApp({ route }: { route: Route }) {
         throw new Error('This console link only works in the browser that started the room.');
       }
       const relay = await getRelay();
-      opened = await HostRoom.open(relay, room, loadSavedMatch(), appDeps);
+      opened = await HostRoom.open(relay, room, loadSavedMatch() ?? newMatch(), appDeps);
       if (cancelled) return opened.close();
       setHost(opened);
       void sweepOldRooms(relay).catch(() => {});
@@ -159,7 +167,7 @@ function ConsoleView({ host }: { host: HostRoom }) {
 
   return (
     <RoomContext.Provider value={ctx}>
-      {state.paused && <div className="net-banner">⏸ Paused: clocks and team input are stopped</div>}
+      {state.paused && <div className="net-banner"><GIcon name="pause" /> Paused: clocks and team input are stopped</div>}
       <MatchScreens match={view.match} dispatch={(a) => host.dispatch(a)} />
       <Toast notice={snap.refusal} />
       <ConsoleBar host={host} snap={snap} onRoomChange={saveRoom} onEnd={end} />
@@ -233,7 +241,7 @@ function ClientView({ client }: { client: RoomClient }) {
       {hostDown ? (
         <div className="net-banner warn">The host disconnected. Clocks are stopped until they're back.</div>
       ) : (
-        view.paused && <div className="net-banner">⏸ Paused by the host</div>
+        view.paused && <div className="net-banner"><GIcon name="pause" /> Paused by the host</div>
       )}
       <MatchScreens match={view.match} dispatch={() => {}} />
       {team && <Toast notice={view.notice} />}
@@ -244,7 +252,10 @@ function ClientView({ client }: { client: RoomClient }) {
 function Notice({ title, text, leave }: { title: string; text: string; leave?: string }) {
   return (
     <div className="screen notice">
-      <h1>{title}</h1>
+      <header className="screen-head">
+        <h1>{title}</h1>
+        <div className="g-rule" />
+      </header>
       <p>{text}</p>
       {leave && (
         <button onClick={() => (location.hash = '')} className="primary">

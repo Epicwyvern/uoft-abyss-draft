@@ -1,0 +1,3593 @@
+{
+ "_source": "Yatta (gi.yatta.moe/api/v2/en/avatarFetter/<enkaId>), fetched 2026-12-03 by scripts/fetch-quotes.mjs",
+ "_notes": [
+  "pick = the character's 'Joining Party' lines (else 'Elemental Burst'); ban = 'Fallen' (else 'Low HP'). One is chosen per step.",
+  "Each line is { text, audio }: audio is the in-game voice-over id. A line without audio (or a plain string) is shown silently.",
+  "Edit freely. Add \"edited\": true to a character to keep your lines when the script runs again.",
+  "Characters with no lines use the fallback lines; {name} is replaced by the character name."
+ ],
+ "fallback": {
+  "pick": [
+   "{name} answers the call.",
+   "{name} joins the fray.",
+   "The Abyss will remember {name}."
+  ],
+  "ban": [
+   "{name} is sealed away.",
+   "{name} will sit this one out.",
+   "The Abyss swallows {name}."
+  ]
+ },
+ "quotes": {
+  "chasca": {
+   "pick": [
+    {
+     "text": "Alright, whose wings need clipping?",
+     "audio": "600001"
+    },
+    {
+     "text": "The breeze is restless today.",
+     "audio": "600002"
+    },
+    {
+     "text": "Chamber full and ready to roll.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Momma... Bird...",
+     "audio": "500001"
+    },
+    {
+     "text": "Couldn't... transcend...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "albedo": {
+   "pick": [
+    {
+     "text": "Some in-the-field research?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's investigate this further.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Ashes to ashes, dust to dust...",
+     "audio": "500001"
+    },
+    {
+     "text": "My... experiment... failed...",
+     "audio": "500002"
+    },
+    {
+     "text": "Seems my research... is over...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "clorinde": {
+   "pick": [
+    {
+     "text": "Per your wishes.",
+     "audio": "600001"
+    },
+    {
+     "text": "Need to hire a duelist?",
+     "audio": "600002"
+    },
+    {
+     "text": "My blade will lead us through the shadows.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The victor... is declared...",
+     "audio": "500001"
+    },
+    {
+     "text": "I am... defeated...",
+     "audio": "500002"
+    },
+    {
+     "text": "You've cleared your name...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "alhaitham": {
+   "pick": [
+    {
+     "text": "Let's get down to business.",
+     "audio": "600002"
+    },
+    {
+     "text": "How long will this require, exactly?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I didn't... foresee this...",
+     "audio": "500001"
+    },
+    {
+     "text": "A grave... oversight...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "ayato": {
+   "pick": [
+    {
+     "text": "What's that? Join you for a walk? Why not.",
+     "audio": "600001"
+    },
+    {
+     "text": "Very well, I shall put my official duties to one side for the moment.",
+     "audio": "600002"
+    },
+    {
+     "text": "Hmm... Well, this ought to be entertaining.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "But the plan... was watertight...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'm feeling a little washed-out...",
+     "audio": "500002"
+    },
+    {
+     "text": "Such is life...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "arlecchino": {
+   "pick": [
+    {
+     "text": "No need to fret. I shall handle this.",
+     "audio": "600001"
+    },
+    {
+     "text": "An insurmountable problem, I presume?",
+     "audio": "600002"
+    },
+    {
+     "text": "This will be a productive partnership, I hope.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The hearth is now... extinguished...",
+     "audio": "500001"
+    },
+    {
+     "text": "I hear... the children singing...",
+     "audio": "500002"
+    },
+    {
+     "text": "This shall not be my fate...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "ayaka": {
+   "pick": [
+    {
+     "text": "Kamisato Ayaka, present.",
+     "audio": "600001"
+    },
+    {
+     "text": "I await your instruction.",
+     "audio": "600002"
+    },
+    {
+     "text": "A pleasure to be working with you.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Pardon my indiscretion...",
+     "audio": "500001"
+    },
+    {
+     "text": "Much remains... unfinished...",
+     "audio": "500002"
+    },
+    {
+     "text": "I have dishonored... our clan...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "jean": {
+   "pick": [
+    {
+     "text": "We may leave at any time.",
+     "audio": "600001"
+    },
+    {
+     "text": "Ready for anything.",
+     "audio": "600002"
+    },
+    {
+     "text": "Let the wind lead.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Everyone has their limits...",
+     "audio": "500002"
+    },
+    {
+     "text": "I have failed...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "arataki-itto": {
+   "pick": [
+    {
+     "text": "Step aside! Itto's back in town!",
+     "audio": "600001"
+    },
+    {
+     "text": "I am the MAN!",
+     "audio": "600002"
+    },
+    {
+     "text": "And the crowd goes wild!!!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "See you at the... rematch...",
+     "audio": "500001"
+    },
+    {
+     "text": "At least I'm going down... with style...",
+     "audio": "500002"
+    },
+    {
+     "text": "My boys... I've let you down...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "cyno": {
+   "pick": [
+    {
+     "text": "Ready to do my utmost.",
+     "audio": "600001"
+    },
+    {
+     "text": "Our mission begins.",
+     "audio": "600002"
+    },
+    {
+     "text": "Who's our next target?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Has my... time come...",
+     "audio": "500001"
+    },
+    {
+     "text": "In death... a new cycle begins...",
+     "audio": "500002"
+    },
+    {
+     "text": "My judgment... has failed...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "baizhu": {
+   "pick": [
+    {
+     "text": "I'll treat your wounds.",
+     "audio": "600001"
+    },
+    {
+     "text": "Time for a house call.",
+     "audio": "600002"
+    },
+    {
+     "text": "Hopefully, this won't take long.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I shed... this mortal coil...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'm sorry... Changsheng...",
+     "audio": "500002"
+    },
+    {
+     "text": "Some doctor... I am...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "columbina": {
+   "pick": [
+    {
+     "text": "Allow me to lend you some moonlight.",
+     "audio": "600001"
+    },
+    {
+     "text": "Will we be gone long?",
+     "audio": "600002"
+    },
+    {
+     "text": "I will follow where you lead.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The night sky... dims... once more...",
+     "audio": "500001"
+    },
+    {
+     "text": "The moon has... waned...",
+     "audio": "500002"
+    },
+    {
+     "text": "The price... of leaving home...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "dehya": {
+   "pick": [
+    {
+     "text": "I gotcha, Boss.",
+     "audio": "600001"
+    },
+    {
+     "text": "Got a job for me?",
+     "audio": "600002"
+    },
+    {
+     "text": "Time to get down to business.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "They got me good...",
+     "audio": "500001"
+    },
+    {
+     "text": "I done messed up...",
+     "audio": "500002"
+    },
+    {
+     "text": "Merc down...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "citlali": {
+   "pick": [
+    {
+     "text": "I'm never late...",
+     "audio": "600001"
+    },
+    {
+     "text": "Leave me alo— Ahh, never mind! Let's go!",
+     "audio": "600002"
+    },
+    {
+     "text": "Whatever you need.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Take me... stars above...",
+     "audio": "500001"
+    },
+    {
+     "text": "Take me... earth below...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "kazuha": {
+   "pick": [
+    {
+     "text": "Want me to come along?",
+     "audio": "600001"
+    },
+    {
+     "text": "Alright, let's head off.",
+     "audio": "600002"
+    },
+    {
+     "text": "Sounds good to me.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "So many regrets...",
+     "audio": "500001"
+    },
+    {
+     "text": "Never... again...",
+     "audio": "500002"
+    },
+    {
+     "text": "This is... the end...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "chiori": {
+   "pick": [
+    {
+     "text": "Welcome to Chioriya Boutique.",
+     "audio": "600001"
+    },
+    {
+     "text": "Let me guess... Need something tailor-made?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's get out and find some inspiration.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I wasn't cut out... for this...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'll never... accept defeat...",
+     "audio": "500002"
+    },
+    {
+     "text": "But what about... my brand...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "flins": {
+   "pick": [
+    {
+     "text": "Happy to oblige.",
+     "audio": "600001"
+    },
+    {
+     "text": "A pleasure to fight by your side.",
+     "audio": "600002"
+    },
+    {
+     "text": "Allow me to guide the way.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "See you at the graveyard.",
+     "audio": "500001"
+    },
+    {
+     "text": "Burn no more...",
+     "audio": "500002"
+    },
+    {
+     "text": "I will return as an avalanche.",
+     "audio": "500003"
+    }
+   ]
+  },
+  "emilie": {
+   "pick": [
+    {
+     "text": "It would be my honor.",
+     "audio": "600001"
+    },
+    {
+     "text": "The pleasure is all mine.",
+     "audio": "600002"
+    },
+    {
+     "text": "I'm quite flattered.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I can smell... blood...",
+     "audio": "500001"
+    },
+    {
+     "text": "The lantern is... extinguished...",
+     "audio": "500002"
+    },
+    {
+     "text": "Is it... my time to go?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "furina": {
+   "pick": [
+    {
+     "text": "I knew you'd miss me.",
+     "audio": "600001"
+    },
+    {
+     "text": "I have high hopes for this journey!",
+     "audio": "600002"
+    },
+    {
+     "text": "Witness my magnificence!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Am I... free?",
+     "audio": "500001"
+    },
+    {
+     "text": "I still... couldn't do it...",
+     "audio": "500002"
+    },
+    {
+     "text": "Don't look at me... like this...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "diluc": {
+   "pick": [
+    {
+     "text": "Let's go.",
+     "audio": "600001"
+    },
+    {
+     "text": "What's our objective?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's finish this, swiftly.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Where did I go wrong...",
+     "audio": "500001"
+    },
+    {
+     "text": "There can be no excuse... for defeat...",
+     "audio": "500002"
+    },
+    {
+     "text": "My flame... has been... extinguished...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "escoffier": {
+   "pick": [
+    {
+     "text": "Ready to spice things up!",
+     "audio": "600001"
+    },
+    {
+     "text": "Utensils at the ready!",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's go stretch our legs while the flavors are mingling.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The taste isn't... right...",
+     "audio": "500001"
+    },
+    {
+     "text": "In over... my head...",
+     "audio": "500002"
+    },
+    {
+     "text": "What did I... do wrong?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "mizuki": {
+   "pick": [
+    {
+     "text": "You can tell me anything.",
+     "audio": "600001"
+    },
+    {
+     "text": "Is it time for our session?",
+     "audio": "600002"
+    },
+    {
+     "text": "Ah... I don't sense any nightmares around here.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Is this... a nightmare?",
+     "audio": "500001"
+    },
+    {
+     "text": "Darkness... closing... in...",
+     "audio": "500002"
+    },
+    {
+     "text": "I can still feel... the pain.",
+     "audio": "500003"
+    }
+   ]
+  },
+  "navia": {
+   "pick": [
+    {
+     "text": "Count me in.",
+     "audio": "600001"
+    },
+    {
+     "text": "The Spina's on the case!",
+     "audio": "600002"
+    },
+    {
+     "text": "I'll take the lead today!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Guess I'm... going home...",
+     "audio": "500001"
+    },
+    {
+     "text": "Sorry, partner...",
+     "audio": "500002"
+    },
+    {
+     "text": "No... not me, too...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "ineffa": {
+   "pick": [
+    {
+     "text": "Warm-up complete.",
+     "audio": "600001"
+    },
+    {
+     "text": "Please select target for cleanup sequence.",
+     "audio": "600002"
+    },
+    {
+     "text": "Commencing task.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Cognition module... shutting down...",
+     "audio": "500001"
+    },
+    {
+     "text": "This is not... where I belong...",
+     "audio": "500002"
+    },
+    {
+     "text": "Awaiting... reactivation...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "kinich": {
+   "pick": [
+    {
+     "text": "Deal. I'm in.",
+     "audio": "600001"
+    },
+    {
+     "text": "It's as good as done.",
+     "audio": "600002"
+    },
+    {
+     "text": "Glad to be working with you.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Don't... turn back...",
+     "audio": "500001"
+    },
+    {
+     "text": "Everything... has a price...",
+     "audio": "500002"
+    },
+    {
+     "text": "Ajaw: Hehe, pleasure doing business with you...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "kokomi": {
+   "pick": [
+    {
+     "text": "We'll need a strategy...",
+     "audio": "600001"
+    },
+    {
+     "text": "Take heart, victory will be ours.",
+     "audio": "600002"
+    },
+    {
+     "text": "All is accounted for, let's move out.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "New strategy needed...",
+     "audio": "500001"
+    },
+    {
+     "text": "A lapse in judgment...",
+     "audio": "500002"
+    },
+    {
+     "text": "Must learn from my mistakes...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "durin": {
+   "pick": [
+    {
+     "text": "Hello everyone, I'm Durin.",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll be right behind you.",
+     "audio": "600002"
+    },
+    {
+     "text": "Increasing our combat strength? I'll do my best.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Does this make... a good ending?",
+     "audio": "500001"
+    },
+    {
+     "text": "Will I become a star... in the sky...?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "eula": {
+   "pick": [
+    {
+     "text": "Ready for reconnaissance.",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll scout ahead.",
+     "audio": "600002"
+    },
+    {
+     "text": "What's your battle plan?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "What a sorry sight...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'll be back... with a vengeance...",
+     "audio": "500002"
+    },
+    {
+     "text": "Guess I got my comeuppance...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "varka": {
+   "pick": [
+    {
+     "text": "Alright, let's move out!",
+     "audio": "600001"
+    },
+    {
+     "text": "Which way will Boreas blow today?",
+     "audio": "600002"
+    },
+    {
+     "text": "Knight of Boreas, falling in.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Boreas... can't end here...",
+     "audio": "500001"
+    },
+    {
+     "text": "Huh... Turns out I can die...",
+     "audio": "500002"
+    },
+    {
+     "text": "Look after... Mondstadt for me...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "linnea": {
+   "pick": [
+    {
+     "text": "Lumi! Time to go!",
+     "audio": "600001"
+    },
+    {
+     "text": "Where are we gonna explore today?",
+     "audio": "600002"
+    },
+    {
+     "text": "Looking for me? Ready whenever!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I chose wrong...",
+     "audio": "500001"
+    },
+    {
+     "text": "It's just a nightmare...",
+     "audio": "500002"
+    },
+    {
+     "text": "But... my future...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "mitya": {
+   "pick": [
+    {
+     "text": "Thanks for the invite. So, uh... where are we going?",
+     "audio": "600001"
+    },
+    {
+     "text": "Come on, let's see what's happening in town!",
+     "audio": "600002"
+    },
+    {
+     "text": "Reporting in. Where's the energy crisis?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "If you'll... please excuse me...",
+     "audio": "500001"
+    },
+    {
+     "text": "Can I keep the scarf...?",
+     "audio": "500002"
+    },
+    {
+     "text": "Bye, all... shutting down...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "lauma": {
+   "pick": [
+    {
+     "text": "Follow me, and bask in the soft light of the moon.",
+     "audio": "600001"
+    },
+    {
+     "text": "Even when darkness falls, the faithful shall not stray from the righteous path.",
+     "audio": "600002"
+    },
+    {
+     "text": "Do not be afraid, for I am with you.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "O forest, take my broken crown...",
+     "audio": "500001"
+    },
+    {
+     "text": "The ebb and flow... is over...",
+     "audio": "500002"
+    },
+    {
+     "text": "A moonless night... approaches...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "mona": {
+   "pick": [
+    {
+     "text": "This is destiny.",
+     "audio": "600001"
+    },
+    {
+     "text": "This is how it must be.",
+     "audio": "600002"
+    },
+    {
+     "text": "It is as the stars foretold.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The stars... are fading...",
+     "audio": "500001"
+    },
+    {
+     "text": "Destiny cannot be... denied.",
+     "audio": "500002"
+    },
+    {
+     "text": "My reckoning... has come...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "hutao": {
+   "pick": [
+    {
+     "text": "Oh? Is it time for me to join you?",
+     "audio": "600001"
+    },
+    {
+     "text": "Good eye!",
+     "audio": "600002"
+    },
+    {
+     "text": "Send one, send 'em all!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Is it... my time?",
+     "audio": "500001"
+    },
+    {
+     "text": "I'll remember that...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "ganyu": {
+   "pick": [
+    {
+     "text": "Time to begin work?",
+     "audio": "600001"
+    },
+    {
+     "text": "What are my orders?",
+     "audio": "600002"
+    },
+    {
+     "text": "As per our contract.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Rex Lapis... I am sorry!",
+     "audio": "500001"
+    },
+    {
+     "text": "My contract goes... unfulfilled...",
+     "audio": "500002"
+    },
+    {
+     "text": "Must... press... on...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "venti": {
+   "pick": [
+    {
+     "text": "Give me a moment to compose myself.",
+     "audio": "600001"
+    },
+    {
+     "text": "Didn't keep you waiting, did I?",
+     "audio": "600002"
+    },
+    {
+     "text": "Ready for a rehearsal?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Let me sleep a while...",
+     "audio": "500001"
+    },
+    {
+     "text": "Oh no, my lyre is broken...",
+     "audio": "500002"
+    },
+    {
+     "text": "Ah... Ugh...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "xilonen": {
+   "pick": [
+    {
+     "text": "Is it time to go?",
+     "audio": "600001"
+    },
+    {
+     "text": "Let's get this over with.",
+     "audio": "600002"
+    },
+    {
+     "text": "Alright, after you.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The flames... have gone out...",
+     "audio": "500001"
+    },
+    {
+     "text": "The forge... grows cold...",
+     "audio": "500002"
+    },
+    {
+     "text": "Heh, it's time... to sleep...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "keqing": {
+   "pick": [
+    {
+     "text": "Let's go, time is against us.",
+     "audio": "600001"
+    },
+    {
+     "text": "Something's come up?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's finish this quickly.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Right idea, wrong time...",
+     "audio": "500001"
+    },
+    {
+     "text": "I will not go quietly...",
+     "audio": "500002"
+    },
+    {
+     "text": "What a let-down...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "nahida": {
+   "pick": [
+    {
+     "text": "I've been waiting for you for ages.",
+     "audio": "600001"
+    },
+    {
+     "text": "There are still so many places for us to explore.",
+     "audio": "600002"
+    },
+    {
+     "text": "Time to broaden our horizons again.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "No life... lasts forever...",
+     "audio": "500001"
+    },
+    {
+     "text": "I don't... understand...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "mualani": {
+   "pick": [
+    {
+     "text": "Whoa, what a lineup! We'll be unstoppable!",
+     "audio": "600001"
+    },
+    {
+     "text": "Hey, guys! How's it going?",
+     "audio": "600002"
+    },
+    {
+     "text": "Woohoo! Let's goooooo~!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "What kinda guide... falls behind...",
+     "audio": "500001"
+    },
+    {
+     "text": "\"No one fights alone\"...",
+     "audio": "500002"
+    },
+    {
+     "text": "The journey's... over...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "klee": {
+   "pick": [
+    {
+     "text": "Klee can help!",
+     "audio": "600001"
+    },
+    {
+     "text": "Ta-da! Klee is here!",
+     "audio": "600002"
+    },
+    {
+     "text": "Yea! Let's go on a big adventure!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Yay, I did it! Oh wait, no I didn't...",
+     "audio": "500001"
+    },
+    {
+     "text": "I wanna go home now...",
+     "audio": "500002"
+    },
+    {
+     "text": "It was an accident...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "lohen": {
+   "pick": [
+    {
+     "text": "Time for some action.",
+     "audio": "600001"
+    },
+    {
+     "text": "Scout ahead? I'm on it.",
+     "audio": "600002"
+    },
+    {
+     "text": "I'll guard our retreat.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "So this... is my limit...",
+     "audio": "500001"
+    },
+    {
+     "text": "I still haven't had... enough...",
+     "audio": "500002"
+    },
+    {
+     "text": "Wind... tell me why...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "vesna": {
+   "pick": [
+    {
+     "text": "Time for a patrol~",
+     "audio": "600001"
+    },
+    {
+     "text": "I hope you have something fun planned!",
+     "audio": "600002"
+    },
+    {
+     "text": "At your service, commander...",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "My wings... are clipped...",
+     "audio": "500001"
+    },
+    {
+     "text": "Long live... the Tsaritsa...",
+     "audio": "500002"
+    },
+    {
+     "text": "I'm not in pain... just denial...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "zhongli": {
+   "pick": [
+    {
+     "text": "A walk would be nice.",
+     "audio": "600002"
+    },
+    {
+     "text": "What shall we do?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Ugh... I'm feeling a little... off...",
+     "audio": "500001"
+    },
+    {
+     "text": "You shouldn't see me like this...",
+     "audio": "500002"
+    },
+    {
+     "text": "Even bedrock can be turned to dust...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "raiden-shogun": {
+   "pick": [
+    {
+     "text": "What is the situation?",
+     "audio": "600001"
+    },
+    {
+     "text": "Stay close and you will live.",
+     "audio": "600002"
+    },
+    {
+     "text": "The campaign begins.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The mortal plane... A fleeting dream...",
+     "audio": "500001"
+    },
+    {
+     "text": "Detached from the world...",
+     "audio": "500002"
+    },
+    {
+     "text": "The thunder falls silent...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "nefer": {
+   "pick": [
+    {
+     "text": "Any promising leads?",
+     "audio": "600001"
+    },
+    {
+     "text": "We'll discuss my fee afterwards.",
+     "audio": "600002"
+    },
+    {
+     "text": "Lucky you. I have some time to kill.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The sands of time got me...",
+     "audio": "500001"
+    },
+    {
+     "text": "The riddle remains unsolved...",
+     "audio": "500002"
+    },
+    {
+     "text": "I saw this... coming...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "neuvillette": {
+   "pick": [
+    {
+     "text": "Thank you for permitting— No, inviting me to join you.",
+     "audio": "600001"
+    },
+    {
+     "text": "The pleasure is all mine.",
+     "audio": "600002"
+    },
+    {
+     "text": "Perhaps we could take a walk by a riverbank or somewhere similarly fluvial.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "When the tide comes in, I shall return...",
+     "audio": "500001"
+    },
+    {
+     "text": "I see the temperate waters of eons past...",
+     "audio": "500002"
+    },
+    {
+     "text": "A silence fills the air...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "lyney": {
+   "pick": [
+    {
+     "text": "Ah, we'll be a traveling magic troupe.",
+     "audio": "600001"
+    },
+    {
+     "text": "Prepare to be amazed.",
+     "audio": "600002"
+    },
+    {
+     "text": "It's an honor to be here.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "My show... mustn't fail...",
+     "audio": "500002"
+    },
+    {
+     "text": "Quick... drop the curtains...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "odette": {
+   "pick": [
+    {
+     "text": "At the ready.",
+     "audio": "600001"
+    },
+    {
+     "text": "Need me to take center stage?",
+     "audio": "600002"
+    },
+    {
+     "text": "Where to this time?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Should have... worked... harder...",
+     "audio": "500001"
+    },
+    {
+     "text": "No. Gotta... stand... up...",
+     "audio": "500002"
+    },
+    {
+     "text": "So this is... what pain feels like...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "wanderer": {
+   "pick": [
+    {
+     "text": "Huh... What do you want from me?",
+     "audio": "600001"
+    },
+    {
+     "text": "This had better be important.",
+     "audio": "600002"
+    },
+    {
+     "text": "Are you sure it has to be me? ...Fine, let's get this over with.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Falling... into the abyss...",
+     "audio": "500001"
+    },
+    {
+     "text": "Everything... was futile...",
+     "audio": "500002"
+    },
+    {
+     "text": "The price... for my sins...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "zibai": {
+   "pick": [
+    {
+     "text": "You shall have my company.",
+     "audio": "600001"
+    },
+    {
+     "text": "Where to?",
+     "audio": "600002"
+    },
+    {
+     "text": "Clear skies grace our onward journey.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "All things... must end.",
+     "audio": "500001"
+    },
+    {
+     "text": "I cannot see the moon...",
+     "audio": "500002"
+    },
+    {
+     "text": "Dark clouds obscure the sky...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "varesa": {
+   "pick": [
+    {
+     "text": "Are we going on a trip? Or... to a competition?",
+     "audio": "600001"
+    },
+    {
+     "text": "Woohoo, this is gonna be fun!",
+     "audio": "600002"
+    },
+    {
+     "text": "Will there be enough food? If not, I brought my own stash!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Can't stand... losing...",
+     "audio": "500001"
+    },
+    {
+     "text": "My strength... is gone...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "tighnari": {
+   "pick": [
+    {
+     "text": "I'll lead the way.",
+     "audio": "600001"
+    },
+    {
+     "text": "*sigh*... Who ate a poisonous mushroom this time?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's go gather some samples!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Dust... to dust...",
+     "audio": "500001"
+    },
+    {
+     "text": "I've not finished... my research...",
+     "audio": "500002"
+    },
+    {
+     "text": "Flowers haven't bloomed yet...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "nilou": {
+   "pick": [
+    {
+     "text": "Where are we dancing today?",
+     "audio": "600001"
+    },
+    {
+     "text": "Anything I can help you with?",
+     "audio": "600002"
+    },
+    {
+     "text": "...Oh, you're calling for me? Coming!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "It's time for the curtain... to fall...",
+     "audio": "500001"
+    },
+    {
+     "text": "The show... can't go on...",
+     "audio": "500002"
+    },
+    {
+     "text": "Beauty... Don't leave me...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "mavuika": {
+   "pick": [
+    {
+     "text": "Archon reporting for battle.",
+     "audio": "600001"
+    },
+    {
+     "text": "Any time, any place.",
+     "audio": "600002"
+    },
+    {
+     "text": "Ready to ride.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The flame... burns on...",
+     "audio": "500001"
+    },
+    {
+     "text": "The end... of our legacy...",
+     "audio": "500002"
+    },
+    {
+     "text": "Is this... our fate?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "qiqi": {
+   "pick": [
+    {
+     "text": "What's happening?",
+     "audio": "600002"
+    },
+    {
+     "text": "I will... bring my notebook.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Don't want... to be sealed... back up...",
+     "audio": "500001"
+    },
+    {
+     "text": "Cold... So cold...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "xianyun": {
+   "pick": [
+    {
+     "text": "My contraptions are calibrated. We may now depart.",
+     "audio": "600001"
+    },
+    {
+     "text": "I trust you have packed ample foodstuffs?",
+     "audio": "600002"
+    },
+    {
+     "text": "One is fast on one's feet — try to keep pace.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Doesn't count... I hadn't eaten...",
+     "audio": "500001"
+    },
+    {
+     "text": "Wait, my mechanical masterwork...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "gorou": {
+   "pick": [
+    {
+     "text": "Ready and waiting!",
+     "audio": "600001"
+    },
+    {
+     "text": "Prepare to move out!",
+     "audio": "600002"
+    },
+    {
+     "text": "Company, fall in!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "We're... defeated...",
+     "audio": "500001"
+    },
+    {
+     "text": "For... Watatsumi Island...",
+     "audio": "500002"
+    },
+    {
+     "text": "All forces... retreat...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "yae-miko": {
+   "pick": [
+    {
+     "text": "Whatever would you do without me?",
+     "audio": "600001"
+    },
+    {
+     "text": "Alright, amuse me.",
+     "audio": "600002"
+    },
+    {
+     "text": "Well, since you asked so nicely...",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The fun's over...",
+     "audio": "500001"
+    },
+    {
+     "text": "What a dreadful ending...",
+     "audio": "500002"
+    },
+    {
+     "text": "So much for \"eternity\"...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "collei": {
+   "pick": [
+    {
+     "text": "I'll ensure your safety.",
+     "audio": "600001"
+    },
+    {
+     "text": "Everything's ready, let's go!",
+     "audio": "600002"
+    },
+    {
+     "text": "Trainee Forest Ranger Collei, reporting!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "A Forest Ranger... forever.",
+     "audio": "500001"
+    },
+    {
+     "text": "No... not like this...",
+     "audio": "500002"
+    },
+    {
+     "text": "I knew... this day would come...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "sigewinne": {
+   "pick": [
+    {
+     "text": "Anyone need a health checkup?",
+     "audio": "600001"
+    },
+    {
+     "text": "Anesthetics... check.",
+     "audio": "600002"
+    },
+    {
+     "text": "Excuse me~",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "But my patients need me...",
+     "audio": "500001"
+    },
+    {
+     "text": "So cold... It hurts...",
+     "audio": "500002"
+    },
+    {
+     "text": "My wounds are incurable...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "nicole": {
+   "pick": [
+    {
+     "text": "I shall be your guide.",
+     "audio": "600001"
+    },
+    {
+     "text": "Our little secret.",
+     "audio": "200001"
+    },
+    {
+     "text": "I live within you.",
+     "audio": "200002"
+    },
+    {
+     "text": "\"Heaven's will, made mine.\"",
+     "audio": "200003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "So much for that... novel...",
+     "audio": "500001"
+    },
+    {
+     "text": "All possibilities... come to a close...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "sandrone": {
+   "pick": [
+    {
+     "text": "Time to verify my formulae.",
+     "audio": "600001"
+    },
+    {
+     "text": "Let me help you out.",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's go, Fagio.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Were my calculations... unsound...?",
+     "audio": "500001"
+    },
+    {
+     "text": "This tea party... is over...",
+     "audio": "500002"
+    },
+    {
+     "text": "Regrettably... there's nothing more to say...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "xiao": {
+   "pick": [
+    {
+     "text": "You called?",
+     "audio": "600001"
+    },
+    {
+     "text": "Evil shall be dispersed.",
+     "audio": "600002"
+    },
+    {
+     "text": "Conquering demons is what I do.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Is this... retribution?",
+     "audio": "500001"
+    },
+    {
+     "text": "The day... has finally come.",
+     "audio": "500002"
+    }
+   ]
+  },
+  "illuga": {
+   "pick": [
+    {
+     "text": "Ratnik reporting for duty!",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll light the path ahead.",
+     "audio": "600002"
+    },
+    {
+     "text": "I won't let you down.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I could've... done more...",
+     "audio": "500001"
+    },
+    {
+     "text": "Just... make sure the intel gets back.",
+     "audio": "500002"
+    },
+    {
+     "text": "I couldn't... keep you all safe...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "alyosha": {
+   "pick": [
+    {
+     "text": "Let the hunt begin.",
+     "audio": "600001"
+    },
+    {
+     "text": "All geared up.",
+     "audio": "600002"
+    },
+    {
+     "text": "Eyes on the prize.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "My hunting days... are over...",
+     "audio": "500001"
+    },
+    {
+     "text": "Tugarin, run...",
+     "audio": "500002"
+    },
+    {
+     "text": "Shoulda drawn... faster...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "kaveh": {
+   "pick": [
+    {
+     "text": "Need a hand?",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll take care of this.",
+     "audio": "600002"
+    },
+    {
+     "text": "Is that the client...? Wait... Oh! It's you.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "So many things... I never accomplished...",
+     "audio": "500001"
+    },
+    {
+     "text": "Don't... crush my dreams...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "tartaglia": {
+   "pick": [
+    {
+     "text": "Need to end a few enemies?",
+     "audio": "600001"
+    },
+    {
+     "text": "Keep your eyes wide open!",
+     "audio": "600002"
+    },
+    {
+     "text": "C'mon, don't keep me waiting!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "How... I had only just...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'm... quite impressed...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "yoimiya": {
+   "pick": [
+    {
+     "text": "Are you going to hold a festival?",
+     "audio": "600001"
+    },
+    {
+     "text": "Let's go out and play!",
+     "audio": "600002"
+    },
+    {
+     "text": "More companions. Hooray!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Burned... too... brightly...",
+     "audio": "500001"
+    },
+    {
+     "text": "Ohh... fizzled out...",
+     "audio": "500002"
+    },
+    {
+     "text": "The festival... ends.",
+     "audio": "500003"
+    }
+   ]
+  },
+  "shenhe": {
+   "pick": [
+    {
+     "text": "What exactly is teamwork?",
+     "audio": "600001"
+    },
+    {
+     "text": "Understood. I just have to stand here, right?",
+     "audio": "600002"
+    },
+    {
+     "text": "I will do as you command.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "No escape... from fate.",
+     "audio": "500001"
+    },
+    {
+     "text": "My time has come...",
+     "audio": "500002"
+    },
+    {
+     "text": "My curse to bear...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "faruzan": {
+   "pick": [
+    {
+     "text": "Need the help of an elder, huh?",
+     "audio": "600001"
+    },
+    {
+     "text": "Been a while since I've limbered up.",
+     "audio": "600002"
+    },
+    {
+     "text": "Sure, I'll hang out with you youngsters.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The puzzle... is still unsolved...",
+     "audio": "500001"
+    },
+    {
+     "text": "A scholar's journey... shouldn't end...",
+     "audio": "500002"
+    },
+    {
+     "text": "Time... didn't stop for me...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "kachina": {
+   "pick": [
+    {
+     "text": "Whoa! I can... join the team?",
+     "audio": "600001"
+    },
+    {
+     "text": "Oh yay! Okay, let's go!",
+     "audio": "600002"
+    },
+    {
+     "text": "Another chance to learn from you!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Sorry... I pushed myself... too hard.",
+     "audio": "500001"
+    },
+    {
+     "text": "My name... I must honor it...",
+     "audio": "500002"
+    },
+    {
+     "text": "No... I messed up... again...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "beidou": {
+   "pick": [
+    {
+     "text": "Alright, let's go!",
+     "audio": "600001"
+    },
+    {
+     "text": "Come with me.",
+     "audio": "600002"
+    },
+    {
+     "text": "I trust you.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "This isn't good...",
+     "audio": "500001"
+    },
+    {
+     "text": "Men... Fall... back...",
+     "audio": "500002"
+    },
+    {
+     "text": "Crew... Set sail for home...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "kirara": {
+   "pick": [
+    {
+     "text": "Anything you need delivered?",
+     "audio": "600001"
+    },
+    {
+     "text": "Thank you for choosing Komaniya Express!",
+     "audio": "600002"
+    },
+    {
+     "text": "All-expenses-paid travel? Count me in!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Customers... are still waiting...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'll be... in my box...",
+     "audio": "500002"
+    },
+    {
+     "text": "I'm gonna get fired...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "vodyanitsa": {
+   "pick": [
+    {
+     "text": "My ears are burning.",
+     "audio": "600001"
+    },
+    {
+     "text": "Here I am. What's up?",
+     "audio": "600002"
+    },
+    {
+     "text": "*clear throat* Mm, my vocal cords are all warmed up.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "You're all here...",
+     "audio": "500001"
+    },
+    {
+     "text": "Waves... carry me home...",
+     "audio": "500002"
+    },
+    {
+     "text": "A high note... to end on...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "amber": {
+   "pick": [
+    {
+     "text": "Leave it to me!",
+     "audio": "600001"
+    },
+    {
+     "text": "At the ready!",
+     "audio": "600002"
+    },
+    {
+     "text": "Outrider Amber, reporting!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Must keep... training...",
+     "audio": "500002"
+    },
+    {
+     "text": "You got me...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "skirk": {
+   "pick": [
+    {
+     "text": "Need something taken care of?",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll only demonstrate this once.",
+     "audio": "600002"
+    },
+    {
+     "text": "Okay, let's take a walk.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The stars fade to black...",
+     "audio": "500001"
+    },
+    {
+     "text": "Someone else... has to...",
+     "audio": "500002"
+    },
+    {
+     "text": "Am I still... too weak?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "ifa": {
+   "pick": [
+    {
+     "text": "Long trip ahead?",
+     "audio": "600001"
+    },
+    {
+     "text": "First aid kit at the ready.",
+     "audio": "600002"
+    },
+    {
+     "text": "Here's to a safe journey.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I thought the war was over...",
+     "audio": "500001"
+    },
+    {
+     "text": "Sorry, I tried...",
+     "audio": "500002"
+    },
+    {
+     "text": "I could've saved more...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "ningguang": {
+   "pick": [
+    {
+     "text": "Let's make haste.",
+     "audio": "600002"
+    },
+    {
+     "text": "Don't disappoint me.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "We are all but pawns...",
+     "audio": "500001"
+    },
+    {
+     "text": "The victor has been decided...",
+     "audio": "500002"
+    },
+    {
+     "text": "Is this the end of Tianquan?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "dori": {
+   "pick": [
+    {
+     "text": "C'mon let's go! There's a fortune to be made!",
+     "audio": "600001"
+    },
+    {
+     "text": "Hurry up! Mora waits for no one.",
+     "audio": "600002"
+    },
+    {
+     "text": "So, what's the deal?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Must earn... more Mora...",
+     "audio": "500001"
+    },
+    {
+     "text": "Not... again...",
+     "audio": "500002"
+    },
+    {
+     "text": "Guess there's some things... Mora can't buy...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "traveler": {
+   "pick": [
+    {
+     "text": "Just what will we come across this time?",
+     "audio": "600001"
+    },
+    {
+     "text": "This world is full of unsolved mysteries...",
+     "audio": "600002"
+    },
+    {
+     "text": "There's still a long road ahead.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "This is not the end...",
+     "audio": "500001"
+    },
+    {
+     "text": "Maybe I wasn't meant for this world...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "yelan": {
+   "pick": [
+    {
+     "text": "Who's our target this time?",
+     "audio": "600001"
+    },
+    {
+     "text": "It's time to pull the trigger.",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's go get ourselves some answers.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "What are... the odds?",
+     "audio": "500001"
+    },
+    {
+     "text": "How was I... so wrong...",
+     "audio": "500002"
+    },
+    {
+     "text": "But the truth... is still unknown...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "bennett": {
+   "pick": [
+    {
+     "text": "Y—You want me on your team?",
+     "audio": "600001"
+    },
+    {
+     "text": "I won't hold you back! ...Much.",
+     "audio": "600002"
+    },
+    {
+     "text": "Gonna be epic!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Benny's Adventure Team... I have failed you...",
+     "audio": "500001"
+    },
+    {
+     "text": "This is just my luck...",
+     "audio": "500002"
+    },
+    {
+     "text": "Couldn't break... the curse...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "wriothesley": {
+   "pick": [
+    {
+     "text": "Let's get to work.",
+     "audio": "600001"
+    },
+    {
+     "text": "Got a side job for me? Sure thing.",
+     "audio": "600002"
+    },
+    {
+     "text": "I'll do my best, but I can't guarantee you victory.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Sorry... I couldn't protect...",
+     "audio": "500001"
+    },
+    {
+     "text": "Instead of going big, guess I'm going home...",
+     "audio": "500002"
+    },
+    {
+     "text": "I have... no objections.",
+     "audio": "500003"
+    }
+   ]
+  },
+  "jahoda": {
+   "pick": [
+    {
+     "text": "Got work for me?",
+     "audio": "600001"
+    },
+    {
+     "text": "Leave it to me!",
+     "audio": "600002"
+    },
+    {
+     "text": "Watch and learn.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Still couldn't... get away...",
+     "audio": "500001"
+    },
+    {
+     "text": "My debts... are settled...",
+     "audio": "500002"
+    },
+    {
+     "text": "I guess... this'll do...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "noelle": {
+   "pick": [
+    {
+     "text": "Ohhh, how exciting! Ahem.",
+     "audio": "600001"
+    },
+    {
+     "text": "I will protect you.",
+     "audio": "600002"
+    },
+    {
+     "text": "As you wish.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I am a disgrace... to the knights...",
+     "audio": "500001"
+    },
+    {
+     "text": "But they still need me...",
+     "audio": "500002"
+    },
+    {
+     "text": "It was my honor to serve you...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "fischl": {
+   "pick": [
+    {
+     "text": "In the name of the Prinzessin!",
+     "audio": "600001"
+    },
+    {
+     "text": "Oz: Behold, the Prinzessin der Verurteilung!",
+     "audio": "600002"
+    },
+    {
+     "text": "The threads of your fate lie in my hands!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "This realm is no home for a princess...",
+     "audio": "500001"
+    },
+    {
+     "text": "One shall... descend... once again...",
+     "audio": "500002"
+    },
+    {
+     "text": "Oz: Mein Fräulein!",
+     "audio": "500003"
+    }
+   ]
+  },
+  "yaoyao": {
+   "pick": [
+    {
+     "text": "I'll take good care of everyone!",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll lead the way. Follow me!",
+     "audio": "600002"
+    },
+    {
+     "text": "Don't fear, Yaoyao's here!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I can't look after you anymore...",
+     "audio": "500001"
+    },
+    {
+     "text": "Sorry, Master...",
+     "audio": "500002"
+    },
+    {
+     "text": "Spear getting heavy...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "aino": {
+   "pick": [
+    {
+     "text": "Yay, playtime!",
+     "audio": "600001"
+    },
+    {
+     "text": "Lemme down, kerplunk-a-tron!",
+     "audio": "600002"
+    },
+    {
+     "text": "Aino? Present!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Looks like... playtime's over...",
+     "audio": "500001"
+    },
+    {
+     "text": "Ineffa, I'm cold...",
+     "audio": "500002"
+    },
+    {
+     "text": "I want... a krumkake...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "chevreuse": {
+   "pick": [
+    {
+     "text": "Alright team, let's move it out!",
+     "audio": "600001"
+    },
+    {
+     "text": "A little extra training never hurts!",
+     "audio": "600002"
+    },
+    {
+     "text": "Armed and ready!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The arc of justice... is broken...",
+     "audio": "500001"
+    },
+    {
+     "text": "They're still... out there...",
+     "audio": "500002"
+    },
+    {
+     "text": "This can't be... the end...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "aloy": {
+   "pick": [
+    {
+     "text": "Where to this time?",
+     "audio": "600001"
+    },
+    {
+     "text": "I'm Aloy. Ready for the hunt.",
+     "audio": "600002"
+    },
+    {
+     "text": "Need help? I'm here.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I'm down... I'm sorry...",
+     "audio": "500002"
+    },
+    {
+     "text": "Can't get up... It's over...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "lanyan": {
+   "pick": [
+    {
+     "text": "Doesn't matter where, I'll be there!",
+     "audio": "600001"
+    },
+    {
+     "text": "Let's hit the town!",
+     "audio": "600002"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Can't... fall now...",
+     "audio": "500001"
+    },
+    {
+     "text": "The bell rings... no more...",
+     "audio": "500002"
+    },
+    {
+     "text": "Grounded... for good...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "yunjin": {
+   "pick": [
+    {
+     "text": "(Translated) Ahem! Oh, Maestro!",
+     "audio": "600001"
+    },
+    {
+     "text": "Hmm, which opera shall we perform today?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's get this show on the road!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Thank you... And goodnight...",
+     "audio": "500001"
+    },
+    {
+     "text": "A true tragedy...",
+     "audio": "500002"
+    },
+    {
+     "text": "The show... Must go on...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "iansan": {
+   "pick": [
+    {
+     "text": "I'm all warmed up!",
+     "audio": "600001"
+    },
+    {
+     "text": "Anyone need a coach?",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's get started!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Back to the doctor's for me...",
+     "audio": "500001"
+    },
+    {
+     "text": "I overtrained... and underperformed...",
+     "audio": "500002"
+    },
+    {
+     "text": "Think I need a rest day...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "barbara": {
+   "pick": [
+    {
+     "text": "I'll take care of it.",
+     "audio": "600001"
+    },
+    {
+     "text": "Wish me luck!",
+     "audio": "600002"
+    },
+    {
+     "text": "We can do this!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I feel... a little weak...",
+     "audio": "500001"
+    },
+    {
+     "text": "Why has everyone stopped singing?",
+     "audio": "500002"
+    }
+   ]
+  },
+  "gaming": {
+   "pick": [
+    {
+     "text": "Ready to rumble!",
+     "audio": "600001"
+    },
+    {
+     "text": "Got it! I'll start my warm-up routine!",
+     "audio": "600002"
+    },
+    {
+     "text": "Is there time to sneak in some dim sum first?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I gotta... run...",
+     "audio": "500001"
+    },
+    {
+     "text": "Show's over, folks...",
+     "audio": "500002"
+    },
+    {
+     "text": "Forget about me, just go...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "charlotte": {
+   "pick": [
+    {
+     "text": "Let's get this interview started!",
+     "audio": "600001"
+    },
+    {
+     "text": "What's the news?",
+     "audio": "600002"
+    },
+    {
+     "text": "Nearer to the action is closer to the truth!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Take these photos to The Steambird...",
+     "audio": "500001"
+    },
+    {
+     "text": "At least I documented everything...",
+     "audio": "500002"
+    },
+    {
+     "text": "Headline... Still needs a headline...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "lynette": {
+   "pick": [
+    {
+     "text": "Is it time for a magic show?",
+     "audio": "600001"
+    },
+    {
+     "text": "Time for afternoon tea.",
+     "audio": "600002"
+    },
+    {
+     "text": "You lead the way.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "What detail... did I miss...",
+     "audio": "500001"
+    },
+    {
+     "text": "Saw through... my trick...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "kujou-sara": {
+   "pick": [
+    {
+     "text": "I will lead us to victory.",
+     "audio": "600001"
+    },
+    {
+     "text": "Hm. Let's do this.",
+     "audio": "600002"
+    },
+    {
+     "text": "With you all the way!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Life is not eternal.",
+     "audio": "500001"
+    },
+    {
+     "text": "I willingly yield...",
+     "audio": "500002"
+    },
+    {
+     "text": "Huh, I am defeated.",
+     "audio": "500003"
+    }
+   ]
+  },
+  "candace": {
+   "pick": [
+    {
+     "text": "What's wrong? Are you in danger?",
+     "audio": "600001"
+    },
+    {
+     "text": "Stay close.",
+     "audio": "600002"
+    },
+    {
+     "text": "I promise to keep you safe.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Need to... train harder...",
+     "audio": "500001"
+    },
+    {
+     "text": "I have failed... I'm sorry...",
+     "audio": "500002"
+    },
+    {
+     "text": "The shield... has broken...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "thoma": {
+   "pick": [
+    {
+     "text": "I guess the housework can wait.",
+     "audio": "600001"
+    },
+    {
+     "text": "Let's get out there and make some friends.",
+     "audio": "600002"
+    },
+    {
+     "text": "Where are we headed this time?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Time to go home...",
+     "audio": "500001"
+    },
+    {
+     "text": "Take care, everyone...",
+     "audio": "500002"
+    },
+    {
+     "text": "I couldn't save everybody...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "chongyun": {
+   "pick": [
+    {
+     "text": "My demon-expelling mantra is ready.",
+     "audio": "600002"
+    },
+    {
+     "text": "Time for some training?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "After all that training...",
+     "audio": "500001"
+    },
+    {
+     "text": "The scourge of evil remains...",
+     "audio": "500002"
+    },
+    {
+     "text": "This spells the end of the exorcists...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "prune": {
+   "pick": [
+    {
+     "text": "Ready to hunt some witches.",
+     "audio": "600001"
+    },
+    {
+     "text": "Just so you know, I'm not here to play.",
+     "audio": "600002"
+    },
+    {
+     "text": "You got it. Let's go.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Descartes, run...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'll be back...",
+     "audio": "500002"
+    },
+    {
+     "text": "It's not... fair...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "kuki": {
+   "pick": [
+    {
+     "text": "Wait for my signal.",
+     "audio": "600001"
+    },
+    {
+     "text": "What'd they do this time?",
+     "audio": "600002"
+    },
+    {
+     "text": "Don't tell me they did it again...",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Sorry... for the trouble...",
+     "audio": "500001"
+    },
+    {
+     "text": "Take care of... the gang...",
+     "audio": "500002"
+    },
+    {
+     "text": "What a humiliation...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "dahlia": {
+   "pick": [
+    {
+     "text": "Alright, let's go, go, go!",
+     "audio": "600001"
+    },
+    {
+     "text": "Barbatos sent me.",
+     "audio": "600002"
+    },
+    {
+     "text": "Let us pray.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Shoulda stayed away...",
+     "audio": "500002"
+    },
+    {
+     "text": "No more morning prayers...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "xiangling": {
+   "pick": [
+    {
+     "text": "I'll bring my seasonings!",
+     "audio": "600001"
+    },
+    {
+     "text": "Just sharpened my spear!",
+     "audio": "600002"
+    },
+    {
+     "text": "I can't wait any longer!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Dinner's gonna burn...",
+     "audio": "500001"
+    },
+    {
+     "text": "No... Did I ruin everything?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "diona": {
+   "pick": [
+    {
+     "text": "The hunt begins!",
+     "audio": "600001"
+    },
+    {
+     "text": "Huh, need my help as usual?",
+     "audio": "600002"
+    },
+    {
+     "text": "Hehe, leave it to me!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Bleugh... I smell wine.",
+     "audio": "500001"
+    },
+    {
+     "text": "Spring fairy... ugh... Don't leave me...",
+     "audio": "500002"
+    },
+    {
+     "text": "Can't keep my eyes... open...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "sayu": {
+   "pick": [
+    {
+     "text": "So sleepy.",
+     "audio": "600001"
+    },
+    {
+     "text": "Can I go catch up on my sleep?",
+     "audio": "600002"
+    },
+    {
+     "text": "Drat, you caught me.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Almost. Got. Away...",
+     "audio": "500001"
+    },
+    {
+     "text": "Uh, sw—sweet dreams...",
+     "audio": "500002"
+    },
+    {
+     "text": "My fault for being so lazy...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "lisa": {
+   "pick": [
+    {
+     "text": "Here, let me help you.",
+     "audio": "600001"
+    },
+    {
+     "text": "I'll keep an eye on you.",
+     "audio": "600002"
+    },
+    {
+     "text": "Ooh, you're taking me out?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Going out is tiring...",
+     "audio": "500001"
+    },
+    {
+     "text": "Looks like I got carried away...",
+     "audio": "500002"
+    },
+    {
+     "text": "I knew I should have stayed home...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "xingqiu": {
+   "pick": [
+    {
+     "text": "May knowledge guide you.",
+     "audio": "600001"
+    },
+    {
+     "text": "Chivalry will never die.",
+     "audio": "600002"
+    },
+    {
+     "text": "For justice.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I have taught you... everything... I know...",
+     "audio": "500001"
+    },
+    {
+     "text": "The brightest flames... burn fastest...",
+     "audio": "500002"
+    },
+    {
+     "text": "I am outplayed...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "xinyan": {
+   "pick": [
+    {
+     "text": "I'm takin' the stage!",
+     "audio": "600001"
+    },
+    {
+     "text": "Aw yeah, rock on!",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's jam!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The beat's all... messed up.",
+     "audio": "500001"
+    },
+    {
+     "text": "Didn't make it... to the chorus...",
+     "audio": "500002"
+    },
+    {
+     "text": "Went... out of tune...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "freminet": {
+   "pick": [
+    {
+     "text": "Yes, take me with you.",
+     "audio": "600001"
+    },
+    {
+     "text": "At your command.",
+     "audio": "600002"
+    },
+    {
+     "text": "Well, I've got nowhere to go...",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "No home... to return to...",
+     "audio": "500001"
+    },
+    {
+     "text": "Sinking... feeling...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "heizou": {
+   "pick": [
+    {
+     "text": "I'm on the case!",
+     "audio": "600001"
+    },
+    {
+     "text": "Got a problem you can't solve? Clue me in.",
+     "audio": "600002"
+    },
+    {
+     "text": "Let's move before the trail goes cold.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "The truth... will come out...",
+     "audio": "500001"
+    },
+    {
+     "text": "From detective... to victim...",
+     "audio": "500002"
+    },
+    {
+     "text": "I've been... outsmarted...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "ororon": {
+   "pick": [
+    {
+     "text": "Want me to join?",
+     "audio": "600001"
+    },
+    {
+     "text": "Where to?",
+     "audio": "600002"
+    },
+    {
+     "text": "What's the occasion?",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "See you... in the Night Kingdom.",
+     "audio": "500001"
+    },
+    {
+     "text": "It's getting... dark.",
+     "audio": "500002"
+    },
+    {
+     "text": "The voices... are calling...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "yanfei": {
+   "pick": [
+    {
+     "text": "Next time, be sure to make a proper appointment.",
+     "audio": "600001"
+    },
+    {
+     "text": "I charge a higher rate to meet outside the office.",
+     "audio": "600002"
+    },
+    {
+     "text": "Ready for trial.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "It's a... hung jury...",
+     "audio": "500001"
+    },
+    {
+     "text": "The law... has loopholes...",
+     "audio": "500002"
+    }
+   ]
+  },
+  "kaeya": {
+   "pick": [
+    {
+     "text": "Oh, I'm looking forward to this.",
+     "audio": "600001"
+    },
+    {
+     "text": "This will be interesting.",
+     "audio": "600002"
+    },
+    {
+     "text": "Ready when you are.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "I'm not done...",
+     "audio": "500001"
+    },
+    {
+     "text": "That was unexpected...",
+     "audio": "500002"
+    },
+    {
+     "text": "This doesn't look good...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "sucrose": {
+   "pick": [
+    {
+     "text": "I want to help.",
+     "audio": "600001"
+    },
+    {
+     "text": "I... I can do it!",
+     "audio": "600002"
+    },
+    {
+     "text": "My experiment... will succeed.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "My research... has failed.",
+     "audio": "500001"
+    },
+    {
+     "text": "Need to make... adjustments.",
+     "audio": "500002"
+    },
+    {
+     "text": "I should... sleep on it.",
+     "audio": "500003"
+    }
+   ]
+  },
+  "razor": {
+   "pick": [
+    {
+     "text": "I'll scout ahead.",
+     "audio": "600001"
+    },
+    {
+     "text": "We're going to hunt!",
+     "audio": "600002"
+    },
+    {
+     "text": "I'll watch your back.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Can't... breathe...",
+     "audio": "500001"
+    },
+    {
+     "text": "Take me back...",
+     "audio": "500002"
+    },
+    {
+     "text": "Lupical... my Lupical...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "layla": {
+   "pick": [
+    {
+     "text": "Can't sleep? Let's go for a walk then.",
+     "audio": "600001"
+    },
+    {
+     "text": "I applied for vacation... You remembered too, right?",
+     "audio": "600002"
+    },
+    {
+     "text": "*sigh* My mind is completely blank... I need to get out and unwind.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Sweet sleep... at last...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'm sorry, Professor...",
+     "audio": "500002"
+    },
+    {
+     "text": "This is just a... bad dream...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "sethos": {
+   "pick": [
+    {
+     "text": "Be right there.",
+     "audio": "600001"
+    },
+    {
+     "text": "Cool cool cool, you're the boss.",
+     "audio": "600002"
+    },
+    {
+     "text": "Bags packed and ready to roll.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "It was all... in vain...",
+     "audio": "500001"
+    },
+    {
+     "text": "The sun sets... forever...",
+     "audio": "500002"
+    },
+    {
+     "text": "Grandfather... I'm sorry...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "mika": {
+   "pick": [
+    {
+     "text": "Let me double check our equipment... alright, everything's ready.",
+     "audio": "600001"
+    },
+    {
+     "text": "My lance and crossbow are prepped and ready.",
+     "audio": "600002"
+    },
+    {
+     "text": "I—I'll take point and scout ahead!",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Should have... tried to flank them...",
+     "audio": "500001"
+    },
+    {
+     "text": "I'm sorry... everyone...",
+     "audio": "500002"
+    },
+    {
+     "text": "No... I blew it...",
+     "audio": "500003"
+    }
+   ]
+  },
+  "rosaria": {
+   "pick": [
+    {
+     "text": "I hear you've got a job for me.",
+     "audio": "600001"
+    },
+    {
+     "text": "Make sure to keep up.",
+     "audio": "600002"
+    },
+    {
+     "text": "Sooner we're done, the better.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "At least... no more... work.",
+     "audio": "500001"
+    },
+    {
+     "text": "Maybe this is just... fate's dark design.",
+     "audio": "500002"
+    },
+    {
+     "text": "Is this... my final job?",
+     "audio": "500003"
+    }
+   ]
+  },
+  "valeriy": {
+   "pick": [
+    {
+     "text": "Right on schedule. Let's move out.",
+     "audio": "600001"
+    },
+    {
+     "text": "Sync watches. Begin the mission.",
+     "audio": "600002"
+    },
+    {
+     "text": "Ready for briefing.",
+     "audio": "600003"
+    }
+   ],
+   "ban": [
+    {
+     "text": "Got too careless...",
+     "audio": "500001"
+    },
+    {
+     "text": "The best laid plans...",
+     "audio": "500002"
+    },
+    {
+     "text": "Dishonored... my uniform...",
+     "audio": "500003"
+    }
+   ]
+  }
+ }
+}

@@ -3,6 +3,7 @@ import type { VerificationRules } from '../config/ruleset';
 import type { Character } from '../data/characters';
 import { ARTIFACT_BY_ID, ARTIFACT_SETS, WEAPONS, iconUrl, type Weapon } from '../data/equipment';
 import { useImageRetry } from '../hooks/useImageRetry';
+import { GIcon } from '../components/GIcon';
 import { weaponCost, type ArtifactChoice, type EquippedWeapon, type Loadout, type Refinement } from '../engine/verification';
 
 /** An equipment icon from Enka: retried once, then replaced by its name. */
@@ -57,8 +58,8 @@ function SelectShell({ title, forText, controls, sub, search, onSearch, onEnter,
             onChange={(e) => onSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && onEnter()}
           />
-          <button className="v-xbtn" title="Close (Esc)" onClick={onClose}>
-            ×
+          <button className="v-xbtn" title="Close (Esc)" aria-label="Close" onClick={onClose}>
+            <GIcon name="close" />
           </button>
         </div>
         <div className="v-fsub">{sub}</div>

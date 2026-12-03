@@ -1,7 +1,7 @@
 import type { Side } from '../config/ruleset';
 import type { TeamKey } from '../engine/bonus';
 import { unavailableReason, type RulesLookup } from '../engine/draft';
-import { matchDraft, sideOf, type Action, type Match } from '../engine/match';
+import { matchDraft, matchSteps, sideOf, type Action, type Match } from '../engine/match';
 import { blankTeam, deriveTeam, type Catalog } from '../engine/verification';
 import { runLabel } from '../engine/clearTimes';
 import type { AuditEntry, ConsoleAction, RoomView, TeamRequest, Viewer } from './protocol';
@@ -67,7 +67,7 @@ function sideName(match: Match, side: Side): string {
 // ---------- console ----------
 
 /** Actions the host types fast (settings fields): accepted, but not worth an audit line each. */
-const QUIET: ReadonlySet<string> = new Set(['updateSettings', 'updateRuleset', 'setAbyss']);
+const QUIET: ReadonlySet<string> = new Set(['updateSettings', 'updateRuleset', 'setAbyss', 'setTwin']);
 
 export function applyConsole(s: RoomState, action: ConsoleAction, now: number, deps: Deps): Result {
   const m = s.match;
@@ -195,6 +195,15 @@ export function applyTeam(s: RoomState, team: TeamKey, req: TeamRequest, now: nu
       const match = deps.reducer(m, { type: 'lockIn', characterId: req.characterId, now });
       if (match === m || match.log === m.log) return refuse(s, 'Not available');
       return commit(s, { ...s, match }, by, now, `lock in ${charName(deps, req.characterId)} (step ${m.log.length + 1})`);
+    }
+
+    case 'setTwin': {
+      const step = matchSteps(m)[req.step];
+      if (!step || step.side !== side) return refuse(s, 'Not your pick');
+      const match = deps.reducer(m, { type: 'setTwin', step: req.step, twin: req.twin });
+      if (match === m) return refuse(s, 'No change');
+      // Display only: not worth a line in the audit log.
+      return commit(s, { ...s, match }, by, now, null);
     }
 
     case 'swapPicks':
