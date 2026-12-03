@@ -8,7 +8,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
-import type { Side, VerificationRules } from '../config/ruleset';
+import { MAX_LEVEL, MIN_LEVEL, type Side, type VerificationRules } from '../config/ruleset';
 import { CHARACTER_BY_ID, ELEMENTS, type Character, type Element } from '../data/characters';
 import { ARTIFACT_BY_ID, WEAPON_BY_ID } from '../data/equipment';
 import { CharacterArt } from '../components/CharacterArt';
@@ -626,6 +626,33 @@ function PopoverMenu(props: {
           {it.sub !== undefined && <small>{it.sub}</small>}
         </button>
       ))}
+      {popover.kind === 'level' && <CustomLevel level={loadout.level} onPick={(level) => onPick({ level })} />}
     </div>
+  );
+}
+
+/** Any level 1–100, for levels between the ruleset's breakpoints. Enter applies it. */
+function CustomLevel({ level, onPick }: { level: number; onPick: (level: number) => void }) {
+  const [text, setText] = useState(String(level));
+  const n = Number(text);
+  const ok = Number.isInteger(n) && n >= MIN_LEVEL && n <= MAX_LEVEL;
+  return (
+    <form
+      className="v-pop-custom"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (ok) onPick(n);
+      }}
+    >
+      <input
+        type="number"
+        min={MIN_LEVEL}
+        max={MAX_LEVEL}
+        value={text}
+        aria-label="Custom level"
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button type="submit" disabled={!ok}>Set</button>
+    </form>
   );
 }

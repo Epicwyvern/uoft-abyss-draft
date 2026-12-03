@@ -107,12 +107,19 @@ export function DraftRecap({ view, snakeLength, teamName, variantFor, highlight,
           const bonus = [...s.jokers, ...s.extras].sort((a, b) => a.index - b.index);
           return (
             <div key={side} className={`v-rteam ${side}`}>
-              <div className="v-rrow">
-                <span className="v-rlabel">Bans</span>
-                {s.bans.map((st) => face(st, true))}
-                {bonus.length > 0 && <span className="v-rsep" />}
-                {bonus.map((st) => face(st, true))}
-              </div>
+              {chunk(
+                [
+                  ...s.bans.map((st) => face(st, true)),
+                  ...(bonus.length > 0 ? [<span key="sep" className="v-rsep" />] : []),
+                  ...bonus.map((st) => face(st, true)),
+                ].filter(Boolean),
+                RECAP_COLUMNS,
+              ).map((row, r) => (
+                <div key={`bans${r}`} className="v-rrow">
+                  <span className="v-rlabel">{r === 0 ? 'Bans' : ''}</span>
+                  {row}
+                </div>
+              ))}
               <div className="v-rrow">
                 <span className="v-rlabel">Picks</span>
                 {s.picks.map((st, pick) => face(st, false, { pick }))}
@@ -123,6 +130,15 @@ export function DraftRecap({ view, snakeLength, teamName, variantFor, highlight,
       </div>
     </section>
   );
+}
+
+/** Faces per recap row (matches the grid columns in verification.css). Long ban lists wrap onto extra rows. */
+const RECAP_COLUMNS = 8;
+
+function chunk<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += size) rows.push(items.slice(i, i + size));
+  return rows.length ? rows : [[]];
 }
 
 function Caption(props: {

@@ -127,6 +127,8 @@ button.v-el:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--gold); }
 .v-pop button small { color: var(--muted); }
 .v-pop button.cur { border-color: var(--gold); background: #3a3324; }
 .v-pop button.no { text-decoration: line-through; opacity: .35; }
+.v-pop-custom { width: 100%; display: flex; gap: 4px; margin-top: 2px; }
+.v-pop-custom input { width: 64px; padding: 3px 6px; font-size: .8rem; }
 .v-pop-lbl { width: 100%; font-size: .7rem; color: var(--muted); padding: 0 2px 2px; }
 .v-dot { width: 16px; height: 16px; }
 

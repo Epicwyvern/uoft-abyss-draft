@@ -200,12 +200,12 @@ function VerificationEditor({ rules, onChange }: { rules: VerificationRules; onC
         <NumberField label="Standard 5★ weapon" value={rules.weaponCost.standard5} onChange={(standard5) => setCost({ standard5 })} />
         <NumberField label="4★ and below" value={rules.weaponCost.lowerRarity} onChange={(lowerRarity) => setCost({ lowerRarity })} />
         <label className="field">
-          <span>Levels (display only)</span>
+          <span>Level breakpoints (1–100, display only)</span>
           <input
             value={levels}
             onChange={(e) => {
               setLevels(e.target.value);
-              const list = e.target.value.split(/[,\s]+/).map(Number).filter((n) => Number.isInteger(n) && n > 0);
+              const list = e.target.value.split(/[,\s]+/).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 100);
               if (list.length) set({ levels: list, defaultLevel: list.includes(rules.defaultLevel) ? rules.defaultLevel : list[0]! });
             }}
           />

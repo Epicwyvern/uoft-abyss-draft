@@ -120,7 +120,7 @@ export const defaultRuleset: Ruleset = {
     weaponCost: { exclusive5: 1, standard5: 0, lowerRarity: 0 },
     // Traveler's signature, free for everyone (every player gets it for free).
     weaponCostOverrides: [{ weaponId: 'exaiphanes-blade', cost: 0 }],
-    levels: [80, 90, 95, 100],
+    levels: [1, 20, 40, 50, 60, 70, 80, 90, 95, 100],
     defaultLevel: 90,
   },
   clearTimes: {
@@ -138,10 +138,21 @@ export function cloneRuleset(r: Ruleset): Ruleset {
 
 /** Rulesets saved before a phase existed get that phase's default rules. */
 export function withRulesetDefaults(r: Ruleset): Ruleset {
-  if (r.verification && r.clearTimes) return r;
+  let verification = r.verification ?? structuredClone(defaultRuleset.verification);
+  // Rulesets saved with 0.1.4's level list (80 and up) get the full 1–100 breakpoints.
+  if (verification.levels.join() === OLD_DEFAULT_LEVELS) {
+    verification = { ...verification, levels: [...defaultRuleset.verification.levels] };
+  }
+  if (verification === r.verification && r.clearTimes) return r;
   return {
     ...r,
-    verification: r.verification ?? structuredClone(defaultRuleset.verification),
+    verification,
     clearTimes: r.clearTimes ?? structuredClone(defaultRuleset.clearTimes),
   };
 }
+
+const OLD_DEFAULT_LEVELS = '80,90,95,100';
+
+/** Levels a character can be set to. */
+export const MIN_LEVEL = 1;
+export const MAX_LEVEL = 100;

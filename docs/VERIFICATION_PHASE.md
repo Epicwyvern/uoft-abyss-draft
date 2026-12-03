@@ -91,7 +91,7 @@ interface Ruleset {
     /** Weapon cost exceptions. characterId omitted = applies to everyone. */
     weaponCostOverrides: { weaponId: string; characterId?: string; cost: number }[];
     //   default: [{ weaponId: 'exaiphanes-blade', cost: 0 }]  ✅ R6, free for everyone
-    levels: number[];               // [80, 90, 95, 100] 🟡 display only
+    levels: number[];               // [1, 20, 40, 50, 60, 70, 80, 90, 95, 100] 🟡 display only; any 1–100 can be typed
     defaultLevel: number;           // 90 🟡
   };
 }

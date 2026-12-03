@@ -329,7 +329,7 @@ Supporting other tournaments relies on the same match format, so it's planned to
 2. **What each step kind means is code:** ban, pick, joker and extra. That includes joker bans blocking only the opponent and deny-bans being allowed.
 3. **No mirror picks:** a character can be picked once per match across both teams.
 4. **Bonus bans** go to one team, before the snake, from the points the host enters for each player. **Calculating points is out of scope ✅:** the host is responsible for entering correct per-player points at setup, so the sheet's level bonus (+5 at level 95, +10 at 100) won't be implemented.
-5. **Levels** are a fixed list in the ruleset (`[80, 90, 95, 100]`, display only). **To do ✅:** add an option allowing any level (1–100), not just 80 and up.
+5. **Levels** are breakpoints in the ruleset (`[1, 20, 40, 50, 60, 70, 80, 90, 95, 100]`, display only), and the level popover also takes any level 1–100. ✅ Done.
 6. **Structure:** exactly two teams, sides from a coin flip, the chess clock, the 2-chamber mirrored board, and the 8-column recap.
 
 **Plan:**
