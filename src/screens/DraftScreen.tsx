@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Waiting } from '../components/Waiting';
 import type { Side } from '../config/ruleset';
+import { playSfx } from '../audio/sfx';
 import { prefetchVoice, stopVoice } from '../audio/voice';
-import { CUT_IN_MODES, setCutInMode, useCutInMode, useVoicePrefs } from '../config/presentation';
+import { PRESENTATION, useVoicePrefs } from '../config/presentation';
 import { CHARACTERS, CHARACTER_BY_ID, ELEMENTS, type Character, type Element } from '../data/characters';
 import { preloadCharacterArt, twinArt } from '../assets';
 import { CharacterArt } from '../components/CharacterArt';
@@ -86,18 +88,17 @@ export function DraftScreen({ match, dispatch }: Props) {
   useEffect(() => setSelected(null), [match.log.length, match.stage]);
 
   // ---- cut-ins: one per lock-in seen live (never on load, a reconnect or an undo) ----
-  const cutMode = useCutInMode();
   const [cut, setCut] = useState<number | null>(null);
   const seen = useRef(match.log.length);
   useEffect(() => {
     const n = match.log.length;
-    if (n === seen.current + 1 && cutMode !== 'off') setCut(n - 1);
+    if (n === seen.current + 1) setCut(n - 1);
     else if (n <= seen.current) {
       setCut(null);
       stopVoice(); // undone: the line no longer applies
     }
     seen.current = n;
-  }, [match.log.length, cutMode]);
+  }, [match.log.length]);
   const endCut = useCallback(() => setCut(null), []);
   const cutEntry = cut !== null ? view.entries[cut] : undefined;
 
@@ -173,20 +174,19 @@ export function DraftScreen({ match, dispatch }: Props) {
   const voice = useVoicePrefs();
   const previewChar = preview ? CHARACTER_BY_ID.get(preview) : undefined;
   useEffect(() => {
-    if (!previewChar || !current || cutMode === 'off' || voice.muted) return;
+    if (!previewChar || !current || voice.muted) return;
     prefetchVoice(voiceUrlFor(previewChar, lineFor(previewChar, current.kind, current.index), current.index, voice.lang, twinLead(match, current)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [previewChar, current?.index, cutMode, voice.muted, voice.lang]);
+  }, [previewChar, current?.index, voice.muted, voice.lang]);
 
   const cutIn =
-    cutEntry && cutMode !== 'off' ? (
+    cutEntry ? (
       <CutIn
         key={cut}
         characterId={cutEntry.characterId}
         step={cutEntry.step}
         teamName={teamName(cutEntry.step.side)}
         {...artFor(cutEntry.step)}
-        mode={cutMode}
         onDone={endCut}
       />
     ) : null;
@@ -293,7 +293,6 @@ export function DraftScreen({ match, dispatch }: Props) {
               </div>
             </>
           )}
-          {cutMode === 'compact' && cutIn}
         </main>
 
         <TeamColumn side="T2" steps={view.bySide.T2.picks} view={view} selected={preview} artFor={artFor} canFlip={canFlip('T2')} onFlip={flipTwin} />
@@ -324,16 +323,15 @@ export function DraftScreen({ match, dispatch }: Props) {
                 {current.turnSize > 1 ? ` (${current.turnPos} of ${current.turnSize})` : ''} · click a character, then lock in
               </>
             ) : current ? (
-              `Waiting for ${teamName(current.side)}…`
+              <Waiting>Waiting for {teamName(current.side)}</Waiting>
             ) : (
               ''
             )}
           </span>
-          <button className="primary big lock" disabled={!myTurn || !selected} onClick={() => lockIn(selected)}>
+          <button className="primary big lock" data-sfx="lock" disabled={!myTurn || !selected} onClick={() => lockIn(selected)}>
             {current && myTurn ? `${KIND_LABEL[current.kind]}${selectedName ? ` ${selectedName}` : ''}` : 'Lock in'}
           </button>
           <SoundMenu />
-          <CutInToggle />
         </div>
       )}
 
@@ -342,7 +340,7 @@ export function DraftScreen({ match, dispatch }: Props) {
       {host && (
         <div className="action-bar host-bar">
           <div className="hb-group">
-            <button className="primary lock" disabled={!selected || !current} onClick={() => lockIn(selected)}>
+            <button className="primary lock" data-sfx="lock" disabled={!selected || !current} onClick={() => lockIn(selected)}>
               {current ? `${KIND_LABEL[current.kind]}${selectedName ? ` ${selectedName}` : ''}` : 'Lock in'}
             </button>
             <button disabled={match.log.length === 0} onClick={undo} title="Undo the last step (Ctrl+Z)">
@@ -396,32 +394,16 @@ export function DraftScreen({ match, dispatch }: Props) {
               </>
             )}
             <SoundMenu />
-            <CutInToggle />
           </div>
         </div>
       )}
 
-      {cutMode === 'full' && cutIn}
+      {cutIn}
     </div>
   );
 }
 
 // ---------- pieces ----------
-
-/** Pick/ban animation setting for this device. */
-function CutInToggle() {
-  const mode = useCutInMode();
-  return (
-    <div className="seg cutin-toggle" title="Pick and ban animations on this device">
-      <GIcon name="film" />
-      {CUT_IN_MODES.map((m) => (
-        <button key={m.mode} className={mode === m.mode ? 'on' : ''} title={m.hint} onClick={() => setCutInMode(m.mode)}>
-          {m.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /** Clock digits in fixed-width cells, so the time doesn't jitter as it counts down. */
 function Digits({ text }: { text: string }) {
@@ -443,6 +425,18 @@ function DraftHeader(props: { match: Match; view: DraftView; teamName: (s: Side)
   const total = match.ruleset.timers.perTeamSeconds * 1000;
   const players = (side: Side) => match.settings.teams[sides[side]].players.filter((p) => p.trim());
   const cur = view.current;
+
+  // The clock sound plays once as the running team's time bank drops past the warning mark.
+  const runSide = match.clock.paused ? null : match.clock.runningSide;
+  const runLeft = runSide ? clockRemaining(match.clock, runSide, now) : 0;
+  const lastLeft = useRef<Partial<Record<Side, number>>>({});
+  useEffect(() => {
+    if (!runSide) return;
+    const warn = PRESENTATION.sfx.clockWarnSeconds * 1000;
+    const prev = lastLeft.current[runSide];
+    lastLeft.current[runSide] = runLeft;
+    if (prev !== undefined && prev > warn && runLeft <= warn && runLeft > 0) playSfx('clock');
+  }, [runSide, runLeft]);
 
   const plate = (side: Side) => {
     const left = clockRemaining(match.clock, side, now);

@@ -36,8 +36,8 @@
 .ct-disorder em { font-style: normal; color: var(--gold-hi); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 
 .ct-player { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); border-radius: var(--radius); padding: .875rem; display: flex; flex-direction: column; gap: .625rem; min-width: 0; }
-.ct-player.T1 { box-shadow: inset .25rem 0 0 var(--t1), inset 0 0 0 1px var(--line), var(--shadow); }
-.ct-player.T2 { box-shadow: inset -.25rem 0 0 var(--t2), inset 0 0 0 1px var(--line), var(--shadow); align-items: flex-end; text-align: right; }
+.ct-player.T1 { box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
+.ct-player.T2 { box-shadow: inset 0 0 0 1px var(--line), var(--shadow); align-items: flex-end; text-align: right; }
 .ct-player-name { font-size: 1.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .ct-busts { display: flex; gap: 2px; }
 .ct-player.T2 .ct-busts { flex-direction: row-reverse; }

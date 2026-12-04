@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Waiting } from '../components/Waiting';
 import type { Side } from '../config/ruleset';
 import type { TeamKey } from '../engine/bonus';
 import type { Action, Coin, Match } from '../engine/match';
@@ -71,10 +72,10 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
       {!flip.result &&
         (host ? (
           <button className="primary big" disabled={flipping} onClick={doFlip}>
-            {flipping ? 'Flipping…' : 'Flip coin'}
+            {flipping ? <Waiting>Flipping</Waiting> : 'Flip coin'}
           </button>
         ) : (
-          <p className="muted">Waiting for the host to flip…</p>
+          <p className="muted"><Waiting>Waiting for the host to flip</Waiting></p>
         ))}
 
       {flip.result && winner && !sides && (
@@ -97,7 +98,7 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
               </button>
             </div>
           ) : (
-            <p className="muted">Waiting for {name(winner)} to choose a side…</p>
+            <p className="muted"><Waiting>Waiting for {name(winner)} to choose a side</Waiting></p>
           )}
           {room.mode === 'console' && <p className="muted small">The winning team chooses on its own link. Choosing here overrides it.</p>}
         </div>
@@ -114,7 +115,7 @@ export function CoinFlipScreen({ match, dispatch }: Props) {
               {match.ruleset.timers.prepEnabled ? 'Continue to prep time' : 'Continue to the draft'}
             </button>
           ) : (
-            <p className="muted">Waiting for the host to start…</p>
+            <p className="muted"><Waiting>Waiting for the host to start</Waiting></p>
           )}
         </div>
       )}

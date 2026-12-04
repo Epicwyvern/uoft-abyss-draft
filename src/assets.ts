@@ -121,8 +121,6 @@ const TEXTURES_BASE = 'https://cdn.jsdelivr.net/gh/PandaLeei/gsgametextures@c908
 
 /** The Abyssal Moon Spire (floors 9–12) background, 1024×576: behind every screen. */
 export const ABYSS_SPIRE_BG_URL = `${TEXTURES_BASE}Tower/Bg3/UI_Tower_Bg3.png`;
-/** The Spire's domain picture, 512×256: the 7.2 format's art on the picker. */
-export const ABYSS_SPIRE_PIC_URL = `${TEXTURES_BASE}DungeonPic/Tower/UI_DungeonPic_Tower_2.png`;
 
 // ---------- voice lines ----------
 

@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties } from 'react';
 import { playVoice } from '../audio/voice';
-import { getVoicePrefs, PRESENTATION, type CutInMode } from '../config/presentation';
+import { getVoicePrefs, PRESENTATION } from '../config/presentation';
 import { CHARACTER_BY_ID } from '../data/characters';
 import { lineFor, voiceUrlFor } from '../data/quotes';
 import type { Step, StepKind } from '../engine/draft';
@@ -18,7 +18,6 @@ interface Props {
   variant?: number;
   /** Traveler: the twin in front, who also speaks. */
   lead?: number;
-  mode: Exclude<CutInMode, 'off'>;
   onDone: () => void;
 }
 
@@ -29,11 +28,10 @@ interface Props {
  * device's voice language) unless muted; the voice may run past the cut-in. It never takes input,
  * so the next team can keep working underneath; Esc dismisses it.
  */
-export function CutIn({ characterId, step, teamName, variant, lead, mode, onDone }: Props) {
+export function CutIn({ characterId, step, teamName, variant, lead, onDone }: Props) {
   const char = CHARACTER_BY_ID.get(characterId);
   const pick = step.kind === 'pick';
-  const full = pick ? PRESENTATION.cutIn.pickMs : PRESENTATION.cutIn.banMs;
-  const ms = mode === 'compact' ? Math.round(full * 0.62) : full;
+  const ms = pick ? PRESENTATION.cutIn.pickMs : PRESENTATION.cutIn.banMs;
 
   const line = char ? lineFor(char, step.kind, step.index) : null;
 
@@ -60,7 +58,7 @@ export function CutIn({ characterId, step, teamName, variant, lead, mode, onDone
 
   return (
     <div
-      className={`cutin ${mode} ${pick ? 'pick' : 'ban'} k-${step.kind} ${step.side} r${char.rarity} el-${char.element}`}
+      className={`cutin ${pick ? 'pick' : 'ban'} k-${step.kind} ${step.side} r${char.rarity} el-${char.element}`}
       style={{ '--ci-ms': `${ms}ms` } as CSSProperties}
       role="status"
       aria-label={`${teamName} ${KIND_LABEL[step.kind].toLowerCase()}s ${char.name}`}

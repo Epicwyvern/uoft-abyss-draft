@@ -185,7 +185,7 @@ Online, only the host enters times; teams and the broadcast see them live, and t
 - **[data/characters.json](data/characters.json):** 123 characters with element, rarity, weapon type, cost and points per constellation (including disallowed constellations), ban and pick limits, and their Enka IDs and image names. It was extracted from the tournament's cost and point sheets and matched against Enka's character data.
 - **[data/weapons.json](data/weapons.json):** all 243 real 3★–5★ weapons from Yatta. Each 5★ is marked standard (the 10 standard-banner weapons) or exclusive. Cosmetic weapon skins are excluded by Yatta's `isWeaponSkin` flag. Costs live in the ruleset, and refinement doesn't affect cost.
 - **[data/artifacts.json](data/artifacts.json):** the 59 artifact sets that can be worn as a 4-piece or 2 + 2. The circlet-only "Prayers" sets are excluded.
-- **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only image stored in the repository is a custom Lumine-and-Aether tall banner, which Enka doesn't have. The Spiral Abyss background, which Enka lacks too, is hotlinked from an extracted-texture repository through jsDelivr.
+- **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only images stored in the repository are a custom Lumine-and-Aether tall banner, which Enka doesn't have, the author's logo in Settings, the favicon (the game's Spiral Abyss map icon), and the 7.2 format's picker art (a crop of the tournament poster). The Spiral Abyss background, which Enka lacks too, is hotlinked from an extracted-texture repository through jsDelivr.
 
 Source research (Enka, Ambr/Yatta, and why genshin.dev and others weren't used) is in [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md).
 
@@ -273,6 +273,7 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 - [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): online play: design, decisions, build status, and Firebase setup (§12.2).
 - [docs/FORMATS.md](docs/FORMATS.md): formats: what one is and how to add one.
 - [docs/Modularity.md](docs/Modularity.md): how screens could become modular parts that formats switch off or extend (analysis, not built yet).
+- [docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md): the design system and the UI/UX review log.
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.
 - [docs/DISCOVERY.md](docs/DISCOVERY.md): initial discovery across all five steps.
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Waiting } from '../components/Waiting';
 import { preloadCharacterArt, type PreloadProgress } from '../assets';
 import { GIcon } from '../components/GIcon';
 import { buildSteps } from '../engine/draft';
@@ -64,7 +65,7 @@ export function SettingsScreen({ match, dispatch, onGoOnline, onMenu }: Props) {
     <div className="screen settings">
       <header className="screen-head">
         {onMenu && (
-          <button className="ghost head-back" onClick={onMenu} title="The match stays saved; Continue picks it up">
+          <button className="head-back" onClick={onMenu} title="The match stays saved; Continue picks it up">
             <GIcon name="arrowLeft" /> Main menu
           </button>
         )}
@@ -305,7 +306,7 @@ export function SettingsScreen({ match, dispatch, onGoOnline, onMenu }: Props) {
           {stepCount} draft steps ·{' '}
           {progress
             ? progress.done < progress.total
-              ? `caching character art ${progress.done}/${progress.total}…`
+              ? <Waiting>caching character art {progress.done}/{progress.total}</Waiting>
               : 'character art cached ✓'
             : ''}
         </div>
@@ -316,7 +317,7 @@ export function SettingsScreen({ match, dispatch, onGoOnline, onMenu }: Props) {
         ))}
         {notReady.length > 0 && problems.length === 0 ? (
           <div className="row center">
-            <span className="muted">Waiting for {notReady.map((k) => teamLabel(settings, k)).join(' and ')} to press Ready…</span>
+            <span className="muted"><Waiting>Waiting for {notReady.map((k) => teamLabel(settings, k)).join(' and ')} to press Ready</Waiting></span>
             <button onClick={start} title="Skip the ready check">
               Start anyway
             </button>

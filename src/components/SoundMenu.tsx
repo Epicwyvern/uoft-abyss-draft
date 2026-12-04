@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { playSfx } from '../audio/sfx';
 import { playVoice, unblockVoice, useVoiceBlocked } from '../audio/voice';
-import { PRESENTATION, setVoicePrefs, useVoicePrefs } from '../config/presentation';
-import { CHARACTERS } from '../data/characters';
-import { lineFor, voiceUrlFor } from '../data/quotes';
+import { PRESENTATION, setSfxPrefs, setVoicePrefs, useSfxPrefs, useVoicePrefs } from '../config/presentation';
 import { GIcon } from './GIcon';
 
 /**
@@ -31,12 +30,6 @@ export function SoundMenu({ floating = false }: { floating?: boolean }) {
   }, [open]);
 
   const off = prefs.muted || prefs.volume <= 0;
-  const test = () => {
-    const char = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]!;
-    const seed = Math.floor(Math.random() * 100);
-    const url = voiceUrlFor(char, lineFor(char, 'pick', seed), seed, prefs.lang);
-    if (url) playVoice(url, prefs.volume);
-  };
 
   return (
     <div ref={root} className={`sound-menu ${floating ? 'floating' : ''} ${blocked ? 'blocked' : ''} ${open ? 'open' : ''}`}>
@@ -54,37 +47,103 @@ export function SoundMenu({ floating = false }: { floating?: boolean }) {
       </button>
       {open && (
         <div className="sound-pop" role="dialog" aria-label="Voice lines">
-          <div className="sp-head">
-            <b>Voice lines</b>
-            <label className="sp-mute">
-              <input type="checkbox" checked={!prefs.muted} onChange={(e) => setVoicePrefs({ muted: !e.target.checked })} />
-              {prefs.muted ? 'Off' : 'On'}
-            </label>
-          </div>
-          <div className="seg sp-lang">
-            {PRESENTATION.voice.languages.map((l) => (
-              <button key={l.code} className={prefs.lang === l.code ? 'on' : ''} onClick={() => setVoicePrefs({ lang: l.code })}>
-                {l.label}
-              </button>
-            ))}
-          </div>
-          <label className="sp-vol">
-            <GIcon name="volume" />
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={Math.round(prefs.volume * 100)}
-              onChange={(e) => setVoicePrefs({ volume: Number(e.target.value) / 100, muted: false })}
-              aria-label="Volume"
-            />
-            <span>{Math.round(prefs.volume * 100)}</span>
-          </label>
-          <button className="sp-test" disabled={off} onClick={test}>
-            <GIcon name="play" /> Test a line
-          </button>
+          <VoiceControls />
         </div>
       )}
+    </div>
+  );
+}
+
+/** Voice language, volume, mute and a test line: the sound menu's popover and the app settings. */
+export function VoiceControls() {
+  const prefs = useVoicePrefs();
+  const off = prefs.muted || prefs.volume <= 0;
+  const lines = PRESENTATION.voice.testLines;
+  const next = useRef(0);
+  // The caption shakes while the line plays, then fades. Keyed by the click, so a second click restarts it.
+  const [shout, setShout] = useState<{ key: number; text: string; leaving: boolean } | null>(null);
+  const test = () => {
+    const line = lines[next.current++ % lines.length]!;
+    const audio = playVoice(line.clips[prefs.lang] ?? line.clips.EN!, prefs.volume);
+    const key = Date.now();
+    setShout({ key, text: line.caption, leaving: false });
+    const leave = () => {
+      setShout((s) => (s?.key === key ? { ...s, leaving: true } : s));
+      window.setTimeout(() => setShout((s) => (s?.key === key ? null : s)), 300);
+    };
+    audio.addEventListener('ended', leave, { once: true });
+    audio.addEventListener('pause', leave, { once: true }); // stopped by the next line
+    audio.addEventListener('error', leave, { once: true });
+  };
+  return (
+    <div className="voice-controls">
+      <div className="sp-head">
+        <b>Voice lines</b>
+        <label className="sp-mute">
+          <input type="checkbox" checked={!prefs.muted} onChange={(e) => setVoicePrefs({ muted: !e.target.checked })} />
+          {prefs.muted ? 'Off' : 'On'}
+        </label>
+      </div>
+      <div className="seg sp-lang">
+        {PRESENTATION.voice.languages.map((l) => (
+          <button key={l.code} className={prefs.lang === l.code ? 'on' : ''} onClick={() => setVoicePrefs({ lang: l.code })}>
+            {l.label}
+          </button>
+        ))}
+      </div>
+      <label className="sp-vol">
+        <GIcon name="volume" />
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(prefs.volume * 100)}
+          style={{ '--p': prefs.volume } as CSSProperties}
+          onChange={(e) => setVoicePrefs({ volume: Number(e.target.value) / 100, muted: false })}
+          aria-label="Volume"
+        />
+        <span>{Math.round(prefs.volume * 100)}</span>
+      </label>
+      <div className="sp-test-row">
+        <button className="sp-test" data-sfx="none" disabled={off} onClick={test}>
+          <GIcon name="play" /> Test a line
+        </button>
+        {shout && (
+          <span key={shout.key} className={`sp-shout ${shout.leaving ? 'leaving' : ''}`} aria-hidden>
+            {shout.text}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Interface sounds: on/off and volume. */
+export function SfxControls() {
+  const prefs = useSfxPrefs();
+  return (
+    <div className="voice-controls">
+      <div className="sp-head">
+        <b>Interface sounds</b>
+        <label className="sp-mute">
+          <input type="checkbox" checked={!prefs.muted} onChange={(e) => setSfxPrefs({ muted: !e.target.checked })} />
+          {prefs.muted ? 'Off' : 'On'}
+        </label>
+      </div>
+      <label className="sp-vol">
+        <GIcon name="volume" />
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(prefs.volume * 100)}
+          style={{ '--p': prefs.volume } as CSSProperties}
+          onChange={(e) => setSfxPrefs({ volume: Number(e.target.value) / 100, muted: false })}
+          onPointerUp={() => playSfx('click')}
+          aria-label="Interface sound volume"
+        />
+        <span>{Math.round(prefs.volume * 100)}</span>
+      </label>
     </div>
   );
 }

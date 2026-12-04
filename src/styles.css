@@ -16,6 +16,19 @@
   src: url('./assets/fonts/genshin-drip.woff2') format('woff2');
   font-display: swap;
 }
+/*
+ * Drip has letters only. Its digits and punctuation come from the main font, scaled so a digit
+ * stands as tall as a Drip capital (about 81 → 70 units). The main font draws about 0.05em below
+ * the baseline, which this can't fix: <DisplayText> lifts the runs as well (.dd below).
+ * Declared after the letters, so the browser checks it first for these characters.
+ */
+@font-face {
+  font-family: 'Genshin Drip';
+  src: url('./assets/fonts/genshin-main.woff2') format('woff2');
+  unicode-range: U+0021-0040, U+005B-0060, U+007B-007E, U+00A1-00BF, U+00D7, U+00F7, U+2010-203A, U+2190-2193, U+2122, U+2212, U+2605-2606;
+  size-adjust: 86.4%;
+  font-display: swap;
+}
 
 :root {
   /* surfaces */
@@ -71,6 +84,15 @@
   --Cryo: #9fd6e3;
   --Geo: #f0b232;
   --Omni: #d9c7f0; /* the omni die's pearl */
+
+  /* type scale (docs/DESIGN_GUIDELINES.md §5). Nothing anyone must read goes below --fs-xs. */
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.85rem;
+  --fs-md: 0.95rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 3rem;
 
   --radius: 0.375rem;
   --radius-lg: 0.625rem;
@@ -143,6 +165,16 @@ h2 { font-size: 1.35rem; color: var(--gold); }
 h3 { font-size: 1rem; color: var(--gold); margin-top: 0.75rem; }
 p { margin: 0.4rem 0; }
 .display { font-family: var(--font-display); letter-spacing: 0.04em; }
+/* Digits and punctuation inside display text (components/DisplayText.tsx): main font, Drip cap height, on Drip's baseline. */
+.dd { font-family: var(--font); font-size: 0.864em; position: relative; top: -0.052em; letter-spacing: 0.02em; }
+
+/* In-progress text (components/Waiting.tsx): three dots that pulse in turn. */
+.g-dots i { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.16em; border-radius: 50%; background: currentColor; animation: g-dot 1.2s ease-in-out infinite; }
+.g-dots i:first-child { margin-left: 0.22em; }
+.g-dots i:nth-child(2) { animation-delay: 0.2s; }
+.g-dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes g-dot { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .g-dots i { animation: none; opacity: 0.7; } }
 .muted { color: var(--muted); }
 .small { font-size: 0.82rem; }
 .problem { color: var(--danger); }
@@ -194,13 +226,17 @@ button.primary {
 }
 button.primary::before {
   content: ''; width: 1.8rem; height: 1.8rem; flex: none; border-radius: 50%; margin-right: 0.45rem;
-  background: radial-gradient(circle, #2f3036 0 33%, var(--amber) 34% 50%, #2f3036 51%);
+  /* The game's confirm mark: a thin amber ring at 37–47% of the disc's radius (measured from the in-game Confirm button). */
+  background: radial-gradient(circle closest-side, #2f3036 0 36%, var(--amber) 37.5% 46.5%, #2f3036 48%);
 }
-button.primary:hover:not(:disabled) { background: #fff8ea; box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.28), 0 0.15rem 0.8rem rgba(0, 0, 0, 0.4); }
+button.primary:hover:not(:disabled), button.cancel:hover:not(:disabled) {
+  background: #fffaf0;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.55), 0 0 1.4rem rgba(255, 236, 190, 0.45), 0 0.15rem 0.8rem rgba(0, 0, 0, 0.4);
+}
 button.primary:disabled { opacity: 0.45; }
 button.primary.big { font-size: 1.2rem; min-height: 3.2rem; padding-right: 2.4rem; }
 button.primary.big::before { width: 2.4rem; height: 2.4rem; margin-right: 0.8rem; }
-button.big small { display: block; font-size: 0.72rem; opacity: 0.75; }
+button.big small { display: block; font-size: 0.8rem; opacity: 0.75; }
 button.big > span { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 /* The game's cancel: same pill, an X in the disc. */
 button.danger {
@@ -213,12 +249,26 @@ button.danger::before {
     linear-gradient(-45deg, transparent 44%, #ff7a6b 44% 56%, transparent 56%) center / 55% 55% no-repeat,
     #2f3036;
 }
-button.danger:hover:not(:disabled) { background: #fff3ef; box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25); }
+button.danger:hover:not(:disabled) { background: #fff3ef; box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.55), 0 0 1.4rem rgba(255, 200, 190, 0.4); }
+/* The game's cancel: the confirm pill with a blue X in the disc. Closes or backs out, never destroys. */
+button.cancel {
+  background: var(--cream); color: var(--on-cream); border: none;
+  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
+}
+button.cancel::before {
+  content: ''; width: 1.8rem; height: 1.8rem; flex: none; border-radius: 50%; margin-right: 0.45rem;
+  background:
+    linear-gradient(45deg, transparent 43%, #6fb6ec 43% 57%, transparent 57%) center / 52% 52% no-repeat,
+    linear-gradient(-45deg, transparent 43%, #6fb6ec 43% 57%, transparent 57%) center / 52% 52% no-repeat,
+    #2f3036;
+}
 button.icon { padding: 0.2rem 0.55rem; font-size: 0.8rem; }
 button.link { background: none; border: none; color: var(--gold); padding: 0; }
 button.link:hover:not(:disabled) { background: none; color: var(--gold-hi); }
-button.ghost { background: transparent; border-color: transparent; }
-button.ghost:hover:not(:disabled) { border-color: var(--line-2); }
+/* Quiet, but still a pill at rest: every button looks like a button before it's hovered. */
+button.ghost { background: rgba(9, 11, 23, 0.35); border-color: var(--line); color: var(--muted); }
+button.ghost:hover:not(:disabled) { border-color: var(--line-2); color: var(--text); }
 
 /* ---------- inputs ---------- */
 input, select, textarea {
@@ -239,7 +289,41 @@ select {
   background: rgba(9, 11, 23, 0.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23d3bc8e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") right 0.7rem center / 0.65rem no-repeat;
 }
 select option { background: var(--panel-solid); color: var(--text); }
-input[type='checkbox'], input[type='radio'] { accent-color: var(--gold); width: 1.05rem; height: 1.05rem; margin: 0; }
+/*
+ * Sliders: a thin dark track, gold up to the handle, a cream handle. The fill is drawn from --p
+ * (0 to 1, set inline) and ends at the handle's centre, so at 100 it reaches the end.
+ */
+input[type='range'] {
+  appearance: none; flex: 1; width: auto; height: 1.2rem; margin: 0; padding: 0; border: none; border-radius: 0; box-shadow: none; background: transparent; cursor: pointer; --p: 0.5;
+  --fill: linear-gradient(90deg, var(--gold) calc(0.5rem + var(--p) * (100% - 1rem)), rgba(9, 11, 23, 0.75) 0);
+}
+input[type='range']::-webkit-slider-runnable-track { height: 0.3rem; border-radius: 999px; background: var(--fill); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+input[type='range']::-moz-range-track { height: 0.3rem; border-radius: 999px; background: var(--fill); }
+input[type='range']::-webkit-slider-thumb {
+  appearance: none; width: 1rem; height: 1rem; margin-top: -0.35rem; border-radius: 50%; border: none;
+  background: var(--cream); box-shadow: 0 0 0 0.15rem rgba(9, 11, 23, 0.55); transition: box-shadow 0.15s;
+}
+input[type='range']::-moz-range-thumb { width: 1rem; height: 1rem; border-radius: 50%; border: none; background: var(--cream); box-shadow: 0 0 0 0.15rem rgba(9, 11, 23, 0.55); }
+input[type='range']:hover::-webkit-slider-thumb, input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 0.15rem rgba(9, 11, 23, 0.55), 0 0 0 0.35rem rgba(255, 255, 255, 0.25); }
+input[type='range']:hover::-moz-range-thumb, input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 0.15rem rgba(9, 11, 23, 0.55), 0 0 0 0.35rem rgba(255, 255, 255, 0.25); }
+input[type='range']:hover, input[type='range']:focus { outline: none; border: none; box-shadow: none; }
+input[type='range']:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+input[type='radio'] { accent-color: var(--gold); width: 1.05rem; height: 1.05rem; margin: 0; }
+/* Checkboxes are the game's toggle: a dark track with a pale knob, cream with a dark knob when on. */
+input[type='checkbox'] {
+  appearance: none; flex: none; position: relative; width: 2.3rem; height: 1.25rem; margin: 0; padding: 0; border: none;
+  border-radius: 999px; cursor: pointer; background: rgba(9, 11, 23, 0.6); box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+input[type='checkbox']::before {
+  content: ''; position: absolute; top: 0.175rem; left: 0.2rem; width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: var(--muted); transition: transform 0.18s var(--ease-out), background 0.15s;
+}
+input[type='checkbox']:hover:not(:disabled), input[type='checkbox']:focus { box-shadow: inset 0 0 0 1px var(--cream); }
+input[type='checkbox']:checked { background: var(--cream); box-shadow: none; }
+input[type='checkbox']:checked::before { transform: translateX(1rem); background: #2f3036; }
+input[type='checkbox']:checked:hover:not(:disabled) { box-shadow: 0 0 0 0.18rem rgba(255, 255, 255, 0.3); }
+input[type='checkbox']:disabled { cursor: not-allowed; }
 input[type='number'] { font-variant-numeric: tabular-nums; }
 textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
 
@@ -281,7 +365,7 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
 .player-row .field:first-child { flex: 1; }
 .total { margin: 0; display: flex; align-items: baseline; gap: 0.5rem; color: var(--muted); }
 .total strong { font-weight: normal; color: var(--gold-hi); font-size: 1.5rem; }
-.bonus-summary { font-size: 1.1rem; padding: 0.7rem 1rem; border-radius: var(--radius); background: var(--inset); border-left: 0.2rem solid var(--gold); margin: 0.7rem 0; }
+.bonus-summary { font-size: 1.1rem; padding: 0.7rem 1rem; border-radius: var(--radius); background: var(--inset); margin: 0.7rem 0; }
 .settings-foot { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
 .load-match { display: inline-flex; }
 .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr)); gap: 1.1rem; }
@@ -387,3 +471,61 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
 
 .sides-chosen { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
 .sides-chosen .T1, .sides-chosen .T2 { color: var(--team); }
+
+/* ---------- dialogs (components/Modal.tsx) ---------- */
+.g-scrim {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 2rem;
+  background: rgba(5, 6, 14, 0.72); backdrop-filter: blur(3px); animation: fade 0.2s;
+}
+.g-modal {
+  position: relative; width: min(32rem, 100%); max-height: calc(100vh - 4rem); overflow: auto;
+  display: flex; flex-direction: column; gap: 1.2rem; padding: 1.6rem 2rem 1.5rem;
+  background: var(--panel-solid); border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line-gold), 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+  animation: g-modal-in 0.22s var(--ease-out);
+}
+.g-modal:focus { outline: none; }
+/* The game's double frame: a second hairline just inside the edge. */
+.g-modal::before { content: ''; position: absolute; inset: 0.3rem; border: 1px solid var(--line); border-radius: 0.2rem; pointer-events: none; }
+.g-modal-head { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.g-modal-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.7rem; color: var(--cream); letter-spacing: 0.04em; text-align: center; }
+.g-modal-head .g-rule { width: 100%; }
+.g-modal-body { color: var(--text); font-size: 0.95rem; text-align: center; }
+.g-modal-actions { display: flex; justify-content: center; gap: 1rem; margin-top: 0.3rem; }
+.g-modal-actions button { min-width: 9.5rem; }
+@keyframes g-modal-in { from { opacity: 0; transform: translateY(0.6rem) scale(0.98); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Two labelled lines, e.g. what a confirm opens and what it replaces. */
+.g-compare { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0; text-align: left; }
+.g-compare dt { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; padding-top: 0.1rem; }
+.g-compare dd { margin: 0; }
+
+/* A message that needs reading: the game's toast, a dark band that fades out at both ends, text centred. */
+.g-notice {
+  display: flex; justify-content: center; align-items: center; gap: 0.6rem; margin: 0; padding: 0.65rem 3rem;
+  color: var(--text); font-size: var(--fs-md); text-align: center;
+  background: linear-gradient(90deg, transparent, rgba(9, 11, 23, 0.9) 20%, rgba(9, 11, 23, 0.9) 80%, transparent);
+}
+.g-notice > .gi { width: 1.15rem; height: 1.15rem; flex: none; color: var(--notice, var(--gold)); }
+.g-notice b { font-weight: normal; color: var(--notice, var(--gold)); }
+.g-notice.error { --notice: var(--danger); }
+
+/* ---------- app settings (components/AppSettings.tsx) ---------- */
+.app-settings { width: min(30rem, 100%); }
+.app-settings .g-modal-body { display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
+.as-section { display: flex; flex-direction: column; gap: 0.8rem; }
+.as-section + .as-section { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.as-seg { align-self: stretch; }
+.as-seg button { flex: 1; }
+.as-about {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.4rem 1rem;
+  padding: 1rem; border-radius: var(--radius); background: rgba(9, 11, 23, 0.45); box-shadow: inset 0 0 0 1px var(--line);
+}
+.as-about img { width: 3.5rem; height: auto; grid-row: span 2; }
+.as-about > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+.as-about a { color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+.as-about a:hover { color: var(--gold-hi); text-decoration: underline; }
+.as-about a .gi { width: 0.85em; height: 0.85em; }
+.as-version { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.as-fine { margin: 0; color: var(--muted); font-size: 0.8rem; }

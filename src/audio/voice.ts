@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { PRESENTATION } from '../config/presentation';
 
 /**
  * Plays the cut-in voice lines. One line at a time: a new one stops the last. Files stream from
@@ -17,10 +18,11 @@ const setBlocked = (b: boolean) => {
   listeners.forEach((l) => l());
 };
 
-export function playVoice(url: string, volume: number): void {
+/** Returns the element, for callers that want to know when the line ends. */
+export function playVoice(url: string, volume: number): HTMLAudioElement {
   stopVoice();
   const a = new Audio(url);
-  a.volume = Math.min(1, Math.max(0, volume));
+  a.volume = Math.min(1, Math.max(0, volume)) * PRESENTATION.voice.maxGain;
   current = a;
   a.play().then(
     () => setBlocked(false),
@@ -29,6 +31,7 @@ export function playVoice(url: string, volume: number): void {
       // anything else (offline, missing file): the cut-in just stays silent
     },
   );
+  return a;
 }
 
 export function stopVoice(): void {

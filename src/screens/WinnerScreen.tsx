@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { askConfirm } from '../components/Modal';
 import type { Side } from '../config/ruleset';
 import { CharacterArt } from '../components/CharacterArt';
 import { matchResult, runLabel } from '../engine/clearTimes';
@@ -180,10 +181,13 @@ export function WinnerScreen({ match, dispatch }: Props) {
             <button onClick={download}>Download match</button>{' '}
             <button
               className="primary"
-              onClick={() => {
-                if (confirm('Start a new match? This one is cleared from the app. Download it first if you want to keep it.')) {
-                  dispatch({ type: 'newMatch', keepSettings: false });
-                }
+              onClick={async () => {
+                const ok = await askConfirm({
+                  title: 'New match',
+                  body: 'This match is cleared from the app. Download it first to keep it.',
+                  confirm: 'Clear and start new',
+                });
+                if (ok) dispatch({ type: 'newMatch', keepSettings: false });
               }}
             >
               New match

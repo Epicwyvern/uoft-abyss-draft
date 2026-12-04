@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Waiting } from '../components/Waiting';
 import type { Side } from '../config/ruleset';
 import { monsterIconUrl, twinArt } from '../assets';
 import { CharacterArt } from '../components/CharacterArt';
@@ -151,7 +152,7 @@ export function ClearTimesScreen({ match, dispatch }: Props) {
             )}
           </span>
           {abyss && <span className="ct-chip">Enemies: alioth.wiki</span>}
-          {!abyss && host && abyssState === 'loading' && <span className="ct-chip">Loading the {rules.abyssPhase} abyss…</span>}
+          {!abyss && host && abyssState === 'loading' && <span className="ct-chip"><Waiting>Loading the {rules.abyssPhase} abyss</Waiting></span>}
           {!abyss && host && abyssState === 'error' && (
             <span className="ct-chip warn" title={abyssError}>
               Couldn't load the abyss from alioth.wiki · <button className="link" onClick={fetchAbyss}>Retry</button>

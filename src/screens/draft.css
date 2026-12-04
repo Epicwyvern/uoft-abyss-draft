@@ -17,12 +17,8 @@
 .team-plate.T2 { grid-template-columns: auto minmax(0, 1fr); text-align: right; background: linear-gradient(270deg, rgb(var(--team-rgb) / 0.2), var(--panel) 55%); }
 .team-plate.T2 .tp-clock { order: -1; }
 .team-plate::before { content: ''; position: absolute; inset: 0.3rem; border: 1px solid var(--line); border-radius: 0.2rem; pointer-events: none; }
-.team-plate::after { content: ''; position: absolute; top: 0; bottom: 0; width: 0.3rem; background: var(--team); opacity: 0.55; }
-.team-plate.T1::after { left: 0; }
-.team-plate.T2::after { right: 0; }
 .team-plate.active { box-shadow: 0 0 0 1px rgb(var(--team-rgb) / 0.8), 0 0 2.5rem rgb(var(--team-rgb) / 0.3), var(--shadow); background: linear-gradient(90deg, rgb(var(--team-rgb) / 0.34), var(--panel) 70%); }
 .team-plate.T2.active { background: linear-gradient(270deg, rgb(var(--team-rgb) / 0.34), var(--panel) 70%); }
-.team-plate.active::after { opacity: 1; }
 .tp-main { min-width: 0; }
 .tp-side { font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--team); }
 .team-name { font-size: 2.1rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--cream); }
@@ -81,8 +77,8 @@
   box-shadow: inset 0 0 0 1px var(--line);
   transition: background 0.35s, box-shadow 0.35s;
 }
-.pick-slot.filled { background: linear-gradient(90deg, color-mix(in srgb, var(--el) 30%, rgba(38, 45, 64, 0.9)), rgba(38, 45, 64, 0.88) 62%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0.22rem 0 0 var(--team); }
-.team-col.T2 .pick-slot.filled { background: linear-gradient(270deg, color-mix(in srgb, var(--el) 30%, rgba(38, 45, 64, 0.9)), rgba(38, 45, 64, 0.88) 62%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset -0.22rem 0 0 var(--team); }
+.pick-slot.filled { background: linear-gradient(90deg, color-mix(in srgb, var(--el) 30%, rgba(38, 45, 64, 0.9)), rgba(38, 45, 64, 0.88) 62%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+.team-col.T2 .pick-slot.filled { background: linear-gradient(270deg, color-mix(in srgb, var(--el) 30%, rgba(38, 45, 64, 0.9)), rgba(38, 45, 64, 0.88) 62%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
 .pick-slot.current { background: linear-gradient(90deg, rgb(var(--team-rgb) / 0.22), rgba(38, 45, 64, 0.85)); box-shadow: inset 0 0 0 1px var(--gold), 0 0 1.4rem rgb(var(--team-rgb) / 0.35); }
 .team-col.T2 .pick-slot.current { background: linear-gradient(270deg, rgb(var(--team-rgb) / 0.22), rgba(38, 45, 64, 0.85)); }
 .pick-slot.current::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 240, 200, 0.16) 50%, transparent 65%) -100% 0 / 200% 100% no-repeat; animation: shimmer 2s ease-in-out infinite; }
@@ -117,8 +113,7 @@
 /* Shade under the name, and the team edge drawn over the art. */
 .pick-slot.filled .ps-inner::before, .pick-slot.preview .ps-inner::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(9, 11, 23, 0.82), rgba(9, 11, 23, 0.35) 45%, transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--el) 28%, transparent), transparent 60%); }
 .team-col.T2 .pick-slot.filled .ps-inner::before, .team-col.T2 .pick-slot.preview .ps-inner::before { background: linear-gradient(270deg, rgba(9, 11, 23, 0.82), rgba(9, 11, 23, 0.35) 45%, transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--el) 28%, transparent), transparent 60%); }
-.pick-slot.filled .ps-inner::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0.22rem 0 0 var(--team); }
-.team-col.T2 .pick-slot.filled .ps-inner::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset -0.22rem 0 0 var(--team); }
+.pick-slot.filled .ps-inner::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
 .pick-slot.preview .ps-bg, .pick-slot.preview .ps-bust .art { opacity: 0.5; }
 .pick-slot.filled .ps-bust, .pick-slot.preview .ps-bust { z-index: 2; }
 .pick-slot.filled .ps-bust::before { background: radial-gradient(circle at 50% 35%, rgba(60, 70, 96, 0.85), rgba(16, 19, 36, 0.9) 75%); box-shadow: inset 0 0 0 1px rgba(236, 229, 216, 0.25), 0 0 0.8rem rgba(0, 0, 0, 0.5); }
@@ -157,7 +152,6 @@
 }
 .pane-splash { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; opacity: 0.2; pointer-events: none; animation: fade 0.3s; -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 40%, transparent 80%); mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 40%, transparent 80%); }
 .pane-splash .art img { object-fit: contain; }
-@keyframes fade { from { opacity: 0; } }
 
 .pane-tools { position: relative; z-index: 2; display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .search { flex: 1 1 18rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.1rem 1rem; border-radius: 999px; background: rgba(9, 11, 23, 0.55); border: 1px solid var(--line-2); color: var(--muted); cursor: text; transition: border-color 0.15s; }
@@ -330,8 +324,7 @@
 .cutin.T2 .ci-stamp { transform: rotate(4deg); }
 .cutin.k-joker .ci-stamp { color: var(--amber); text-shadow: 0 0 1rem rgba(255, 203, 71, 0.6); box-shadow: 0 0 1.2rem rgba(255, 203, 71, 0.3), inset 0 0 1rem rgba(255, 203, 71, 0.2); }
 @keyframes ci-stamp { from { opacity: 0; transform: scale(1.9) rotate(-12deg); } }
-.ci-quote { margin: 0.3rem 0 0; max-width: 34rem; font-size: 1.5rem; line-height: 1.35; color: var(--cream); padding-left: 1.1rem; border-left: 0.2rem solid var(--glow); animation: ci-rise 0.55s 0.8s var(--ease-out) both; }
-.cutin.T2 .ci-quote { padding-left: 0; padding-right: 1.1rem; border-left: none; border-right: 0.2rem solid var(--glow); }
+.ci-quote { margin: 0.3rem 0 0; max-width: 34rem; font-size: 1.5rem; line-height: 1.35; color: var(--cream); animation: ci-rise 0.55s 0.8s var(--ease-out) both; }
 @keyframes ci-rise { from { opacity: 0; transform: translateY(0.9rem); } }
 
 .ci-slash { position: absolute; top: 50%; left: -2%; width: 68%; height: 0.4rem; margin-top: -0.2rem; background: linear-gradient(90deg, transparent, #ff5a4a 12%, #ffe1d8 50%, #ff5a4a 88%, transparent); box-shadow: 0 0 1.6rem 0.4rem rgba(255, 70, 60, 0.55); transform-origin: left center; transform: rotate(-13deg); animation: ci-slash-l 0.32s 0.48s cubic-bezier(0.7, 0, 0.3, 1) both; }
@@ -340,19 +333,6 @@
 @keyframes ci-slash-l { from { transform: rotate(-13deg) scaleX(0); } }
 @keyframes ci-slash-r { from { transform: rotate(13deg) scaleX(0); } }
 
-/* Compact: a banner across the selection pane only. */
-.cutin.compact { position: absolute; z-index: 5; border-radius: var(--radius); }
-.cutin.compact .ci-dim { background: rgba(5, 6, 14, 0.45); }
-.cutin.compact .ci-band, .cutin.compact .ci-text { top: 28%; height: 44%; }
-.cutin.compact .ci-text { width: 50%; right: 4%; gap: 0.45rem; }
-.cutin.compact.T2 .ci-text { left: 4%; }
-.cutin.compact .ci-kicker { font-size: 0.85rem; }
-.cutin.compact .ci-name { font-size: 3.3rem; }
-.cutin.compact .ci-name.l { font-size: 2.7rem; }
-.cutin.compact .ci-name.xl { font-size: 2.2rem; }
-.cutin.compact .ci-stars { font-size: 1.2rem; }
-.cutin.compact .ci-stamp { font-size: 1.5rem; }
-.cutin.compact .ci-quote { font-size: 1.05rem; }
 
 /* ---------- voice-line menu (components/SoundMenu.tsx) ---------- */
 .sound-menu { position: relative; display: inline-flex; }
@@ -366,6 +346,7 @@
 .sound-pop { position: absolute; bottom: calc(100% + 0.7rem); right: 0; z-index: 60; width: 21rem; display: flex; flex-direction: column; gap: 0.8rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: var(--panel-solid); box-shadow: inset 0 0 0 1px var(--line-gold), 0 1rem 2.5rem rgba(0, 0, 0, 0.6); animation: sp-in 0.18s var(--ease-out); }
 .sound-pop::before { content: ''; position: absolute; inset: 0.3rem; border-radius: 0.2rem; box-shadow: inset 0 0 0 1px rgba(211, 188, 142, 0.18); pointer-events: none; }
 @keyframes sp-in { from { opacity: 0; transform: translateY(0.4rem); } }
+.voice-controls { display: flex; flex-direction: column; gap: 0.8rem; }
 .sp-head { display: flex; align-items: center; justify-content: space-between; }
 .sp-head b { color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.78rem; font-weight: normal; }
 .sp-mute { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
@@ -373,9 +354,26 @@
 .sp-lang button { flex: 1; }
 .sp-vol { display: flex; align-items: center; gap: 0.7rem; color: var(--muted); font-size: 0.85rem; }
 .sp-vol .gi { width: 1.1rem; height: 1.1rem; flex: none; }
-.sp-vol input { flex: 1; accent-color: var(--gold); }
 .sp-vol span { width: 2rem; text-align: right; font-variant-numeric: tabular-nums; }
-.sp-test { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; }
+.sp-test-row { display: flex; align-items: center; gap: 1rem; min-height: 2.4rem; }
+.sp-test { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; }
+/* The test line's caption (Pierro, yelling): pops in, shakes while he does, fades when he stops. */
+.sp-shout {
+  font-family: var(--font-display); font-size: var(--fs-xl); letter-spacing: 0.06em; color: var(--gold-hi);
+  text-shadow: 0 0 0.6rem rgba(255, 120, 60, 0.55), 0 0.1rem 0 rgba(0, 0, 0, 0.6); white-space: nowrap; pointer-events: none;
+  animation: sp-shout-in 0.18s var(--ease-out), sp-shake 0.09s linear 0.18s infinite;
+}
+.sp-shout.leaving { animation: sp-shout-out 0.3s ease-in forwards; }
+@keyframes sp-shout-in { from { opacity: 0; transform: scale(1.6) rotate(-4deg); } }
+@keyframes sp-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-0.12rem, 0.08rem) rotate(-2.5deg); }
+  50% { transform: translate(0.1rem, -0.1rem) rotate(2deg); }
+  75% { transform: translate(-0.08rem, -0.06rem) rotate(-1deg); }
+}
+@keyframes sp-shout-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sp-shout { animation: none; } .sp-shout.leaving { animation: sp-shout-out 0.3s ease-in forwards; } }
+
 .sp-test .gi { width: 0.9rem; height: 0.9rem; }
 
 /* Broadcast: a corner button, out of the picture until hovered (or needed). */

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { GIcon } from '../components/GIcon';
+import { playSfx } from '../audio/sfx';
+import { AppSettings } from '../components/AppSettings';
+import { GIcon, type IconName } from '../components/GIcon';
+import { DisplayText } from '../components/DisplayText';
+import { askConfirm } from '../components/Modal';
+import { PRESENTATION } from '../config/presentation';
 import { CHARACTER_BY_ID } from '../data/characters';
 import { parseMatchFile, type Match } from '../engine/match';
 import { FORMATS, formatById, type FormatDef } from '../formats';
@@ -34,6 +39,25 @@ function useMenuBackdrop() {
   }, []);
 }
 
+/** Asks before a new or loaded match replaces one in progress. */
+async function okToReplace(saved: Match | null, incoming: string, confirm: string): Promise<boolean> {
+  if (!inProgress(saved)) return true;
+  return askConfirm({
+    title: 'Replace saved match?',
+    body: (
+      <dl className="g-compare">
+        <dt>Opens</dt>
+        <dd>{incoming}</dd>
+        <dt>Replaces</dt>
+        <dd>
+          {matchName(saved)}, {whereAt(saved)}
+        </dd>
+      </dl>
+    ),
+    confirm,
+  });
+}
+
 interface MenuProps {
   /** The match saved in this browser, if any. */
   saved: Match | null;
@@ -46,42 +70,35 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
   useMenuBackdrop();
   const fileInput = useRef<HTMLInputElement>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const loadFile = async (file: File) => {
     setLoadError(null);
     const result = parseMatchFile(await file.text(), (id) => CHARACTER_BY_ID.has(id));
-    if (!result.ok) return setLoadError(result.reason);
+    if (!result.ok) {
+      playSfx('invalid');
+      return setLoadError(result.reason);
+    }
     const m = result.match;
-    const replaces = inProgress(saved) ? `\n\nIt replaces the match saved in this browser: ${matchName(saved)}, ${whereAt(saved)}.` : '';
-    if (!replaces || confirm(`Open ${matchName(m)}?\n${whereAt(m)}.${replaces}`)) onLoad(m);
+    if (await okToReplace(saved, `${matchName(m)}, ${whereAt(m)}`, 'Open file')) onLoad(m);
   };
 
   return (
     <div className="screen main-menu">
+      <button className="menu-settings" onClick={() => setSettingsOpen(true)}>
+        <GIcon name="sliders" /> Settings
+      </button>
+
       <header className="menu-title">
-        <span className="kicker">Tournament draft</span>
-        <h1>Spiral Abyss Draft</h1>
+        <span className="kicker">{PRESENTATION.app.kicker}</span>
+        <h1>{PRESENTATION.app.name}</h1>
         <div className="g-rule" />
       </header>
 
       <nav className="menu-actions">
-        {saved && (
-          <button className="primary big" onClick={onContinue}>
-            <span>
-              Continue<small>{matchName(saved)} · {whereAt(saved)}</small>
-            </span>
-          </button>
-        )}
-        <button className={saved ? 'big' : 'primary big'} onClick={onStart}>
-          <span>
-            Start a draft<small>Choose a format, then set up the teams</small>
-          </span>
-        </button>
-        <button className="big" onClick={() => fileInput.current?.click()}>
-          <span>
-            Load a draft…<small>Open a match file saved with Download match</small>
-          </span>
-        </button>
+        {saved && <MenuButton primary icon="play" label="Continue" sub={`${matchName(saved)} · ${whereAt(saved)}`} onClick={onContinue} />}
+        <MenuButton primary={!saved} icon="plus" label="Start a draft" onClick={onStart} />
+        <MenuButton icon="file" label="Load a draft" onClick={() => fileInput.current?.click()} />
         <input
           ref={fileInput}
           type="file"
@@ -93,9 +110,39 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
             if (f) void loadFile(f);
           }}
         />
-        {loadError && <p className="problem">Couldn't load that file: {loadError}</p>}
+        {loadError && (
+          <p className="g-notice error menu-error" role="alert">
+            <GIcon name="alert" />
+            <span>
+              <b>Couldn't open that file.</b> {loadError}
+            </span>
+          </p>
+        )}
       </nav>
+
+      {settingsOpen && <AppSettings onClose={() => setSettingsOpen(false)} />}
     </div>
+  );
+}
+
+/**
+ * A main-menu choice. Each has a disc at the left so the labels line up: the primary choice's disc
+ * is the game's confirm ring (button.primary draws it), the others carry their own icon.
+ */
+function MenuButton(props: { primary?: boolean; icon: IconName; label: string; sub?: string; onClick: () => void }) {
+  const { primary = false, icon, label, sub, onClick } = props;
+  return (
+    <button className={`big menu-btn ${primary ? 'primary' : ''}`} onClick={onClick}>
+      {!primary && (
+        <span className="menu-disc">
+          <GIcon name={icon} />
+        </span>
+      )}
+      <span>
+        {label}
+        {sub && <small>{sub}</small>}
+      </span>
+    </button>
   );
 }
 
@@ -107,9 +154,8 @@ interface FormatProps {
 
 export function FormatSelect({ saved, onPick, onBack }: FormatProps) {
   useMenuBackdrop();
-  const pick = (f: FormatDef) => {
-    if (inProgress(saved) && !confirm(`Start a new ${f.name} draft?\n\nIt replaces the match saved in this browser: ${matchName(saved)}, ${whereAt(saved)}.`)) return;
-    onPick(f);
+  const pick = async (f: FormatDef) => {
+    if (await okToReplace(saved, `A new ${f.name} draft`, 'Start new')) onPick(f);
   };
   return (
     <div className="screen format-select">
@@ -121,25 +167,24 @@ export function FormatSelect({ saved, onPick, onBack }: FormatProps) {
 
       <div className="format-list">
         {FORMATS.map((f) => (
-          <button key={f.id} className="format-card" onClick={() => pick(f)}>
+          <button key={f.id} className="format-card" onClick={() => void pick(f)}>
             {f.art && <img className="format-art" src={f.art} alt="" draggable={false} />}
             <span className="format-body">
               <span className="format-tagline">{f.tagline}</span>
-              <span className="format-name">{f.name}</span>
+              <DisplayText className="format-name" text={f.name} />
               <span className="format-summary">{f.summary}</span>
               <ul className="format-facts">
                 {f.facts(f.ruleset).map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <span className="format-rules">Rules: {f.ruleset.name} · adjustable in Draft Setup</span>
             </span>
           </button>
         ))}
       </div>
 
       <div className="menu-foot">
-        <button className="ghost" onClick={onBack}>
+        <button onClick={onBack}>
           <GIcon name="arrowLeft" /> Main menu
         </button>
       </div>

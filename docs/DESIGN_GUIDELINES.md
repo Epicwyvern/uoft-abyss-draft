@@ -1,0 +1,225 @@
+# Design guidelines
+
+Status: **draft v2** (2026-12-03). Built up screen by screen during the UI/UX review. Rules marked **Open** are not decided yet. Every decision is logged at the end with the review item that produced it.
+
+## 1. Identity
+
+The app looks like a Genshin Impact menu used as a tournament broadcast: dark Abyss navy, cream and gold, the game's two fonts, the game's button and card shapes. It should look like something a person made for this game, not like a template.
+
+- **Borrow the game's vocabulary, not the game's screens.** Shapes, colours and fonts the player already reads as "Genshin": the cream confirm pill with its ring, the cancel pill with its X, the rarity-gradient card with one rounded corner, the four-point star rule. Layouts are our own, built for a draft.
+- **It is a stage first.** The broadcast and the host console are watched on a 16:9 screen, often from a distance. Legibility and clear state ("whose turn, what's locked") beat density.
+- **No generic UI kits.** No Tailwind, component libraries or stock icon sets. Icons are drawn for the app (`components/GIcon.tsx`) or come from the game.
+
+## 2. Words
+
+Text is design. Every line on screen has to earn its place.
+
+- **Say the specific thing.** "Cost cap 6 per chamber, 8 per team", not "Build your team under a cost cap". Numbers and names beat descriptions.
+- **No filler sub-lines.** A button or card doesn't get a second line unless that line tells the user something they can't see (Continue's match name and stage: yes; "Choose a format, then set up the teams": no).
+- **Don't restate what's implied.** A format picker doesn't need to say formats have rules; a tourney doesn't need to say it has two teams.
+- **No generic kickers.** A kicker (the small gold line over a title) names something real (the format, the stage), or there is no kicker.
+- **No ellipsis in labels.** The Genshin font draws `…` as centred dots that read as "loading".
+- **In-progress text gets moving dots, not a typed `…`.** `<Waiting>Waiting for the host</Waiting>` (`components/Waiting.tsx`) adds three dots that pulse in turn (static under reduced motion).
+- **Buttons say what happens.** "Start new", "Open file", "Clear and start new"; never "OK" or "Yes".
+
+## 3. The stage (scaling)
+
+`html { font-size: clamp(9px, min(0.8333vw, 1.4815vh), 48px) }`: 1rem = 16px on a 1920×1080 window and scales with the smaller of width/1920 and height/1080. Every size is in `rem`, so a layout is one fixed 16:9 composition at any resolution.
+
+- **The app always runs at 16:9.** Design at **1920×1080**. The floor is **1280×720**.
+- Size everything in `rem` (or `em` inside a component). No `px` except 1–2px hairlines.
+- **Windows display scaling is covered by the same maths.** At 125% or 150% the browser reports a smaller window, the stage shrinks to fit, and each CSS pixel is drawn with 1.25–1.5 device pixels. The result is the same physical size as 100%, only sharper. Measured: 1080p at 150% and 720p at 100% both give 1rem ≈ 9.4px (with browser chrome).
+- **The real worst case is a 720p screen in a browser window:** 1rem ≈ 9.4px. So:
+  - Nothing anyone must read is smaller than **0.8rem** (about 7.5px at the worst case, 12.8px at 1080p).
+  - Anything a broadcast viewer must read is at least **0.95rem**.
+- Check every screen at 1920×1080 and at 1280×635 (720p minus browser chrome).
+
+## 4. Colour
+
+All colours live as tokens in `:root` (`src/styles.css`). Use the token, never the hex.
+
+| Role | Tokens |
+|---|---|
+| Surfaces, darkest to lightest | `--void`, `--bg`, `--inset`, `--panel` / `--panel-solid`, `--panel-2`, `--panel-3` |
+| Lines | `--line` (default), `--line-2` (stronger), `--line-gold` (featured) |
+| Text | `--text` (body), `--muted` (secondary), `--faint` (disabled, hints), `--on-cream` (text on cream buttons) |
+| Brand accents | `--cream`, `--cream-2`, `--gold`, `--gold-hi`, `--amber`, `--accent` |
+| Status | `--danger`, `--ok` |
+| Teams | `--t1` / `--t1-deep` (blue), `--t2` / `--t2-deep` (red) |
+| Rarity | `--r5`, `--r4`, `--r3`, gradients `--r5bg` … `--r3bg`, glows `--r5glow`, `--r4glow` |
+| Elements | `--Pyro`, `--Hydro`, … `--Omni` |
+
+- **Gold means "featured or interactive", not decoration.** Kickers, the star rule, featured borders, links, icon discs.
+- **Team colours mean a team.** Never use blue or red for anything else.
+- **Errors are never colour alone.** `--danger` is close to Team 2's red, so an error always comes as a notice (§7) with an icon and a label.
+
+**As built (audit):** about 70 raw hex values and about 40 distinct `rgba()` values outside `:root`, mostly tints of `--void`, `--panel` and `--gold` at different alphas, plus hover shades (`#fff8ea`, `#fffaf0`, `#fff3ef`) and a reddish family in the draft (`#ff5a4a`, `#ff6e5f`, `#ff8a7c`, `#ff9a8c`). **Open:** name the repeats (scrims, hover-cream, ban-red) as tokens.
+
+## 5. Typography
+
+Two fonts, both subsets of the game's own (see `docs/ASSET_SOURCES.md`):
+
+- `--font` (Genshin, HYWenHei): everything.
+- `--font-display` (Genshin Drip): display headings only, the uppercase "SP✦RAL" look. Drip has letters only, so digits and punctuation come from the main font. The main font's digits are taller (about 81 units against Drip's 70) and sit about 0.05em below the baseline. Two layers fix that:
+  - a second `@font-face` for 'Genshin Drip' that maps those characters to the main font at `size-adjust: 86.4%` (right height everywhere);
+  - **`<DisplayText text="…" />`** (`components/DisplayText.tsx`), which wraps each non-letter run in `.dd` to lift it onto Drip's baseline. Use it for any display text that can contain digits or punctuation (format names, dialog titles).
+
+**Both fonts have a single weight.** `font-weight` does nothing. Hierarchy comes only from **size, colour, case and letter-spacing**. Never design a state that depends on bold. A `<b>` is a colour change (see the notice label).
+
+Recurring patterns:
+
+| Pattern | As built |
+|---|---|
+| Hero title (main menu) | display, 5.4rem, cream, soft blue glow, one line |
+| Screen title (`.screen-head h1`) | display, 3rem, cream, gold glow |
+| Dialog title (`.g-modal-head h2`) | display, 1.7rem, cream |
+| Kicker | gold, uppercase, 0.75–0.95rem, letter-spacing 0.2–0.4em |
+| Section label (`.sp-head b`, `.g-compare dt`) | gold, uppercase, 0.78–0.8rem, letter-spacing 0.18em |
+| Body | 0.95rem, `--text` |
+| Secondary | 0.85rem, `--muted` |
+| Fine print | 0.8rem minimum (§3) |
+
+**Type scale (decided).** Tokens in `:root`. New and reviewed CSS uses them; the rest of the app moves over screen by screen (the audit found about 60 distinct sizes, many near-duplicates such as `.8 / .82 / .85`).
+
+| Token | Size | Use |
+|---|---|---|
+| `--fs-xs` | 0.8rem | fine print, sub-labels, section labels |
+| `--fs-sm` | 0.85rem | secondary text |
+| `--fs-md` | 0.95rem | body, buttons |
+| `--fs-lg` | 1.2rem | big buttons, section heads |
+| `--fs-xl` | 1.5rem | panel titles |
+| `--fs-2xl` | 2rem | card titles |
+| `--fs-3xl` | 3rem | screen titles |
+| hero / numerals | free | the main-menu title, clocks, winner totals: one-offs on purpose |
+
+## 6. Space, shape, depth, motion
+
+**Spacing (Open).** About 40 distinct `gap` values and no scale. Proposed: 0.25, 0.5, 0.75, 1, 1.5, 2, 3 rem as `--sp-1` … `--sp-7`.
+
+**Layout.** Menu screens (main menu, format picker) centre their content vertically on the spiral's eye. Working screens (setup, draft, verification…) start at the top.
+
+**Radius.**
+
+| Shape | Use |
+|---|---|
+| `999px` pill | every button, chips, segmented controls |
+| `50%` | discs (icon discs, the confirm and cancel marks), avatars |
+| `--radius` (0.375rem) | panels, cards, inputs, dialogs, notices |
+| Card corner (`.4rem .4rem 1.4rem .4rem`) | character and item cards, the game's one-rounded-corner card. Written three slightly different ways today. **Open:** make it a token. |
+
+`--radius-lg` is defined and never used. Seven other one-off radii exist.
+
+**No accent stripes.** No coloured bar down one edge of a panel, card, quote or notice (`border-left`, `inset 0.2rem 0 0` shadows, edge `::after` bars). They don't belong to the game's look. Team ownership is already clear from layout (Team 1 left, Team 2 right) and the team-tinted gradients. All existing ones were removed (team plates, pick slots, Clear Times player cards, the cut-in quote, the bonus-ban summary, notices).
+
+**Depth.**
+
+| Level | Look |
+|---|---|
+| flat | 1px inset `--line` |
+| raised | `--line` + `--shadow` |
+| featured | `--line-gold` + `--shadow` |
+| dialog | `--panel-solid`, `--line-gold`, a second hairline 0.3rem inside the edge (the game's double frame), over a blurred dark scrim |
+
+**Motion.** `--ease-out` for anything entering. Durations range freely from 0.1s to 0.8s today. **Open:** duration tokens (proposed `--dur-fast` 0.15s for hover and press, `--dur` 0.3s for state changes, `--dur-slow` 0.6s for reveals), and a rule that every animation has a reduced-motion fallback.
+
+## 7. Components
+
+### Buttons (`src/styles.css`, "buttons")
+
+**Every button looks like a button at rest.** A pill shape and a visible edge before hover, never just text.
+
+| Variant | Look | Use |
+|---|---|---|
+| `button.primary` | cream pill, dark disc with a thin amber ring (37–47% of the disc's radius, measured from the in-game Confirm), strong white halo on hover | the game's **confirm**. One per view: the action the view exists for. |
+| `button.cancel` | cream pill, dark disc with a blue X | the game's **cancel**: closes or backs out, never destroys |
+| `button.danger` | cream pill, dark disc with a red X | destructive actions (Reset draft) |
+| default | translucent pill, `--line-2` border | everything else, including back buttons |
+| `button.ghost` | darker pill, `--line` border, muted text | tertiary actions that sit next to more important ones |
+| `button.link` | gold text | inline actions inside a sentence |
+| `button.big` | taller, optional `<small>` sub-line (0.8rem) | menu choices |
+
+- The ring means **confirm**, so it is never decoration. In a list of choices, only the primary choice has the ring. Every other choice has an icon disc of the same size in the same place, so all the labels line up (main menu).
+- Focus: `2px solid --gold-hi` outline, offset 2px, on `:focus-visible`. Never remove it.
+- Disabled: opacity 0.4 (0.45 on primary). **Open:** one value.
+
+### Headers
+
+`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, optional back button at top left (a default button with `arrowLeft`).
+
+### Dialogs (`components/Modal.tsx`)
+
+- **No native `alert` / `confirm` / `prompt`.** They show the site address, can't be styled, and break the look on a captured window. Use `askConfirm({ title, body, confirm })`, which returns a promise of true or false.
+- Layout: display-font title, star rule, body, then **Cancel (left) and Confirm (right)**, as in the game. Escape and a backdrop click cancel. Focus goes to Confirm and returns on close.
+- Titles are short questions ("Replace saved match?"). When a confirm replaces one thing with another, show both with `.g-compare` (Opens / Replaces).
+- `Modal` is also the frame for other panels (Settings).
+
+### Notices (`.g-notice`)
+
+A message the user has to read is the game's toast: a dark band that fades out at both ends, centred text, an icon and a coloured label: `<b>Couldn't open that file.</b> This isn't a match file.` `.g-notice.error` uses `--danger`. No box, no border, no stripe.
+
+- **A notice never moves the layout.** It sits in reserved space or is positioned over empty space (the main menu's hangs below the buttons with `position: absolute`).
+- **Open:** the draft's inline confirm (`.problem` text in the bottom bar) and other bare `.problem` text get reviewed per screen.
+
+### Toggles
+
+Every checkbox is the game's toggle (CSS on `input[type='checkbox']`, no markup): a dark pill track with a pale knob; on, the track turns cream and the knob dark. Pair it with an On / Off word when the label alone doesn't say which state is which. **Open:** radio groups (Bonus bans: Automatic / Manual) become segmented controls (`.seg`) when their screen is reviewed.
+
+### App settings (`components/AppSettings.tsx`)
+
+Per-device settings and credits in one dialog, opened from the main menu's top-right Settings button: voice lines (shared with the draft's sound menu through `VoiceControls`), interface sounds, and the about block (logo, author, source, version, fan-made notice). The app name, kicker, repo and author are data in `PRESENTATION.app` (`config/presentation.ts`).
+
+### Sounds (`audio/sfx.ts`)
+
+The game's own UI sounds (sources and ids: ASSET_SOURCES.md). Few and quiet, like the game's menus. One listener on the document gives every button its sound from its class, so no component wires sounds by hand:
+- `button.primary` → confirm;
+- a choice that isn't available (`.unavailable`: a banned, taken or over-cost character) → invalid;
+- a checkbox → toggle;
+- anything else → click, Cancel and Close included;
+- tiles in a grid that isn't yours to use (`.grid.readonly`, the other team's turn) → silent;
+- a dialog opening → open;
+- a failed file load → invalid too: the app has one "no" sound.
+
+Two moments get their own sound: Lock in plays the item-equip sound (`data-sfx="lock"`, the draft's big moment), and the running team's time bank dropping to 10 s plays the clock (`PRESENTATION.sfx.clockWarnSeconds`).
+
+`data-sfx="none"` silences an element and `data-sfx="<event>"` overrides the guess. Volume and on/off are per device (Settings). 100 on a slider is `maxGain` in `PRESENTATION.sfx` / `.voice`, not full scale. No hover sounds: they were tried and dropped as too much for a screen people browse for minutes.
+
+### Favicon
+
+`public/favicon.png`: the game's Spiral Abyss map icon (64×64, from the Genshin wiki's `UI Spiral Abyss.png`; Enka, Yatta and the texture repo don't have it). Bundled, not hotlinked: it's app chrome, not game data.
+
+---
+
+## Review log
+
+Verdicts: **changed**, **kept**, or **open**.
+
+### Main menu and format picker (screens/MainMenu.tsx, menu.css)
+
+| # | Finding | Verdict |
+|---|---|---|
+| MM-1 | Menu labels started at two different x positions (ring on the primary only). | **changed:** every choice has a 2.4rem disc; the primary's is the ring, the others carry an icon (play, plus, file). |
+| MM-2 | Primary hover was nearly invisible. | **changed:** strong white halo plus warm glow (also on cancel and danger). |
+| MM-3 | "TOURNAMENT DRAFT" kicker says nothing. | **changed:** kicker "Genshin Impact", title stays "Spiral Abyss Draft" (both in `PRESENTATION.app`). |
+| MM-4 | Load error: small red text on the busy background, and it pushed the layout up. | **changed:** `.g-notice.error` as a toast band, absolutely positioned under the buttons. The first version (a panel with a red left edge) was rejected, which led to the no-stripes rule (§6). |
+| MM-5 | Native `confirm()` in 3 places. | **changed:** `askConfirm` dialog (main menu, format picker, winner screen). The user had never seen the native ones; the in-app dialog stays. |
+| MM-6 | Format picker pinned to the top; card too tall; filler copy. | **changed:** centred like the main menu, thinner card, "Rules: … adjustable in Draft Setup" removed, facts cut to cost caps and reset penalty, summary shortened. |
+| MM-7 | Fixed 16:9 stage on other aspect ratios. | **decided:** 16:9 only, 720p floor; display scaling is covered (§3). Text-size floors added. |
+| MM-8 | Format card has no explicit "start" affordance. | **kept:** a single selectable card is clear enough. |
+| MM-9 | `…` renders as centred dots. | **changed:** dropped from "Load a draft"; in-progress text uses `<Waiting>` (8 places). |
+| MM-10 | "7.2" in Drip headings fell back to a larger main-font digit, sitting low. Format card too wordy. | **changed:** digits at 86.4% and lifted 0.052em (`DisplayText`); format name 1.7rem; summary at `--fs-sm` (final wording in MM-13); reset fact "Resets past a player's third add +10 s to the total" (from the ruleset). |
+| MM-11 | No settings, version or credits. | **changed:** Settings dialog (voice, sounds, about); favicon is the Abyss map icon. |
+| MM-12 | "Main menu" back buttons were invisible until hover (`button.ghost`). | **changed:** back buttons are default buttons; `ghost` now has a visible resting pill. |
+| MM-13 | Format card reused the Abyss art behind every screen; summary could say more. | **changed:** art is the top of the tournament's announcement poster, title and dates included (`src/assets/formats/abyss72-poster.webp`), in a 19rem column; text spaced out (gap 0.7rem, bullets 0.45rem apart). Chosen over a full-width banner layout and a figure-only crop: the user reuses the announcement art on purpose, even though its type and small details don't follow this guideline; summary "Snake draft with a points system to determine extra and joker bans alongside the usual cost system. Teams of 2 for each chamber compete to clear Floor 12 the fastest." |
+| MM-14 | The confirm ring was too thick and too far out compared with the game's. | **changed:** ring at 37–47% of the disc radius (`closest-side` gradient). |
+
+## Decisions
+
+- 2026-12-03: The app runs at 16:9 only; 1280×720 is the smallest target (MM-7).
+- 2026-12-03: Kicker "Genshin Impact" over the title "Spiral Abyss Draft" (MM-3).
+- 2026-12-03: No accent stripes anywhere (MM-4).
+- 2026-12-03: Type scale adopted (`--fs-*`). Checkboxes are game toggles. In-progress text uses animated dots.
+- 2026-12-03: Interface sounds are the game's own, bundled (not hotlinkable). Lock in has its own sound; the clock warns at 10 s. No hover sound.
+- 2026-12-03: Cut-ins are always full: the per-device Full / Compact / Off setting was removed.
+- 2026-12-03: No native browser dialogs (MM-5).
+- 2026-12-03: The confirm ring means confirm and appears once per view (MM-1).
+- 2026-12-03: Copy rules in §2 apply to every screen (MM-3, MM-6).

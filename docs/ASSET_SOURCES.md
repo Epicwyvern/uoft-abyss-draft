@@ -80,7 +80,7 @@ The internal name often **differs from the display name** (26 of our 122 non-Tra
 
 ## Fonts (2026-12-03)
 
-The fonts are the only assets bundled in the repo besides the Traveler banner. They are subsets the user supplied from the game's two fonts:
+The fonts are the only assets bundled in the repo besides the Traveler banner the author logo (`src/assets/epicwyvern-logo.webp`, a 192px copy of `Design Reference/Epicwyvern Logo.png`, shown in Settings), and the favicon (`public/favicon.png`, the game's Spiral Abyss map icon, 64×64, from the Genshin wiki file `UI Spiral Abyss.png`; Enka, Yatta and gsgametextures don't have it). They are subsets the user supplied from the game's two fonts:
 
 | File | Source | Contents |
 |---|---|---|
@@ -150,15 +150,41 @@ The images are about 100 KB each. `nameCard` in `data/characters.json` is filled
 
 ## Spiral Abyss background (2026-12-03)
 
-Every screen sits on the **Abyssal Moon Spire** background, the one behind floors 9–12 in game: `UI_Tower_Bg3`, 1024×576. It turns slowly back and forth around its eye, at full strength on the menus and dimmed behind the match. The format picker shows the Spire's domain picture, `UI_DungeonPic_Tower_2` (512×256).
+Every screen sits on the **Abyssal Moon Spire** background, the one behind floors 9–12 in game: `UI_Tower_Bg3`, 1024×576. It turns slowly back and forth around its eye, at full strength on the menus and dimmed behind the match. The format picker's art for the 7.2 tourney is the top of the tournament's announcement poster (title, dates, side portraits), bundled as `src/assets/formats/abyss72-poster.webp` (769×595). The user made the poster for the Discord and web announcement and reuses it here.
 
-Enka and Yatta don't mirror any `UI_Tower*` or `UI_DungeonPic_*` texture (all 97 Tower names checked, all 404). Both come from an extracted-texture repository, [PandaLeei/gsgametextures](https://github.com/PandaLeei/gsgametextures) (`Texture2D/UI/…`), hotlinked through jsDelivr and pinned to a commit:
+Enka and Yatta don't mirror any `UI_Tower*` or `UI_DungeonPic_*` texture (all 97 Tower names checked, all 404). It comes from an extracted-texture repository, [PandaLeei/gsgametextures](https://github.com/PandaLeei/gsgametextures) (`Texture2D/UI/…`), hotlinked through jsDelivr and pinned to a commit:
 
 ```
 https://cdn.jsdelivr.net/gh/PandaLeei/gsgametextures@c908d67b…/Texture2D/UI/Tower/Bg3/UI_Tower_Bg3.png
 ```
 
-Pinning makes the file immutable, so jsDelivr serves it with a one-year cache. The URLs are `ABYSS_SPIRE_BG_URL` and `ABYSS_SPIRE_PIC_URL` in `src/assets.ts`. Nothing is stored in this repository. The same repo has `UI_Tower_Bg2` (the Abyss Corridor, floors 1–8) and the `UI_TowerPic_<n>` floor pictures if a format ever wants them.
+Pinning makes the file immutable, so jsDelivr serves it with a one-year cache. The URL is `ABYSS_SPIRE_BG_URL` in `src/assets.ts`. Nothing is stored in this repository. The same repo has `UI_Tower_Bg2` (the Abyss Corridor, floors 1–8) and the `UI_TowerPic_<n>` floor pictures if a format ever wants them.
+
+## Interface sounds (2026-12-03)
+
+The game's own UI sounds, extracted from a local install and **bundled** in `src/assets/sfx/<event>.ogg` (7 files, about 95 KB). This is the one exception to "game assets are hotlinked": no site hosts HoYoverse's UI sounds (Enka, Yatta, the texture repo and the wiki carry voice-overs only). The user chose this over the CC0 and synthesized trial packs, and accepted the risk of bundling game audio.
+
+**How they were found.** The sounds live in Wwise packages (`GenshinImpact_Data/StreamingAssets/AudioAssets/*.pck`): about 85,000 sounds in 43,500 banks, numbered, never named.
+- **Wwise ids are FNV-1 hashes of lowercase names.** The start-up bank's id is the hash of `minimum`, which confirmed the scheme.
+- **Guessing names.** Guessed UI event names (`Play_UI_Button_Click`, `Play_UI_Button_General_Confirm`, `Play_UI_Button_Menu_Open`, …) were checked against the 59,625 event hashes in the banks' HIRC tables.
+- **Following the graph.** Each hit was followed event → play action → container → sound file. Every sound reachable from the 16 UI banks those events live in (381, including all 25 in `Minimum.pck`) was decoded with vgmstream for listening. The user picked by ear.
+
+| Event | Sound id | Game event | Plays on |
+|---|---|---|---|
+| click | 11640759 | `Play_UI_Button_Bag_Switch` | any ordinary button |
+| confirm | 281711533 | unnamed, start-up bank | the ring button (`button.primary`) |
+| lock | 149984322 | `Play_UI_Button_Item_Equip` | Lock in |
+| invalid | 1007092043 | unnamed, UI bank | the one "no": clicking a choice that isn't available (a banned, taken or over-cost character), a file that won't open |
+| open | 277422939 | `Play_UI_Menu_Focus` | a dialog opening |
+| toggle | 842327441 | unnamed, start-up bank | toggles |
+| clock | 555340891 | `Play_UI_Menu_Clock` | the running team's time bank dropping to 10 s |
+
+**After a game patch.** `scripts/build-sfx.py` rebuilds the files from an install: it finds the ids in the packages, decodes them with vgmstream, trims silence and sets each to its level (peaks from -3 dBFS for lock to -9 for click). Change the id or level there. Sound ids can move or change in a patch; if one is missing, the script stops.
+
+**Test lines.** Settings' "Test a line" plays Pierro's two lines from the Archon Quest "Black Feathers Scattered at Parting" in turn, in the chosen voice language: "Ronova!!!" and "Eye of the Fatui... Awaken!". They're bundled in `src/assets/voice/` (about 420 KB in all) because the wiki answers 404 to any request carrying another site's Referer.
+- **English:** the wiki's `Vo dialog zdaq020 pierro 02.ogg` and `Vo zdaq020 29160101 skill02.ogg`, untouched. They're clean voice-over at about -15.8 LUFS.
+- **JP, CN, KR:** cut from a four-language comparison video (youtube.com/watch?v=r6U9LAjEYM4), using the user's timestamps trimmed to the voice. They have 40 ms / 150 ms fades and plain gain to -16 LUFS. The game's music is under them.
+- **Level:** the cut-in lines from Yatta measure -15.6 to -20.4 LUFS (median about -16.5), so all eight clips sit at the same loudness as a pick line.
 
 ## Sources
 - Enka API docs: https://github.com/EnkaNetwork/API-docs (store data under `store/gi/`)

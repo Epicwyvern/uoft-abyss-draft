@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { Waiting } from './components/Waiting';
 import { newMatch, newSettings, type Action, type Match } from './engine/match';
 import type { FormatDef } from './formats';
 import { FORMAT_SCREENS } from './formats/screens';
@@ -22,6 +23,7 @@ import {
 import { FormatSelect, MainMenu } from './screens/MainMenu';
 import { teamLabel } from './screens/SettingsScreen';
 import { GIcon } from './components/GIcon';
+import { PRESENTATION } from './config/presentation';
 
 /**
  * The link decides the role (docs/MULTIPLAYER.md §3):
@@ -126,7 +128,7 @@ function ConsoleApp({ route }: { route: Route }) {
   }, [route.room, route.key]);
 
   if (error) return <Notice title="Can't open the console" text={error} leave="Back to the offline app" />;
-  if (!host) return <Notice title="Connecting…" text="Opening the online room." />;
+  if (!host) return <Notice title="Connecting" waiting text="Opening the online room." />;
   return <ConsoleView host={host} />;
 }
 
@@ -193,7 +195,7 @@ function ClientApp({ route }: { route: Route }) {
       c?.close();
     };
   }, [route]);
-  if (!client) return <Notice title="Connecting…" text="Joining the match." />;
+  if (!client) return <Notice title="Connecting" waiting text="Joining the match." />;
   return <ClientView client={client} />;
 }
 
@@ -223,7 +225,7 @@ function ClientView({ client }: { client: RoomClient }) {
   );
 
   useEffect(() => {
-    if (view) document.title = `${team ? teamLabel(view.match.settings, team) : 'Broadcast'} · Abyss Draft`;
+    if (view) document.title = `${team ? teamLabel(view.match.settings, team) : 'Broadcast'} · ${PRESENTATION.app.name}`;
   }, [view, team]);
 
   if (snap.status === 'error') return <Notice title="Can't connect" text={snap.error ?? 'Unknown error'} />;
@@ -234,7 +236,7 @@ function ClientView({ client }: { client: RoomClient }) {
         text="The match may have ended, or the host replaced this link. Ask the host for the current one."
       />
     );
-  if (!view || !ctx) return <Notice title="Connecting…" text="Joining the match." />;
+  if (!view || !ctx) return <Notice title="Connecting" waiting text="Joining the match." />;
 
   return (
     <RoomContext.Provider value={ctx}>
@@ -249,11 +251,11 @@ function ClientView({ client }: { client: RoomClient }) {
   );
 }
 
-function Notice({ title, text, leave }: { title: string; text: string; leave?: string }) {
+function Notice({ title, text, leave, waiting = false }: { title: string; text: string; leave?: string; waiting?: boolean }) {
   return (
     <div className="screen notice">
       <header className="screen-head">
-        <h1>{title}</h1>
+        <h1>{waiting ? <Waiting>{title}</Waiting> : title}</h1>
         <div className="g-rule" />
       </header>
       <p>{text}</p>

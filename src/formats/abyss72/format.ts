@@ -1,6 +1,10 @@
-import { ABYSS_SPIRE_PIC_URL } from '../../assets';
+// The top of the tournament's announcement poster (UofT Gacha Club, Nov 27 – Dec 13): title, dates, side portraits.
+import poster from '../../assets/formats/abyss72-poster.webp';
 import { defaultRuleset, type Ruleset } from '../../config/ruleset';
 import type { FormatDef } from '../types';
+
+const ORDINALS = ['zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+const ordinal = (n: number) => ORDINALS[n] ?? `${n}th`;
 
 /** 7.2 Spiral Abyss Tourney: draft, verify two cost-capped chambers, race Floor 12. */
 export const abyss72: FormatDef = {
@@ -8,8 +12,8 @@ export const abyss72: FormatDef = {
   name: '7.2 Spiral Abyss Tourney',
   tagline: 'Draft · Team Verification · Clear Times',
   summary:
-    'Two teams ban and pick from one shared pool, build their chambers under a cost cap, then race the Spiral Abyss. The fastest total clear time wins.',
-  art: ABYSS_SPIRE_PIC_URL,
+    'Snake draft with a points system to determine extra and joker bans alongside the usual cost system. Teams of 2 for each chamber compete to clear Floor 12 the fastest.',
+  art: poster,
   ruleset: defaultRuleset,
   stages: ['settings', 'coinflip', 'prep', 'draft', 'verification', 'clearTimes', 'result'],
   stageNames: {
@@ -21,14 +25,8 @@ export const abyss72: FormatDef = {
     clearTimes: 'Clear Times',
     result: 'the winner screen',
   },
-  facts: (r: Ruleset) => {
-    const per = (kind: 'ban' | 'pick') => r.draftOrder.filter((s) => s.kind === kind && s.team === 'T1').length;
-    const v = r.verification;
-    return [
-      `${r.playersPerTeam} players per team`,
-      `${per('pick')} picks and ${per('ban')} bans each, plus bonus bans from points`,
-      `${v.chambers} chambers of ${v.charactersPerChamber}, cost cap ${v.costCapPerChamber} per chamber and ${v.costCapPerTeam} per team`,
-      `Floor ${r.clearTimes.floor} clear times, ${r.clearTimes.resetPenaltySeconds} s per extra reset`,
-    ];
-  },
+  facts: (r: Ruleset) => [
+    `Cost cap ${r.verification.costCapPerChamber} per chamber, ${r.verification.costCapPerTeam} per team`,
+    `Resets past a player's ${ordinal(r.clearTimes.freeResetsPerPlayer)} add +${r.clearTimes.resetPenaltySeconds} s to the total`,
+  ],
 };

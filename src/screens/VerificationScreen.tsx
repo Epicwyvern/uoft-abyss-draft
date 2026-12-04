@@ -8,6 +8,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
+import { Waiting } from '../components/Waiting';
 import { MAX_LEVEL, MIN_LEVEL, type Side, type VerificationRules } from '../config/ruleset';
 import { CHARACTER_BY_ID, ELEMENTS, type Character, type Element } from '../data/characters';
 import { ARTIFACT_BY_ID, WEAPON_BY_ID } from '../data/equipment';
@@ -152,11 +153,11 @@ export function VerificationScreen({ match, dispatch }: Props) {
   };
 
   /** Online status line under a team's lineup. */
-  const status = (side: Side): string | null => {
+  const status = (side: Side): ReactNode => {
     if (!online) return null;
     const t = v.teams[side];
     if (t.confirmed) return 'Confirmed by the host';
-    if (t.submitted) return room.mode === 'team' && side === mySide ? 'Submitted. Waiting for the host to confirm…' : 'Submitted';
+    if (t.submitted) return room.mode === 'team' && side === mySide ? <Waiting>Submitted. Waiting for the host to confirm</Waiting> : 'Submitted';
     if (hidden(side)) return `Hidden until ${teamName(side)} submits`;
     return room.mode === 'team' && side === mySide ? null : 'Not submitted yet';
   };
@@ -346,7 +347,7 @@ interface TeamPanelProps {
   hidden: boolean;
   /** This is the viewing team's own lineup. */
   you: boolean;
-  status: string | null;
+  status: ReactNode;
   footer: ReactNode;
   variant: number | undefined;
   swapSrc: BoardPos | null;
