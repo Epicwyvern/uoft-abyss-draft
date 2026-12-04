@@ -72,6 +72,8 @@ export interface ConfirmOptions {
   /** The confirm button's label. Say what happens ("Replace"), not "OK". */
   confirm: string;
   cancel?: string;
+  /** A wider dialog, for a body with more than a sentence or two (Replace saved match?). */
+  wide?: boolean;
 }
 
 type Pending = ConfirmOptions & { resolve: (ok: boolean) => void };
@@ -107,7 +109,7 @@ export function ConfirmHost() {
     <Modal
       key={p.title}
       title={p.title}
-      className="g-confirm"
+      className={`g-confirm ${p.wide ? 'wide' : ''}`}
       onClose={() => answer(false)}
       actions={
         <>

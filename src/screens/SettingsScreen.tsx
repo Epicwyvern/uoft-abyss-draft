@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Waiting } from '../components/Waiting';
 import { preloadCharacterArt, type PreloadProgress } from '../assets';
-import { GIcon } from '../components/GIcon';
+import { Glyph } from '../components/Glyph';
 import { buildSteps } from '../engine/draft';
 import type { TeamKey } from '../engine/bonus';
 import { formatById } from '../formats';
@@ -63,12 +63,12 @@ export function SettingsScreen({ match, dispatch, onGoOnline, onMenu }: Props) {
 
   return (
     <div className="screen settings">
+      {onMenu && (
+        <button className="round corner" onClick={onMenu} aria-label="Main menu" title="Main menu (the match stays saved; Continue picks it up)">
+          <Glyph name="back" tone="cancel" />
+        </button>
+      )}
       <header className="screen-head">
-        {onMenu && (
-          <button className="head-back" onClick={onMenu} title="The match stays saved; Continue picks it up">
-            <GIcon name="arrowLeft" /> Main menu
-          </button>
-        )}
         <span className="kicker">{formatById(match.format)?.name ?? 'Spiral Abyss Draft'}</span>
         <h1>Draft Setup</h1>
         <div className="g-rule" />

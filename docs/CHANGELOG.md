@@ -8,12 +8,12 @@ Released December 3, 2026.
 
 - **New look (first pass):** the game's own fonts, the Spiral Abyss as the background, and Genshin-style buttons, panels, toggles and dialogs on the draft, Team Verification, Clear Times and online screens. The rules that keep it consistent are in [DESIGN_GUIDELINES.md](DESIGN_GUIDELINES.md).
 - **Main menu:** the app now opens on **Start a draft** and **Load a draft**, with **Continue** above them when a match is in progress (its name and stage). Buttons follow the game's: cream pills whose mark says what they do (yellow goes forward, green helps, blue cancels, red throws away), and round icon buttons for Settings and closing. Draft Setup can go back to it.
-- **Formats:** each match names its format, which sets its screens and starting rules. There is one so far, **7.2 Spiral Abyss Tourney**, and older saves and match files open as it.
+- **Formats:** each match names its format, which sets its screens and starting rules. The picker leads with how many players a side (2 VS 2). There is one so far, **7.2 Spiral Abyss Tourney**, and older saves and match files open as it.
 - **Pick and ban cut-ins:** each lock-in plays a short animation with the character's splash art and their in-game voice line ("Joining Party" for picks, "Fallen" for bans) in English, Japanese, Chinese or Korean. The sound menu on the draft screen sets language, volume and mute for that device.
 - **Draft details:** namecards behind pick cards, Traveler shown as a full figure that flips between the twins per pick, and the Omni element for Traveler, set in Team Verification.
 - **Settings** (the round button at the top right of the main menu): voice lines, interface sounds, version and credits.
 - **Interface sounds:** the game's own UI sounds for buttons, lock-in, choices that aren't available, dialogs and toggles. A clock sound plays when a team's time bank reaches 10 seconds.
-- **In-app dialogs:** confirmations, such as replacing a saved match, are the app's own dialogs instead of the browser's.
+- **In-app dialogs:** confirmations are the app's own dialogs instead of the browser's. Replacing a saved match shows both matches side by side as cards: label, teams, format, and which step each is on.
 - **Levels 1–100:** the level picker in Team Verification covers every level and takes a custom one. Rulesets saved with 0.1.4's level list are upgraded.
 - **Draft recap:** long ban lists wrap onto extra rows.
 

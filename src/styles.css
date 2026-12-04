@@ -223,7 +223,7 @@ button .gi { width: 1.05em; height: 1.05em; flex: none; }
  */
 button.primary {
   background: var(--cream); color: var(--on-cream); border: none;
-  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  padding: 0.35rem 1.4rem 0.35rem 0.35rem; min-height: 2.5rem;
   box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 button.primary::before {
@@ -233,7 +233,7 @@ button.primary::before {
 }
 /* Every action pill: the disc at the left edge, the label centred in the rest (the empty ::after balances it). */
 button.primary, button.cancel, button.danger, button.action { justify-content: space-between; }
-button.primary::after, button.cancel::after, button.danger::after, button.action::after { content: ''; width: 0; }
+button.primary::after, button.cancel::after, button.danger::after, button.action::after { content: ''; width: 0; margin-left: -0.45rem; }
 button.primary:hover:not(:disabled), button.cancel:hover:not(:disabled), button.action:hover:not(:disabled),
 button.danger:hover:not(:disabled), button.round:hover:not(:disabled) {
   background: #fffaf0;
@@ -247,7 +247,7 @@ button.big > span { display: flex; flex-direction: column; align-items: center; 
 /* The game's Destroy: the same pill, a red bin in the disc. The label stays dark ink. */
 button.danger {
   background: var(--cream); color: var(--on-cream); border: none;
-  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  padding: 0.35rem 1.4rem 0.35rem 0.35rem; min-height: 2.5rem;
   box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 button.danger::before {
@@ -262,7 +262,7 @@ button.danger:disabled { opacity: 0.45; }
  */
 button.action {
   background: var(--cream); color: var(--on-cream); border: none;
-  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  padding: 0.35rem 1.4rem 0.35rem 0.35rem; min-height: 2.5rem;
   box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 button.action:disabled { opacity: 0.45; }
@@ -279,7 +279,7 @@ button.big .g-disc { width: 2.4rem; height: 2.4rem; margin-right: 0.8rem; }
 /* The game's cancel: the confirm pill with a blue X in the disc. Closes or backs out, never destroys. */
 button.cancel {
   background: var(--cream); color: var(--on-cream); border: none;
-  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  padding: 0.35rem 1.4rem 0.35rem 0.35rem; min-height: 2.5rem;
   box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 button.cancel::before {
@@ -300,6 +300,8 @@ button.round {
   background: var(--cream); box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 button.round .g-disc { width: 76%; height: 76%; margin: 0; }
+/* A screen's corner tool (Settings, back to the menu): top right, where the game keeps back and close. */
+button.round.corner { position: fixed; top: 1.5rem; right: 1.75rem; z-index: 2; width: 3rem; height: 3rem; }
 button.icon { padding: 0.2rem 0.55rem; font-size: 0.8rem; }
 button.link { background: none; border: none; color: var(--gold); padding: 0; }
 button.link:hover:not(:disabled) { background: none; color: var(--gold-hi); }
@@ -373,7 +375,6 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
 .screen-head .head-meta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; }
 /* Draft Setup's way back to the main menu, at the top left of its header. */
 .screen-head { position: relative; }
-.screen-head .head-back { position: absolute; left: 0; top: 0; }
 
 /* Game-menu panel: slate, a hairline frame drawn just inside the edge. */
 .card {
@@ -537,9 +538,29 @@ button.g-modal-x { position: absolute; top: 0.8rem; right: 0.8rem; width: 2.2rem
 @keyframes fade { from { opacity: 0; } }
 
 /* Two labelled lines, e.g. what a confirm opens and what it replaces. */
-.g-compare { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0; text-align: left; }
-.g-compare dt { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; padding-top: 0.1rem; }
-.g-compare dd { margin: 0; }
+/* Replace saved match?: the saved match, an arrow, and what replaces it, as two cards. */
+.g-confirm.wide { width: min(46rem, 100%); }
+.g-swap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 1rem; text-align: left; }
+.g-swap > .gi { align-self: center; width: 1.5rem; height: 1.5rem; color: var(--gold); }
+.g-match {
+  display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; padding: 1rem 1.2rem;
+  border-radius: var(--radius); background: rgba(9, 11, 23, 0.45); box-shadow: inset 0 0 0 1px var(--line);
+}
+.g-match.in { box-shadow: inset 0 0 0 1px var(--line-gold); }
+.g-match-kicker { color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.15rem; }
+.g-match-label { color: var(--gold-hi); font-size: var(--fs-md); font-weight: 700; overflow-wrap: anywhere; }
+.g-match-teams { color: var(--cream); font-size: var(--fs-lg); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+/*
+ * The two team names, "vs" between. Grid tracks grow evenly up to each name's own width, so a short
+ * name stays whole and a long one takes the rest, cut short (…) only if it still doesn't fit.
+ */
+.g-match-vs {
+  display: grid; grid-template-columns: minmax(0, max-content) auto minmax(0, max-content); justify-content: space-between;
+  align-items: baseline; gap: 0.7rem; margin-bottom: 0.25rem;
+}
+.g-match-vs > .g-match-teams { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-match-x { flex: none; color: var(--gold); font-size: var(--fs-sm); letter-spacing: 0.1em; text-transform: uppercase; }
+.g-match-meta { color: var(--muted); font-size: var(--fs-sm); }
 
 /* A message that needs reading: the game's toast, a dark band that fades out at both ends, text centred. */
 .g-notice {

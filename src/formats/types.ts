@@ -27,6 +27,8 @@ export interface FormatDef {
   stages: readonly Stage[];
   /** How each stage is named in sentences ("saved at the draft"). */
   stageNames: Partial<Record<Stage, string>>;
+  /** Each stage as a step's title ("Step 4 of 7 · Draft"). */
+  stageTitles: Partial<Record<Stage, string>>;
   /** Key facts for the picker, from the rules (so they stay true when the rules change). */
   facts(ruleset: Ruleset): string[];
 }

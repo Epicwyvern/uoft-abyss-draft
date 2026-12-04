@@ -147,7 +147,7 @@ Recurring patterns:
 - A button's mark never changes with the state of the page.
 - **Back out is one colour.** Cancel, close and back are all blue. A dialog with a question ends in Cancel and Confirm pills; a dialog with nothing to decide (Settings) closes from a blue X icon button in its corner.
 - **Glyphs** are flat, filled silhouettes in one colour, about 58% of the disc, with no outline and no inner detail. Use one glyph per meaning: star = new, page = file, party = the match or a team, play = hear it, bin = throw away, sliders = settings, X = close.
-- **Sizes:** discs are 1.8rem (2.4rem on `button.big`). Pills are 2.5rem tall (3.2rem big; 3.6rem on the main menu). Icon buttons are 2.6rem (3rem alone in a screen corner, 2.2rem in a dialog's corner). Dialog footer buttons are at least 9.5rem wide.
+- **Sizes:** discs are 1.8rem (2.4rem on `button.big`). Pills are 2.5rem tall (3.2rem big; 3.6rem on the main menu), padded 1.4rem on the right. Icon buttons are 2.6rem (3rem as a screen's corner tool, `button.round.corner`; 2.2rem in a dialog's corner). Dialog footer buttons are at least 9.5rem wide.
 - `button.big` takes an optional `<small>` sub-line (0.8rem), centred under the label.
 - **Being replaced:** the dark default and `ghost` buttons, and line icons (`GIcon`) on buttons. Each moves to one of the two kinds as its screen is reviewed. `button.link` (gold text) is a link inside a sentence, not a button.
 - Focus: `2px solid --gold-hi` outline, offset 2px, on `:focus-visible`. Never remove it.
@@ -155,7 +155,7 @@ Recurring patterns:
 
 ### Headers
 
-`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, optional back button (being moved to an icon button, see Buttons).
+`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, and a way back when the screen has one: a step in a flow (the format picker) ends with a blue Cancel pill under its content. The corner return arrow (`button.round.corner`) is only on Draft Setup for now, pending its review; never put it where another screen keeps a different corner tool.
 
 ### Dialogs (`components/Modal.tsx`)
 
@@ -230,6 +230,11 @@ Verdicts: **changed**, **kept**, or **open**.
 | MM-20 | The blue X was bigger and heavier than the yellow ring, plain to see side by side in Replace saved match?. The red X's disc was also smaller (1.6rem) than the others. | **changed:** both Xs 40% of the disc (the ring is 47%) with a thinner stroke; every disc in the family is 1.8rem (2.4rem on `big`). |
 | MM-21 | Settings (corner) and Test a line were dark pills, and the guideline split buttons into cream and dark by importance. The game has no dark buttons (Refine, Party Setup, Artifacts, a character's screen and a dialog): they're always cream, and dark is for toggles, pickers and read-outs. Red Destroy uses a bin, not an X; labels are centred; back and close are icon buttons, not blue pills. | **changed:** two kinds, action pill and icon button, with the colour code on action pills only. Settings is an icon button; its dialog closes from a corner X (supersedes MM-19's blue Close); Test a line is a green action pill; `button.danger` has a red bin and a dark label; action-pill labels are centred, the main menu included. Dark default and `ghost` buttons are replaced screen by screen. The game's text-only and icon-and-text pills were left out to keep to two kinds. |
 | MM-22 | Icon buttons were plain cream with a dark glyph, as in the game, so Settings and the dialog's close carried no meaning. Compared: plain cream; a dark disc alone; a cream rim round the dark disc. | **changed:** the cream rim round the action pill's dark disc and coloured mark (picked by the user), so every button follows the colour code: Settings green, close blue. Blue now covers all backing out (cancel, close, back). A deliberate step away from the game's plain icon buttons, for one mark language everywhere. |
+| MM-23 | Replace saved match? ran both matches together as two sentences ("Team A vs Team B, 7.2 Spiral Abyss Tourney, at the winner screen"). | **changed:** a wider dialog (46rem) with two cards, the saved match, an arrow, then what replaces it: match label, teams, format with its 2 VS 2, stage. |
+| MM-24 | The format picker and Draft Setup still had the old dark "Main menu" back button. A blue return arrow in the top-right corner was tried on the format picker and dropped: it sat exactly where Settings is on the main menu, so the change of screen didn't show. | **changed:** the format picker, a step you can back out of, ends with a blue **Cancel** pill under its cards. Draft Setup has the corner arrow for now; decided in its review. |
+| MM-25 | The format card never said how many players a side, the first thing to know about a format. A boxed tag in the display font was tried and looked out of place. | **changed:** "2 VS 2" in the stages line's own style, louder: bold, `--fs-lg`, `--gold-hi` with a soft glow, then a gold diamond before the stages. From the ruleset's `playersPerTeam`; also on the Replace cards. |
+| MM-26 | The picker's Cancel sat tight under the card, and every action pill ran long on the right (the empty `::after` that centres the label added a gap of its own). | **changed:** Cancel 1rem lower; the `::after` cancels its gap and pills pad 1.4rem on the right (was 1.6rem). |
+| MM-27 | The Replace cards said where a match was as a sentence ("At the winner screen") and ran the teams into the sentence. | **changed:** the step instead ("Step 7 of 7 · Winner", from the format's `stageTitles`), and the two team names in columns with "vs" between, cut short (…) when too long, whole on hover. Players were tried and dropped: stored matches will always have real team names. |
 
 ## Decisions
 

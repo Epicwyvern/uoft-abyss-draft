@@ -25,6 +25,15 @@ export const abyss72: FormatDef = {
     clearTimes: 'Clear Times',
     result: 'the winner screen',
   },
+  stageTitles: {
+    settings: 'Draft Setup',
+    coinflip: 'Coin Flip',
+    prep: 'Prep Time',
+    draft: 'Draft',
+    verification: 'Team Verification',
+    clearTimes: 'Clear Times',
+    result: 'Winner',
+  },
   facts: (r: Ruleset) => [
     `Cost cap ${r.verification.costCapPerChamber} per chamber, ${r.verification.costCapPerTeam} per team`,
     `Resets past a player's ${ordinal(r.clearTimes.freeResetsPerPlayer)} add +${r.clearTimes.resetPenaltySeconds} s to the total`,

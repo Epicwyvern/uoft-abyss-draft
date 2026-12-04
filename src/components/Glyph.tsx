@@ -14,6 +14,8 @@ const GLYPHS = {
   play: 'M7 3.8L20 12 7 20.2Z',
   /** Two sliders: settings. */
   sliders: 'M2.5 6.75H21.5V9.25H2.5ZM2.5 14.75H21.5V17.25H2.5ZM8 4A4 4 0 1 1 8 12 4 4 0 1 1 8 4ZM16 12A4 4 0 1 1 16 20 4 4 0 1 1 16 12Z',
+  /** The game's return arrow: back (blue). */
+  back: 'M9.5 4L3 9.5 9.5 15V11.5H14A3.5 3.5 0 0 1 14 18.5H8V21.5H14A6.5 6.5 0 0 0 14 8.5H9.5Z',
   /** A bold X: back out (blue). button.cancel draws its own X in CSS. */
   close: 'M5.6 3.5L12 9.9 18.4 3.5 20.5 5.6 14.1 12 20.5 18.4 18.4 20.5 12 14.1 5.6 20.5 3.5 18.4 9.9 12 3.5 5.6Z',
   /** A bin: throw away (button.danger draws it in red; the same path is in styles.css). */
