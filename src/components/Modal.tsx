@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { playSfx } from '../audio/sfx';
 import { DisplayText } from './DisplayText';
+import { Glyph } from './Glyph';
 
 /**
  * The game's dialog: a slate panel with a gold hairline frame, a display-font title over the star
@@ -12,12 +13,15 @@ export function Modal({
   title,
   onClose,
   actions,
+  closeX = false,
   className = '',
   children,
 }: {
   title: string;
   onClose: () => void;
   actions?: ReactNode;
+  /** An X icon button in the corner, for a dialog with nothing to decide (Settings). It takes the focus. */
+  closeX?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -43,6 +47,11 @@ export function Modal({
   return createPortal(
     <div className="g-scrim" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={panel} className={`g-modal ${className}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
+        {closeX && (
+          <button className="round g-modal-x" data-autofocus title="Close (Esc)" aria-label="Close" onClick={onClose}>
+            <Glyph name="close" tone="cancel" />
+          </button>
+        )}
         <header className="g-modal-head">
           <DisplayText as="h2" text={title} />
           <div className="g-rule" />

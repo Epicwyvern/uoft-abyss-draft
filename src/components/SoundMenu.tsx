@@ -3,6 +3,7 @@ import { playSfx } from '../audio/sfx';
 import { playVoice, unblockVoice, useVoiceBlocked } from '../audio/voice';
 import { PRESENTATION, setSfxPrefs, setVoicePrefs, useSfxPrefs, useVoicePrefs } from '../config/presentation';
 import { GIcon } from './GIcon';
+import { Glyph } from './Glyph';
 
 /**
  * Voice-line settings for this device: language, volume, mute, and a test line for checking the
@@ -105,8 +106,9 @@ export function VoiceControls() {
         <span>{Math.round(prefs.volume * 100)}</span>
       </label>
       <div className="sp-test-row">
-        <button className="sp-test" data-sfx="none" disabled={off} onClick={test}>
-          <GIcon name="play" /> Test a line
+        <button className="action sp-test" data-sfx="none" disabled={off} onClick={test}>
+          <Glyph name="play" />
+          Test a line
         </button>
         {shout && (
           <span key={shout.key} className={`sp-shout ${shout.leaving ? 'leaving' : ''}`} aria-hidden>

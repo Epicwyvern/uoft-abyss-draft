@@ -13,25 +13,20 @@
 .menu-title .kicker { color: var(--gold); letter-spacing: 0.4em; text-transform: uppercase; font-size: var(--fs-md); margin-bottom: -0.3rem; }
 .menu-title .g-rule { width: min(40rem, 80vw); }
 
-/* Settings: top right, out of the title's way. */
-.menu-settings { position: fixed; top: 1.5rem; right: 1.75rem; z-index: 2; background: rgba(9, 11, 23, 0.55); border-color: var(--line-gold); backdrop-filter: blur(0.3rem); }
+/* Settings: an icon button, top right, out of the title's way. */
+.main-menu button.menu-settings { position: fixed; top: 1.5rem; right: 1.75rem; z-index: 2; width: 3rem; height: 3rem; }
 
 /* The error hangs below the buttons without pushing anything (position: absolute). */
-.menu-actions { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; width: min(36rem, 90vw); animation: menu-rise 0.5s ease-out both; }
+.menu-actions { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; width: min(40rem, 90vw); animation: menu-rise 0.5s ease-out both; }
 .menu-error { position: absolute; top: calc(100% + 1rem); left: -4rem; right: -4rem; animation: menu-rise 0.25s var(--ease-out) both; }
 
-/* Every choice: same height, a 2.4rem disc at the left, label after it. */
-.menu-actions button.menu-btn { justify-content: flex-start; min-height: 3.6rem; width: 100%; font-size: 1.2rem; padding: 0.35rem 2.4rem 0.35rem 0.6rem; }
+/* Every choice: same height, a 2.4rem disc at the left (the ring, or a glyph), label centred in the rest. */
+.menu-actions button.menu-btn { min-height: 3.6rem; width: 100%; font-size: 1.2rem; padding: 0.35rem 2.4rem 0.35rem 0.6rem; }
 .menu-actions button.menu-btn.primary::before { width: 2.4rem; height: 2.4rem; margin-right: 0.8rem; }
-.menu-actions button.menu-btn:not(.primary) { background: rgba(16, 19, 42, 0.72); border-color: var(--line-gold); backdrop-filter: blur(0.3rem); }
-.menu-actions button.menu-btn:not(.primary):hover { background: rgba(38, 45, 64, 0.92); border-color: var(--gold-hi); box-shadow: 0 0 1.2rem rgba(244, 223, 168, 0.18); }
-.menu-btn > .menu-disc {
-  width: 2.4rem; height: 2.4rem; flex: none; margin-right: 0.8rem; border-radius: 50%; display: flex; flex-direction: row; align-items: center; justify-content: center;
-  background: rgba(9, 11, 23, 0.75); box-shadow: inset 0 0 0 1px var(--line-gold); color: var(--gold);
-  transition: color 0.15s, box-shadow 0.15s;
-}
-.menu-disc .gi { width: 1.1rem; height: 1.1rem; }
-.menu-btn:hover .menu-disc { color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold-hi); }
+/* Continue's sub-line stays on one line: the match name gives way (…) only if it has to; the format and step always show. */
+.menu-btn small.menu-sub { display: flex; justify-content: center; max-width: 100%; white-space: nowrap; }
+.menu-sub-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.menu-sub-where { flex: none; }
 @keyframes menu-rise { from { opacity: 0; transform: translateY(0.8rem); } }
 
 /* Format picker: one card per format, art on the left. */

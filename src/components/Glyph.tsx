@@ -1,0 +1,43 @@
+/**
+ * The game's button glyphs: flat, filled pictograms, one colour, no outlines and no inner detail,
+ * like the green figure on Party Setup's Quick Setup. They sit in the dark disc (<Glyph>), coloured
+ * by what the button does, in action pills and icon buttons alike. docs/DESIGN_GUIDELINES.md, Buttons.
+ */
+const GLYPHS = {
+  /** A four-point star: start something new (Start a draft). */
+  spark: 'M12 1.8Q13.7 10.3 22.2 12 13.7 13.7 12 22.2 10.3 13.7 1.8 12 10.3 10.3 12 1.8Z',
+  /** A page with its corner folded over: a file (Load a draft). */
+  page: 'M6.5 2.5H13V7.5A1.5 1.5 0 0014.5 9H19.5V20A1.5 1.5 0 0118 21.5H6.5A1.5 1.5 0 015 20V4A1.5 1.5 0 016.5 2.5ZM15 2.9L19.1 7H15Z',
+  /** The game's party figure (Quick Setup): the match or a team. */
+  party: 'M12 2.2A3.3 3.3 0 1112 8.8 3.3 3.3 0 0112 2.2ZM5.2 10.4H18.8L12 21.8Z',
+  /** Play: hear or watch something (Test a line). */
+  play: 'M7 3.8L20 12 7 20.2Z',
+  /** Two sliders: settings. */
+  sliders: 'M2.5 6.75H21.5V9.25H2.5ZM2.5 14.75H21.5V17.25H2.5ZM8 4A4 4 0 1 1 8 12 4 4 0 1 1 8 4ZM16 12A4 4 0 1 1 16 20 4 4 0 1 1 16 12Z',
+  /** A bold X: back out (blue). button.cancel draws its own X in CSS. */
+  close: 'M5.6 3.5L12 9.9 18.4 3.5 20.5 5.6 14.1 12 20.5 18.4 18.4 20.5 12 14.1 5.6 20.5 3.5 18.4 9.9 12 3.5 5.6Z',
+  /** A bin: throw away (button.danger draws it in red; the same path is in styles.css). */
+  trash: 'M9 2.5H15V4.5H20V7H4V4.5H9ZM5.5 8.5H18.5L17.3 20.2A1.5 1.5 0 0 1 15.8 21.5H8.2A1.5 1.5 0 0 1 6.7 20.2Z',
+};
+export type GlyphName = keyof typeof GLYPHS;
+
+/** What the button does, which sets the glyph's colour: forward yellow, help green, back out blue, destroy red. */
+export type GlyphTone = 'forward' | 'help' | 'cancel' | 'destroy';
+
+/** The glyph alone, in the current colour. */
+export function GlyphIcon({ name }: { name: GlyphName }) {
+  return (
+    <svg className="g-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d={GLYPHS[name]} />
+    </svg>
+  );
+}
+
+/** The dark disc and its coloured glyph: first inside a `button.action`, or the whole of a `button.round`. */
+export function Glyph({ name, tone = 'help' }: { name: GlyphName; tone?: GlyphTone }) {
+  return (
+    <i className={`g-disc ${tone}`} aria-hidden>
+      <GlyphIcon name={name} />
+    </i>
+  );
+}

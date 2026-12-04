@@ -356,7 +356,7 @@
 .sp-vol .gi { width: 1.1rem; height: 1.1rem; flex: none; }
 .sp-vol span { width: 2rem; text-align: right; font-variant-numeric: tabular-nums; }
 .sp-test-row { display: flex; align-items: center; gap: 1rem; min-height: 2.4rem; }
-.sp-test { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; }
+
 /* The test line's caption (Pierro, yelling): pops in, shakes while he does, fades when he stops. */
 .sp-shout {
   font-family: var(--font-display); font-size: var(--fs-xl); letter-spacing: 0.06em; color: var(--gold-hi);
@@ -374,7 +374,7 @@
 @keyframes sp-shout-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sp-shout { animation: none; } .sp-shout.leaving { animation: sp-shout-out 0.3s ease-in forwards; } }
 
-.sp-test .gi { width: 0.9rem; height: 0.9rem; }
+
 
 /* Broadcast: a corner button, out of the picture until hovered (or needed). */
 .sound-menu.floating { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; opacity: 0; transition: opacity 0.2s; }

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { playSfx } from '../audio/sfx';
 import { AppSettings } from '../components/AppSettings';
-import { GIcon, type IconName } from '../components/GIcon';
+import { GIcon } from '../components/GIcon';
+import { Glyph, type GlyphName, type GlyphTone } from '../components/Glyph';
 import { DisplayText } from '../components/DisplayText';
 import { askConfirm } from '../components/Modal';
 import { PRESENTATION } from '../config/presentation';
@@ -85,8 +86,8 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
 
   return (
     <div className="screen main-menu">
-      <button className="menu-settings" onClick={() => setSettingsOpen(true)}>
-        <GIcon name="sliders" /> Settings
+      <button className="round menu-settings" title="Settings" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
+        <Glyph name="sliders" />
       </button>
 
       <header className="menu-title">
@@ -96,9 +97,9 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
       </header>
 
       <nav className="menu-actions">
-        {saved && <MenuButton primary icon="play" label="Continue" sub={`${matchName(saved)} · ${whereAt(saved)}`} onClick={onContinue} />}
-        <MenuButton primary={!saved} icon="plus" label="Start a draft" onClick={onStart} />
-        <MenuButton icon="file" label="Load a draft" onClick={() => fileInput.current?.click()} />
+        {inProgress(saved) && <MenuButton mark="ring" label="Continue" sub={[matchName(saved), whereAt(saved)]} onClick={onContinue} />}
+        <MenuButton mark={{ glyph: 'spark', tone: 'forward' }} label="Start a draft" onClick={onStart} />
+        <MenuButton mark={{ glyph: 'page' }} label="Load a draft" onClick={() => fileInput.current?.click()} />
         <input
           ref={fileInput}
           type="file"
@@ -126,21 +127,28 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
 }
 
 /**
- * A main-menu choice. Each has a disc at the left so the labels line up: the primary choice's disc
- * is the game's confirm ring (button.primary draws it), the others carry their own icon.
+ * A main-menu choice. Each has a disc at the left so the labels line up: the confirm ring
+ * (button.primary draws it) for Continue, a glyph for the rest. A forward glyph confirms like the ring.
+ * `sub` is [match name, where it's at]: only the name is cut short when the line is too long.
  */
-function MenuButton(props: { primary?: boolean; icon: IconName; label: string; sub?: string; onClick: () => void }) {
-  const { primary = false, icon, label, sub, onClick } = props;
+function MenuButton(props: { mark: 'ring' | { glyph: GlyphName; tone?: GlyphTone }; label: string; sub?: [string, string]; onClick: () => void }) {
+  const { mark, label, sub, onClick } = props;
+  const ring = mark === 'ring';
   return (
-    <button className={`big menu-btn ${primary ? 'primary' : ''}`} onClick={onClick}>
-      {!primary && (
-        <span className="menu-disc">
-          <GIcon name={icon} />
-        </span>
-      )}
+    <button
+      className={`big menu-btn ${ring ? 'primary' : 'action'}`}
+      data-sfx={!ring && mark.tone === 'forward' ? 'confirm' : undefined}
+      onClick={onClick}
+    >
+      {!ring && <Glyph name={mark.glyph} tone={mark.tone} />}
       <span>
         {label}
-        {sub && <small>{sub}</small>}
+        {sub && (
+          <small className="menu-sub" title={`${sub[0]} · ${sub[1]}`}>
+            <span className="menu-sub-name">{sub[0]}</span>
+            <span className="menu-sub-where">&nbsp;· {sub[1]}</span>
+          </small>
+        )}
       </span>
     </button>
   );

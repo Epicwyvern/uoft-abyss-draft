@@ -13,11 +13,7 @@ export function AppSettings({ onClose }: { onClose: () => void }) {
       title="Settings"
       className="app-settings"
       onClose={onClose}
-      actions={
-        <button className="cancel" data-autofocus onClick={onClose}>
-          Close
-        </button>
-      }
+      closeX
     >
       <section className="as-section">
         <VoiceControls />

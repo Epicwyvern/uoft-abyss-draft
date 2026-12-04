@@ -124,27 +124,38 @@ Recurring patterns:
 
 ## 7. Components
 
-### Buttons (`src/styles.css`, "buttons")
+### Buttons (`src/styles.css`, "buttons"; glyphs in `components/Glyph.tsx`)
 
-**Every button looks like a button at rest.** A pill shape and a visible edge before hover, never just text.
+**Buttons are always cream; dark is for controls.** Toggles, segmented pickers, sliders, inputs and read-outs sit on dark surfaces. A button never does. There are two kinds:
 
-| Variant | Look | Use |
-|---|---|---|
-| `button.primary` | cream pill, dark disc with a thin amber ring (37–47% of the disc's radius, measured from the in-game Confirm), strong white halo on hover | the game's **confirm**. One per view: the action the view exists for. |
-| `button.cancel` | cream pill, dark disc with a blue X | the game's **cancel**: closes or backs out, never destroys |
-| `button.danger` | cream pill, dark disc with a red X | destructive actions (Reset draft) |
-| default | translucent pill, `--line-2` border | everything else, including back buttons |
-| `button.ghost` | darker pill, `--line` border, muted text | tertiary actions that sit next to more important ones |
-| `button.link` | gold text | inline actions inside a sentence |
-| `button.big` | taller, optional `<small>` sub-line (0.8rem) | menu choices |
+| Kind | Look | Use | In the game |
+|---|---|---|---|
+| **Action pill** (`button.primary`, `.cancel`, `.danger`, `.action`) | cream pill, a dark disc (`#2f3036`) at the left edge holding a coloured mark, the label in dark ink centred in the rest | anything that does something: a screen's actions, a dialog's answers, menu choices | Confirm, Cancel, Refine, Destroy, Description, Quick Setup |
+| **Icon button** (`button.round`) | a cream rim round the same dark disc and coloured mark (`<Glyph>`, the disc 76% of the button), no label; `title` and `aria-label` say what it does | getting around and corner tools: back, close, Settings | the back arrow, the close X, the character list (the game's are plain cream with a dark glyph; ours carry the colour code, our own decision, MM-22) |
 
-- The ring means **confirm**, so it is never decoration. In a list of choices, only the primary choice has the ring. Every other choice has an icon disc of the same size in the same place, so all the labels line up (main menu).
+**The colour code.** The mark's colour says what pressing a button does, pill or icon button:
+
+| Colour | Means | Mark | Class | Examples |
+|---|---|---|---|---|
+| Yellow (`--amber`) | **forward**: accept, advance, start | the ring (Confirm, the game's own) or a yellow glyph | `.primary`, or `.action` + `<Glyph tone="forward">` | Continue, Start the match, Lock in; Start a draft (star) |
+| Green (`--action`) | **help**: a useful option that commits nothing | a green glyph | `.action` or `.round` + `<Glyph>` | Load a draft, Test a line, Settings |
+| Blue (`#6fb6ec`) | **back out**: cancel, close, go back; nothing changes | the X (only blue is ever an X), or a back arrow | `.cancel`, or `.round` + `<Glyph tone="cancel">` | Cancel in a dialog, a dialog's close, back to the menu |
+| Red (`#ff7a6b`) | **destroy**: throw something away | a glyph for what's lost (the bin) | `.danger`, or `<Glyph tone="destroy">` | Reset draft, New match |
+
+- Any yellow mark means going forward. The ring is the game's Confirm. A yellow glyph is a forward option that isn't a confirmation, such as starting something new. Yellow glyphs play the confirm sound.
+- The ring is never decoration. A list of choices has at most one ring, and may have none (main menu with no match in progress).
+- A button's mark never changes with the state of the page.
+- **Back out is one colour.** Cancel, close and back are all blue. A dialog with a question ends in Cancel and Confirm pills; a dialog with nothing to decide (Settings) closes from a blue X icon button in its corner.
+- **Glyphs** are flat, filled silhouettes in one colour, about 58% of the disc, with no outline and no inner detail. Use one glyph per meaning: star = new, page = file, party = the match or a team, play = hear it, bin = throw away, sliders = settings, X = close.
+- **Sizes:** discs are 1.8rem (2.4rem on `button.big`). Pills are 2.5rem tall (3.2rem big; 3.6rem on the main menu). Icon buttons are 2.6rem (3rem alone in a screen corner, 2.2rem in a dialog's corner). Dialog footer buttons are at least 9.5rem wide.
+- `button.big` takes an optional `<small>` sub-line (0.8rem), centred under the label.
+- **Being replaced:** the dark default and `ghost` buttons, and line icons (`GIcon`) on buttons. Each moves to one of the two kinds as its screen is reviewed. `button.link` (gold text) is a link inside a sentence, not a button.
 - Focus: `2px solid --gold-hi` outline, offset 2px, on `:focus-visible`. Never remove it.
-- Disabled: opacity 0.4 (0.45 on primary). **Open:** one value.
+- Disabled: opacity 0.4 (0.45 on action pills). **Open:** one value.
 
 ### Headers
 
-`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, optional back button at top left (a default button with `arrowLeft`).
+`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, optional back button (being moved to an icon button, see Buttons).
 
 ### Dialogs (`components/Modal.tsx`)
 
@@ -211,6 +222,14 @@ Verdicts: **changed**, **kept**, or **open**.
 | MM-12 | "Main menu" back buttons were invisible until hover (`button.ghost`). | **changed:** back buttons are default buttons; `ghost` now has a visible resting pill. |
 | MM-13 | Format card reused the Abyss art behind every screen; summary could say more. | **changed:** art is the top of the tournament's announcement poster, title and dates included (`src/assets/formats/abyss72-poster.webp`), in a 19rem column; text spaced out (gap 0.7rem, bullets 0.45rem apart). Chosen over a full-width banner layout and a figure-only crop: the user reuses the announcement art on purpose, even though its type and small details don't follow this guideline; summary "Snake draft with a points system to determine extra and joker bans alongside the usual cost system. Teams of 2 for each chamber compete to clear Floor 12 the fastest." |
 | MM-14 | The confirm ring was too thick and too far out compared with the game's. | **changed:** ring at 37–47% of the disc radius (`closest-side` gradient). |
+| MM-15 | Continue showed for any saved match, even an empty Draft Setup, so a draft always looked in progress. | **changed:** Continue only for a match with something typed or past setup (the rule that already decided when to ask before replacing). |
+| MM-16 | The secondary menu buttons were dark outlined pills with line icons; the game puts its other actions in the same cream pill as Start, with a filled green glyph (Party Setup's Quick Setup). | **changed:** `button.action` + `<Glyph>` (spark for Start a draft, page for Load a draft); added to the button family above. |
+| MM-17 | Start a draft switched to the ring when there was no match to continue, so its mark changed with the page's state. | **changed:** Start a draft always has a yellow star; yellow means forward. Colour code for marks added (yellow forward, green side action, blue leave, red destroy). |
+| MM-18 | Continue's sub-line wrapped onto two lines at 1080p, splitting "Draft Setup". | **changed:** one line; only the match name is shortened (…), and only when it doesn't fit. The format and step always show; the full line is in the tooltip. Menu buttons widened from 36rem to 40rem, the width of the gold rule above them, so default names fit. |
+| MM-19 | Settings' Close: the disc sat inset from the pill's edge, because dialog buttons are wider than their label and the content was centred as a group. Is blue right? | **changed:** dialog buttons keep the disc at the left edge and centre the label in the rest. **Kept blue:** closing Settings leaves without changing anything (settings apply as you set them), which is what blue means. |
+| MM-20 | The blue X was bigger and heavier than the yellow ring, plain to see side by side in Replace saved match?. The red X's disc was also smaller (1.6rem) than the others. | **changed:** both Xs 40% of the disc (the ring is 47%) with a thinner stroke; every disc in the family is 1.8rem (2.4rem on `big`). |
+| MM-21 | Settings (corner) and Test a line were dark pills, and the guideline split buttons into cream and dark by importance. The game has no dark buttons (Refine, Party Setup, Artifacts, a character's screen and a dialog): they're always cream, and dark is for toggles, pickers and read-outs. Red Destroy uses a bin, not an X; labels are centred; back and close are icon buttons, not blue pills. | **changed:** two kinds, action pill and icon button, with the colour code on action pills only. Settings is an icon button; its dialog closes from a corner X (supersedes MM-19's blue Close); Test a line is a green action pill; `button.danger` has a red bin and a dark label; action-pill labels are centred, the main menu included. Dark default and `ghost` buttons are replaced screen by screen. The game's text-only and icon-and-text pills were left out to keep to two kinds. |
+| MM-22 | Icon buttons were plain cream with a dark glyph, as in the game, so Settings and the dialog's close carried no meaning. Compared: plain cream; a dark disc alone; a cream rim round the dark disc. | **changed:** the cream rim round the action pill's dark disc and coloured mark (picked by the user), so every button follows the colour code: Settings green, close blue. Blue now covers all backing out (cancel, close, back). A deliberate step away from the game's plain icon buttons, for one mark language everywhere. |
 
 ## Decisions
 
@@ -222,4 +241,5 @@ Verdicts: **changed**, **kept**, or **open**.
 - 2026-12-03: Cut-ins are always full: the per-device Full / Compact / Off setting was removed.
 - 2026-12-03: No native browser dialogs (MM-5).
 - 2026-12-03: The confirm ring means confirm and appears once per view (MM-1).
+- 2026-12-03: Buttons are always cream, in two kinds: action pill and icon button. Both carry a coloured mark in a dark disc: yellow forward, green help, blue back out, red destroy (MM-17, MM-21, MM-22).
 - 2026-12-03: Copy rules in §2 apply to every screen (MM-3, MM-6).

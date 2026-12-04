@@ -55,6 +55,8 @@
   --gold: #d3bc8e;
   --gold-hi: #f4dfa8;
   --amber: #ffcb47;
+  /* The glyph on the game's action buttons (Quick Setup's figure, measured). */
+  --action: #90cc30;
   --accent: #f0b450;
   --danger: #e5584c;
   --ok: #8fd18f;
@@ -229,7 +231,11 @@ button.primary::before {
   /* The game's confirm mark: a thin amber ring at 37–47% of the disc's radius (measured from the in-game Confirm button). */
   background: radial-gradient(circle closest-side, #2f3036 0 36%, var(--amber) 37.5% 46.5%, #2f3036 48%);
 }
-button.primary:hover:not(:disabled), button.cancel:hover:not(:disabled) {
+/* Every action pill: the disc at the left edge, the label centred in the rest (the empty ::after balances it). */
+button.primary, button.cancel, button.danger, button.action { justify-content: space-between; }
+button.primary::after, button.cancel::after, button.danger::after, button.action::after { content: ''; width: 0; }
+button.primary:hover:not(:disabled), button.cancel:hover:not(:disabled), button.action:hover:not(:disabled),
+button.danger:hover:not(:disabled), button.round:hover:not(:disabled) {
   background: #fffaf0;
   box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.55), 0 0 1.4rem rgba(255, 236, 190, 0.45), 0 0.15rem 0.8rem rgba(0, 0, 0, 0.4);
 }
@@ -237,19 +243,39 @@ button.primary:disabled { opacity: 0.45; }
 button.primary.big { font-size: 1.2rem; min-height: 3.2rem; padding-right: 2.4rem; }
 button.primary.big::before { width: 2.4rem; height: 2.4rem; margin-right: 0.8rem; }
 button.big small { display: block; font-size: 0.8rem; opacity: 0.75; }
-button.big > span { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-/* The game's cancel: same pill, an X in the disc. */
+button.big > span { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+/* The game's Destroy: the same pill, a red bin in the disc. The label stays dark ink. */
 button.danger {
-  background: var(--cream); color: #8b2c24; border: none; padding: 0.35rem 1.3rem 0.35rem 0.35rem;
+  background: var(--cream); color: var(--on-cream); border: none;
+  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
 }
 button.danger::before {
-  content: ''; width: 1.6rem; height: 1.6rem; flex: none; border-radius: 50%; margin-right: 0.35rem;
-  background:
-    linear-gradient(45deg, transparent 44%, #ff7a6b 44% 56%, transparent 56%) center / 55% 55% no-repeat,
-    linear-gradient(-45deg, transparent 44%, #ff7a6b 44% 56%, transparent 56%) center / 55% 55% no-repeat,
-    #2f3036;
+  content: ''; width: 1.8rem; height: 1.8rem; flex: none; border-radius: 50%; margin-right: 0.45rem;
+  /* components/Glyph.tsx's trash, in red. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff7a6b' d='M9 2.5H15V4.5H20V7H4V4.5H9ZM5.5 8.5H18.5L17.3 20.2A1.5 1.5 0 0 1 15.8 21.5H8.2A1.5 1.5 0 0 1 6.7 20.2Z'/%3E%3C/svg%3E") center / 52% 52% no-repeat, #2f3036;
 }
-button.danger:hover:not(:disabled) { background: #fff3ef; box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.55), 0 0 1.4rem rgba(255, 200, 190, 0.4); }
+button.danger:disabled { opacity: 0.45; }
+/*
+ * The game's other actions (Quick Setup beside Start): the same pill, its disc holding one flat,
+ * filled glyph in green (components/Glyph.tsx). Markup: <button className="action"><Glyph name="…" />Label</button>.
+ */
+button.action {
+  background: var(--cream); color: var(--on-cream); border: none;
+  padding: 0.35rem 1.6rem 0.35rem 0.35rem; min-height: 2.5rem;
+  box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
+}
+button.action:disabled { opacity: 0.45; }
+button.action.big { font-size: 1.2rem; min-height: 3.2rem; padding-right: 2.4rem; }
+.g-disc {
+  width: 1.8rem; height: 1.8rem; flex: none; margin-right: 0.45rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: #2f3036; color: var(--action);
+}
+.g-disc.forward { color: var(--amber); }
+.g-disc.cancel { color: #6fb6ec; }
+.g-disc.destroy { color: #ff7a6b; }
+.g-disc .g-glyph { width: 58%; height: 58%; }
+button.big .g-disc { width: 2.4rem; height: 2.4rem; margin-right: 0.8rem; }
 /* The game's cancel: the confirm pill with a blue X in the disc. Closes or backs out, never destroys. */
 button.cancel {
   background: var(--cream); color: var(--on-cream); border: none;
@@ -259,10 +285,21 @@ button.cancel {
 button.cancel::before {
   content: ''; width: 1.8rem; height: 1.8rem; flex: none; border-radius: 50%; margin-right: 0.45rem;
   background:
-    linear-gradient(45deg, transparent 43%, #6fb6ec 43% 57%, transparent 57%) center / 52% 52% no-repeat,
-    linear-gradient(-45deg, transparent 43%, #6fb6ec 43% 57%, transparent 57%) center / 52% 52% no-repeat,
+    /* An X the size of the confirm ring (40% of the disc, ring 47%: the X's arms reach its corners) with a stroke near the ring's. */
+    linear-gradient(45deg, transparent 44.5%, #6fb6ec 44.5% 55.5%, transparent 55.5%) center / 40% 40% no-repeat,
+    linear-gradient(-45deg, transparent 44.5%, #6fb6ec 44.5% 55.5%, transparent 55.5%) center / 40% 40% no-repeat,
     #2f3036;
 }
+/*
+ * The icon button (back, close, corner tools): a cream rim round the action pill's dark disc and its
+ * coloured glyph, no label, so it follows the same colour code. Needs a title and an aria-label.
+ * Markup: <button className="round"><Glyph name="…" tone="…" /></button>.
+ */
+button.round {
+  width: 2.6rem; height: 2.6rem; padding: 0; flex: none; border: none; border-radius: 50%;
+  background: var(--cream); box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35);
+}
+button.round .g-disc { width: 76%; height: 76%; margin: 0; }
 button.icon { padding: 0.2rem 0.55rem; font-size: 0.8rem; }
 button.link { background: none; border: none; color: var(--gold); padding: 0; }
 button.link:hover:not(:disabled) { background: none; color: var(--gold-hi); }
@@ -493,6 +530,9 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
 .g-modal-body { color: var(--text); font-size: 0.95rem; text-align: center; }
 .g-modal-actions { display: flex; justify-content: center; gap: 1rem; margin-top: 0.3rem; }
 .g-modal-actions button { min-width: 9.5rem; }
+/* A dialog with nothing to decide (Settings) closes from its corner, like the game's panels. */
+/* button.round's size would win over a bare class, hence button.g-modal-x. */
+button.g-modal-x { position: absolute; top: 0.8rem; right: 0.8rem; width: 2.2rem; height: 2.2rem; }
 @keyframes g-modal-in { from { opacity: 0; transform: translateY(0.6rem) scale(0.98); } }
 @keyframes fade { from { opacity: 0; } }
 
