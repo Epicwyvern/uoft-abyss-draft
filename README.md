@@ -92,6 +92,8 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 - Match export and a match archive, to replace the spreadsheet's Draft History tab ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) §10).
 - A weekly GitHub Action that checks image links and adds new characters, weapons and artifact sets.
 - A per-patch script to fill in Enka IDs and image names for new characters.
+- Element sounds in the draft: the first click on a character plays the game's sound for their element. Wwise event 1991263608 holds the seven element sounds; extract them with [scripts/build-sfx.py](scripts/build-sfx.py).
+- A Zhongli easter egg on the coin flip, which will become a Mora coin: on a random chance, one of a few of his voice lines about Mora (picked at random), with one of his emotes. Odds and lines to be decided when it's built.
 
 ## Docs
 
