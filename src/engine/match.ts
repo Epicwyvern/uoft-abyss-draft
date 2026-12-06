@@ -143,6 +143,11 @@ export function newMatch(
   };
 }
 
+/** A team's name, or "Team A" before it has one. */
+export function teamLabel(settings: MatchSettings, key: TeamKey): string {
+  return settings.teams[key].name.trim() || `Team ${key}`;
+}
+
 export function teamTotal(t: TeamSettings): number | null {
   if (t.points.every((p) => p === null)) return null;
   return t.points.reduce<number>((sum, p) => sum + (p ?? 0), 0);
@@ -299,7 +304,8 @@ export type Action =
   | { type: 'clockResume'; now: number }
   | { type: 'clockAdjust'; side: Side; deltaMs: number; now: number }
   | { type: 'resetDraft' } // clock comes back paused, so no timestamp is needed
-  | { type: 'newMatch'; keepSettings: boolean }
+  /** ruleset: the rules to start from (the format's own, for a fresh match); without it the match's are kept. */
+  | { type: 'newMatch'; keepSettings: boolean; ruleset?: Ruleset }
   | { type: 'startVerification' }
   | { type: 'backToDraft' }
   | { type: 'swapPicks'; side: Side; a: number; b: number }
@@ -456,7 +462,7 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
         return { ...match, log: [], twins: {}, verification: null, clearTimes: null, clock: pausedClock(freshClock(match.ruleset)) };
 
       case 'newMatch':
-        return newMatch(action.keepSettings ? match.settings : newSettings(), match.ruleset, match.format);
+        return newMatch(action.keepSettings ? match.settings : newSettings(), action.ruleset ?? match.ruleset, match.format);
 
       case 'load':
         return migrateMatch(action.match);

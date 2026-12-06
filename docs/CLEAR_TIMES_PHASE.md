@@ -182,7 +182,7 @@ Tests:
 1. **Ruleset + data:** `clearTimes` in the ruleset and the editor (with a phase picker filled from alioth's list); the alioth loader and parser.
 
 **Implementation (2026-12-02):** all five steps are built.
-- `src/config/ruleset.ts` holds `clearTimes`; older saved rulesets get the defaults when loaded. The ruleset editor has a Clear Times section with a rotation field that suggests alioth's rotations.
+- `src/config/ruleset.ts` holds `clearTimes`; older saved rulesets get the defaults when loaded. (The in-app ruleset editor, which had a Clear Times section with a rotation field, was removed in the Match Setup redesign; the rotation is set in the format's data.)
 - `src/data/abyss.ts` fetches and parses alioth.wiki; `monsterIconUrl` in `src/assets.ts`. The host's screen fetches once per match and stores the snapshot with `setAbyss`; teams and the broadcast never fetch.
 - `src/engine/clearTimes.ts` holds scoring, the lead, the result, time parsing and run order: 12 tests. The parser has 7 tests on a trimmed copy of the real 7.2 data, and `match.test.ts` has 4 stage tests (114 in all).
 - `src/screens/ClearTimesScreen.tsx`, `WinnerScreen.tsx` and `clearTimes.css` are ported from mockup v3. Element icons on the busts are 16 px (smaller than the mockup, per review).

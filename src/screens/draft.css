@@ -257,12 +257,12 @@
 .team-bar.mine .turn-note b { color: var(--team); font-weight: normal; letter-spacing: 0.1em; text-transform: uppercase; }
 .team-bar .lock { margin-left: auto; }
 
-/* Segmented control. */
-.seg { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.15rem; border-radius: 999px; background: rgba(9, 11, 23, 0.6); box-shadow: inset 0 0 0 1px var(--line); }
-.seg > .gi { width: 1rem; height: 1rem; margin: 0 0.3rem 0 0.45rem; color: var(--muted); }
-.seg button { border: none; background: transparent; padding: 0.25rem 0.7rem; font-size: 0.78rem; color: var(--muted); }
-.seg button:hover:not(:disabled) { background: rgba(236, 229, 216, 0.1); color: var(--text); }
-.seg button.on { background: var(--cream); color: var(--on-cream); }
+/* The voice language picker: three options, still the old pill style (docs/DESIGN_GUIDELINES.md, Segmented control, Open). */
+.lang-seg { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.15rem; border-radius: 999px; background: rgba(9, 11, 23, 0.6); box-shadow: inset 0 0 0 1px var(--line); }
+.lang-seg > .gi { width: 1rem; height: 1rem; margin: 0 0.3rem 0 0.45rem; color: var(--muted); }
+.lang-seg button { border: none; background: transparent; padding: 0.25rem 0.7rem; font-size: 0.78rem; color: var(--muted); }
+.lang-seg button:hover:not(:disabled) { background: rgba(236, 229, 216, 0.1); color: var(--text); }
+.lang-seg button.on { background: var(--cream); color: var(--on-cream); }
 
 /* =====================================================================
    Pick / ban cut-in (components/CutIn.tsx)

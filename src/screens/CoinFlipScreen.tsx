@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Waiting } from '../components/Waiting';
 import type { Side } from '../config/ruleset';
 import type { TeamKey } from '../engine/bonus';
-import type { Action, Coin, Match } from '../engine/match';
+import { teamLabel, type Action, type Coin, type Match } from '../engine/match';
 import { isHost, useRoom } from '../net/RoomContext';
 import { serverNow } from '../net/time';
-import { teamLabel } from './SettingsScreen';
 
 interface Props {
   match: Match;

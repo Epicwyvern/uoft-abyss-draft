@@ -6,10 +6,10 @@ How to run a match in UofT Spiral Abyss Draft, step by step, and how the rules w
 
 The app opens on a main menu over the Spiral Abyss:
 - **Continue** reopens the match saved in this browser, showing its name, format and stage.
-- **Start a draft** asks for a format, then opens Draft Setup with that format's rules. There is one format so far: **7.2 Spiral Abyss Tourney**.
+- **Start a draft** asks for a format, then opens Match Setup with that format's rules. There is one format so far: **7.2 Spiral Abyss Tourney**.
 - **Load a draft** opens a downloaded match file.
 
-Starting or loading over a match in progress asks first. A refresh stays where it was, and **Main menu** on Draft Setup goes back without losing the match.
+Starting or loading over a match in progress asks first. A refresh stays where it was, and **Main menu** on Match Setup goes back without losing the match.
 
 A format decides a match's flow (stages and screens) and its starting rules. Every match and match file names its format. See [docs/FORMATS.md](FORMATS.md).
 
@@ -17,7 +17,7 @@ A format decides a match's flow (stages and screens) and its starting rules. Eve
 
 1. Enter the match label, team names, player names, and each player's points. Team points are summed automatically.
 2. Review the suggested bonus bans, or switch to **Manual** and set the bonus team, joker count, and extra count.
-3. Adjust the draft clock, prep timer, or Traveler art if needed. Rule changes go under **Advanced: tournament rules**.
+3. **Rules** sets the draft clock (10:00 a team by default), prep time, Traveler art and bonus bans. The rest of a format's rules (draft order, points table, Team Verification and Clear Times) are fixed by the format.
 4. Choose **Start Draft → Coin flip**, flip the coin, and click the side the winner chooses.
 5. Run or skip the prep timer, then start the draft.
 
@@ -51,14 +51,14 @@ Both teams are on one board. Team 1 is on the left, Team 2 is on the right and m
 
 Each team can play from its own link while the host runs the match and streams a broadcast window. Design and setup: [docs/MULTIPLAYER.md](MULTIPLAYER.md).
 
-1. On **Draft Setup**, choose the two **Online play** options (draft hover: hidden from or visible to the enemy; Team Verification lineups: hidden until each team submits, or live), then **Go online →**. The page becomes the **console**, with a bar along the bottom.
-2. **Links** gives a link for each team (post it in that team's Discord text channel) and one for the **broadcast** (open it on the host's machine and share it in the main call). **New link** replaces a team's link if it leaks.
-3. Teams open their links and press **Ready**. The host starts with the coin flip, and the winning team chooses its side on its own link.
+1. On **Match Setup**, set **Match** to **Online** in the footer. **Rules** then shows the two online options (draft hover: hidden from or visible to the other team; lineups: hidden until each team submits, or live). **Start match** makes the page the **console**, with a bar along the bottom, and opens the **Connection Check**.
+2. Each team's card has its link (post it in that team's Discord text channel), and the row under them has the **broadcast** link (**Open** it on the host's machine and share it in the main call). **New link** replaces a team's link if it leaks. **Back to setup** goes back to editing with the room still open; setting **Match** back to **Local** ends the room.
+3. Teams open their links, see the same Connection Check, and press **Ready**. Each card shows its team going from Joined to Ready. The host presses **Coin flip** (or **Start anyway** before both are ready), and the winning team chooses its side on its own link.
 4. In the draft, the team on the clock clicks a character (its hover) and presses **Lock in**. The console can still do everything, including undo.
 5. In Team Verification, each team edits only its own two chambers and presses **Submit lineup**. The host **Confirms** it, or **Sends it back**; **Force submit** is for emergencies. After confirmation, the team sees the full board.
 6. **Pause** stops the clocks and team input. If the host disconnects, teams see a banner and the clocks stop until the host is back. **Log** lists every action with who made it and when. **End online** deletes the room; the match stays in the host's browser.
 
-The host must run the console from the same browser the whole match (not a private window): the console link only works in the browser that pressed **Go online**. Reloading the console tab is safe.
+The host must run the console from the same browser the whole match (not a private window): the console link only works in the browser that started the room. Reloading the console tab is safe.
 
 Setting `firebaseConfig` to `null` in [src/net/firebaseConfig.ts](../src/net/firebaseConfig.ts) switches online play to a **test mode** where links only work in other tabs of the same browser.
 

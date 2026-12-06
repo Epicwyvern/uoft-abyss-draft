@@ -1,0 +1,71 @@
+/* Settings rows and the detail card (components/SettingsRows.tsx; docs/DESIGN_GUIDELINES.md §7). */
+
+/* The four-point star, as a mask: status markers, the sparkle, watermarks. */
+:root { --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z'/%3E%3C/svg%3E"); }
+@keyframes star-pop { from { transform: scale(0.3) rotate(-90deg); } }
+
+/* The game's gold sparkle. */
+.g-spark { position: absolute; width: 1.15rem; height: 1.15rem; filter: drop-shadow(0 0 0.25rem rgba(236, 196, 110, 0.85)); }
+.g-spark::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #f1d698, #b98a3e);
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+
+/* A value that slides: old and new share one cell while they cross. */
+.slide-v { display: grid; min-width: 0; overflow: hidden; }
+.slide-v > b { grid-area: 1 / 1; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+.set-list { display: flex; flex-direction: column; }
+/* A group heading is plain white words, the way the game's settings head "Controls" or "Camera". */
+.set-group { padding: 1.2rem 0 0.6rem 0.5rem; color: #fff; font-size: var(--fs-xl); letter-spacing: 0.02em; text-shadow: 0 0.1rem 0.6rem rgba(0, 0, 0, 0.55); }
+.set-sec:first-child .set-group { padding-top: 0; }
+.set-sec.off { pointer-events: none; }
+.set-rows { display: flex; flex-direction: column; gap: 0.45rem; }
+
+/* A setting: a cream pill with dark words. Selected, it gets the game's white ring, breathing slowly. */
+.set-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24rem; align-items: center; height: 3.3rem; padding: 0 0.3rem 0 1.7rem; border-radius: 999px;
+  background: rgba(236, 229, 216, 0.88); color: var(--on-cream); font-size: var(--fs-lg); cursor: pointer; outline: none;
+  box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.28); transition: background 0.25s, box-shadow 0.25s, color 0.25s; }
+.set-row.sel { background: #f4efe6; animation: sel-breathe 2.6s ease-in-out infinite; }
+@keyframes sel-breathe {
+  0%, 100% { box-shadow: 0 0 0 0.18rem rgba(255, 255, 255, 0.9), 0 0 1.6rem rgba(255, 238, 196, 0.5); }
+  50% { box-shadow: 0 0 0 0.18rem rgba(255, 255, 255, 0.6), 0 0 0.9rem rgba(255, 238, 196, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) { .set-row.sel { animation: none; box-shadow: 0 0 0 0.18rem rgba(255, 255, 255, 0.85); } }
+.set-row .nm { white-space: nowrap; min-width: 0; display: flex; align-items: center; gap: 0.8rem; }
+.set-row .set-tag { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: #6f5626; padding: 0.15rem 0.65rem; border-radius: 999px; background: rgba(150, 120, 60, 0.2); }
+/* Decided by another setting: the row pales and its arrows go. */
+.set-row.dim { background: rgba(208, 202, 191, 0.78); }
+.set-row.dim.sel { background: rgba(230, 224, 213, 0.9); }
+.set-row.dim .set-val .g-spark { opacity: 0.3; }
+.set-row.dim .nm, .set-row.dim .slide-v { color: rgba(59, 66, 85, 0.6); }
+/* The value: the game's warm gradient with its sparkle, triangles either side. */
+.set-val { position: relative; align-self: stretch; margin: 0.3rem 0; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; align-items: center; padding-left: 2.4rem; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(196, 164, 104, 0) 0%, rgba(196, 164, 104, 0.2) 16%, rgba(196, 164, 104, 0.32) 100%); }
+.set-val .g-spark { left: 0.8rem; top: calc(50% - 0.575rem); opacity: 0.55; transition: opacity 0.3s; }
+.set-row.sel .set-val .g-spark { opacity: 1; }
+.set-val .slide-v { text-align: center; color: #3b4255;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+button.set-arr { width: 2.6rem; height: 2.6rem; min-height: 0; padding: 0; border: none; border-radius: 50%; background: transparent; color: #495366; display: grid; place-items: center;
+  transition: transform 0.2s var(--ease-out), color 0.2s, opacity 0.25s; }
+.set-arr svg { width: 0.9rem; height: 0.9rem; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7)); }
+button.set-arr:hover:not(:disabled) { border: none; background: transparent; color: #a8792c; transform: scale(1.2); }
+button.set-arr:active:not(:disabled) { transform: scale(0.88); }
+button.set-arr:disabled { opacity: 0.2; cursor: default; }
+.set-val.locked .set-arr { opacity: 0; pointer-events: none; }
+
+/* The detail card: the game's item card, a dark title band over cream. */
+.d-card { position: relative; display: flex; flex-direction: column; min-height: 19rem; border-radius: 0.7rem; overflow: hidden;
+  background: var(--cream); color: var(--on-cream); box-shadow: var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.4); }
+.d-hd { position: relative; display: flex; flex-direction: column; gap: 0.2rem; padding: 1.2rem 1.6rem 1.15rem; overflow: hidden;
+  background: linear-gradient(115deg, #363d50 0%, #4b5270 65%, #66667d 100%); box-shadow: inset 0 -0.15rem 0 rgba(211, 188, 142, 0.7); }
+.d-hd::after { content: ''; position: absolute; right: -1.6rem; top: calc(50% - 4.5rem); width: 9rem; height: 9rem; background: rgba(236, 229, 216, 0.07);
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+.d-k { color: var(--gold); font-size: var(--fs-sm); letter-spacing: 0.04em; }
+.d-t { color: #fff; font-size: var(--fs-2xl); line-height: 1.15; }
+.d-bd { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.3rem 1.6rem 1.4rem; }
+.d-v { position: relative; display: flex; align-items: center; gap: 0.7rem; padding-left: 1.9rem; }
+.d-v .g-spark { left: 0; top: calc(50% - 0.575rem); }
+.d-v .slide-v { flex: 1; font-size: 2.2rem; line-height: 1.2; color: #2f3036; }
+.d-p { margin: 0; color: #4f566b; font-size: var(--fs-md); line-height: 1.5; }
+/* Secondary notes are diamonds; stars mark status. */
+.d-why { margin: auto 0 0; display: flex; gap: 0.65rem; padding-top: 0.9rem; border-top: 1px solid rgba(73, 83, 102, 0.18); color: #86703f; font-size: var(--fs-sm); line-height: 1.45; }
+.d-why::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; margin-top: 0.5em; transform: rotate(45deg); background: #c29a4c; }

@@ -13,11 +13,10 @@ import { GIcon } from '../components/GIcon';
 import { SoundMenu } from '../components/SoundMenu';
 import { lineFor, voiceUrlFor } from '../data/quotes';
 import { unavailableReason, type DraftView, type Entry, type Step, type StepKind } from '../engine/draft';
-import { clockRemaining, matchDraft, sideOf, twinLead, type Action, type Match } from '../engine/match';
+import { teamLabel, clockRemaining, matchDraft, sideOf, twinLead, type Action, type Match } from '../engine/match';
 import { formatClock, useNow } from '../hooks/useNow';
 import { isHost, useRoom } from '../net/RoomContext';
 import { serverNow } from '../net/time';
-import { teamLabel } from './SettingsScreen';
 import './draft.css';
 
 interface Props {

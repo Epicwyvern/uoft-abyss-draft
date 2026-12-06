@@ -111,6 +111,8 @@ Recurring patterns:
 
 **No accent stripes.** No coloured bar down one edge of a panel, card, quote or notice (`border-left`, `inset 0.2rem 0 0` shadows, edge `::after` bars). They don't belong to the game's look. Team ownership is already clear from layout (Team 1 left, Team 2 right) and the team-tinted gradients. All existing ones were removed (team plates, pick slots, Clear Times player cards, the cut-in quote, the bonus-ban summary, notices).
 
+**Stars and diamonds.** A four-point star (the gold sparkle's shape) marks a status or a headline fact: Complete / Incomplete, Joined → Ready, the broadcast window open, the segmented control. Grey when off, gold when on (green for ready); it pops in as it lights. A small gold diamond is only for secondary bullets: the "why" note on a detail card, lists of facts under a headline.
+
 **Depth.**
 
 | Level | Look |
@@ -121,6 +123,8 @@ Recurring patterns:
 | dialog | `--panel-solid`, `--line-gold`, a second hairline 0.3rem inside the edge (the game's double frame), over a blurred dark scrim |
 
 **Motion.** `--ease-out` for anything entering. Durations range freely from 0.1s to 0.8s today. **Open:** duration tokens (proposed `--dur-fast` 0.15s for hover and press, `--dur` 0.3s for state changes, `--dur-slow` 0.6s for reveals), and a rule that every animation has a reduced-motion fallback.
+
+**Tweening.** Motion (`motion`, and `motion/react` in the app) runs anything CSS transitions can't do cleanly: heights to and from auto, values that slide in the direction they changed, shape morphs. Lists update in place instead of being rebuilt, so every animation starts from what's on screen and can be interrupted.
 
 ## 7. Components
 
@@ -146,7 +150,7 @@ Recurring patterns:
 - The ring is never decoration. A list of choices has at most one ring, and may have none (main menu with no match in progress).
 - A button's mark never changes with the state of the page.
 - **Back out is one colour.** Cancel, close and back are all blue. A dialog with a question ends in Cancel and Confirm pills; a dialog with nothing to decide (Settings) closes from a blue X icon button in its corner.
-- **Glyphs** are flat, filled silhouettes in one colour, about 58% of the disc, with no outline and no inner detail. Use one glyph per meaning: star = new, page = file, party = the match or a team, play = hear it, bin = throw away, sliders = settings, X = close.
+- **Glyphs** are flat, filled silhouettes in one colour, about 58% of the disc, with no outline and no inner detail. Use one glyph per meaning: star = new, page = file, party = the match or a team, play = hear it, bin = throw away, sliders = settings, X = close, box-arrow = opens in a new window or tab (the broadcast window, links out of the app). Where a button goes is told by its glyph, not its colour: opening something elsewhere commits nothing, so it stays green.
 - **Sizes:** discs are 1.8rem (2.4rem on `button.big`). Pills are 2.5rem tall (3.2rem big; 3.6rem on the main menu), padded 1.4rem on the right. Icon buttons are 2.6rem (3rem as a screen's corner tool, `button.round.corner`; 2.2rem in a dialog's corner). Dialog footer buttons are at least 9.5rem wide.
 - `button.big` takes an optional `<small>` sub-line (0.8rem), centred under the label.
 - **Being replaced:** the dark default and `ghost` buttons, and line icons (`GIcon`) on buttons. Each moves to one of the two kinds as its screen is reviewed. `button.link` (gold text) is a link inside a sentence, not a button.
@@ -155,7 +159,7 @@ Recurring patterns:
 
 ### Headers
 
-`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, and a way back when the screen has one: a step in a flow (the format picker) ends with a blue Cancel pill under its content. The corner return arrow (`button.round.corner`) is only on Draft Setup for now, pending its review; never put it where another screen keeps a different corner tool.
+`.screen-head`: kicker (only if it names something, §2), display title, star rule (`.g-rule`), optional meta row, and a way back when the screen has one: a step in a flow (the format picker) ends with a blue Cancel pill under its content. The corner return arrow (`button.round.corner`) is only on Match Setup's Rules view, which slides back up to the overview; never put it where another screen keeps a different corner tool.
 
 ### Dialogs (`components/Modal.tsx`)
 
@@ -173,11 +177,48 @@ A message the user has to read is the game's toast: a dark band that fades out a
 
 ### Toggles
 
-Every checkbox is the game's toggle (CSS on `input[type='checkbox']`, no markup): a dark pill track with a pale knob; on, the track turns cream and the knob dark. Pair it with an On / Off word when the label alone doesn't say which state is which. **Open:** radio groups (Bonus bans: Automatic / Manual) become segmented controls (`.seg`) when their screen is reviewed.
+Every checkbox is the game's toggle (CSS on `input[type='checkbox']`, no markup): a dark pill track with a pale knob; on, the track turns cream and the knob dark. Pair it with an On / Off word when the label alone doesn't say which state is which. Radio groups are segmented controls (below).
+
+### Segmented control (`.seg`)
+
+The app's radio group: a choice between a few named options, all visible at once. Designed in the Match Setup review (Local / Online). Built as `components/Seg.tsx` (`seg.css`).
+
+- **Track:** a dark pill (`rgba(9, 11, 23, 0.62)`) with a 30% cream hairline and 0.25rem padding. The options share the width equally, so the switch balances around its middle.
+- **Thumb:** a cream pill under the chosen option, inside the track, and a gold four-point star fixed on the line between the options. At rest the pill's inner end stops flat under the star, so the star's outer half is the pill's edge, pointing at the option you'd switch to. The star is the pill's full height (its points touch the pill's edges) and has the sparkle's gradient (`#f6e1aa` to `#d4ab62`).
+- **Trail:** up to two smaller, fainter stars run back into the chosen pill (78% size at 50% opacity, then 56% at 25%): the game's value-bar motif. Only stars that fit between the main star and the label are drawn, so a narrow switch shows one or none.
+- **Labels** sit toward the outer ends (inner padding about twice the outer), leaving the middle to the stars. The chosen label is dark ink; the others are `--muted`.
+- **Switching (0.6 s):** the pill eases across without overshoot and slides through the star. An end is flat under the star and rounds off gradually with distance from it, the same leaving as arriving, so the pill peels away and docks flush with no gap or notch beside the star. The trail folds into the star, rests behind it a moment, then fans out on the new side. The star pulses gold in step with the trail: the light grows as the trail folds in, peaks exactly when the trail is hidden behind the star, and fades as it fans out. A star with no trail (too narrow) pulses on a timer instead, peaking as the pill sets off and fading by 0.9 s. Nothing grows past the track.
+- **Sound:** toggle.
+- **Open:** more than two options (the voice language picker): a star on each line between options.
+
+### Settings rows
+
+A list of settings in the style of the game's settings screen (`SettingsList` in `components/SettingsRows.tsx`, `settings.css`). First used for Match Setup's Rules. Every list of settings uses it, including the planned Settings screen.
+
+- **Group heading:** plain white words, normal case, `--fs-xl` ("Draft", "Bonus bans"), like the game's "Controls" and "Camera".
+- **Row:** a cream pill (`rgba(236, 229, 216, 0.88)`, 3.3rem tall, fully rounded) with the setting's name in dark ink at `--fs-lg`. Rows sit 0.45rem apart.
+- **Value area:** the right 24rem of the row. A warm gradient from clear to `rgba(196, 164, 104, 0.32)`, the gold sparkle at its start, and the value centred between two dark triangle arrows. Arrows grow (1.2×, gold) on hover, shrink when pressed, and dim to 20% at either end of the list.
+- **Selected:** hovering selects a row. It brightens, gets the game's white ring breathing slowly (2.6 s), and its sparkle twinkles.
+- **Changing a value:** the old value slides out the way the arrow points and the new one springs in from the other side. A value that changes because of another setting rises into place instead.
+- **Decided by another setting** (Goes to, Joker and Extra bans while Bonus bans is Auto): the row stays in place, turns a greyer cream, loses its arrows, and a small tag beside the name says why ("Auto").
+- **Not part of this kind of match** (Online settings in a local match): the whole group closes, its height tweened and its rows fading out where they stand, bottom row first, and opens the same way. Only the height is clipped, so no row is ever cut off at the sides. Dim when another setting decides it; hide when it belongs to the other mode.
+- A **detail card** next to the list explains the selected setting (below).
+- Mouse first: no key hints on screen. Arrow keys still work.
+
+### Detail card
+
+A read-only card in the style of the game's item card: a dark title band over a cream body (`DetailCard` in `components/SettingsRows.tsx`).
+
+- **Band:** gradient `#363d50` → `#4b5270` → `#66667d`, with a large faint four-point star at the right and a 0.15rem gold line underneath. A gold kicker (normal case) sits over the title, which is white at `--fs-2xl`.
+- **Body:** `#ece5d8` with dark ink. A large value with the sparkle before it, the description in `#4f566b`, and at the bottom, above a hairline, a brown note saying why, when there's something to add.
+- **Motion:** a new subject slides its title in and the body follows. When the same subject changes, only the part that changed moves.
+- **Used by:** the Rules explanation, and the Connection Check's team cards: the team name on the band; the roster and the Joined → Ready track (four-point stars, gold for joined, green for ready) on cream; the host's link tools on a dark band underneath.
+- **Not for forms.** Anything editable keeps dark fields, so it still reads as something to type into. Match Setup's team cards stay as they are until the Connection Check, where they become detail cards.
+- **Open:** pop-up panels such as Load a draft move to this style when they're reviewed.
 
 ### App settings (`components/AppSettings.tsx`)
 
-Per-device settings and credits in one dialog, opened from the main menu's top-right Settings button: voice lines (shared with the draft's sound menu through `VoiceControls`), interface sounds, and the about block (logo, author, source, version, fan-made notice). The app name, kicker, repo and author are data in `PRESENTATION.app` (`config/presentation.ts`).
+Per-device settings and credits in one dialog, opened from the main menu's top-right Settings button: voice lines (shared with the draft's sound menu through `VoiceControls`), interface sounds, and the about block (logo, author, source, version, fan-made notice). The app name, kicker, repo and author are data in `PRESENTATION.app` (`config/presentation.ts`). **Planned:** Settings becomes a main-menu option that opens a screen laid out like Rules (settings rows and a detail card), replacing the dialog.
 
 ### Sounds (`audio/sfx.ts`)
 
@@ -203,6 +244,15 @@ Two moments get their own sound: Lock in plays the item-equip sound (`data-sfx="
 ## Review log
 
 Verdicts: **changed**, **kept**, or **open**.
+
+### Next: main menu, Settings and format picker revisit
+
+The main menu, its Settings dialog and the format picker were reviewed before Match Setup set the newer patterns (star switch, settings rows, detail card). Their revisit brings them in line:
+
+- **Settings:** a main-menu option opening a screen laid out like Rules, settings rows and a detail card, replacing the dialog (App settings, §7).
+- **Voice language** (Settings and the draft's sound menu): the star segmented control with three options, a star on each line between them (Segmented control, §7).
+- **Pop-ups** such as Load a draft: detail-card style (Detail card, §7).
+- **Format picker:** MM-28, the star after "2 VS 2".
 
 ### Main menu and format picker (screens/MainMenu.tsx, menu.css)
 
@@ -235,6 +285,7 @@ Verdicts: **changed**, **kept**, or **open**.
 | MM-25 | The format card never said how many players a side, the first thing to know about a format. A boxed tag in the display font was tried and looked out of place. | **changed:** "2 VS 2" in the stages line's own style, louder: bold, `--fs-lg`, `--gold-hi` with a soft glow, then a gold diamond before the stages. From the ruleset's `playersPerTeam`; also on the Replace cards. |
 | MM-26 | The picker's Cancel sat tight under the card, and every action pill ran long on the right (the empty `::after` that centres the label added a gap of its own). | **changed:** Cancel 1rem lower; the `::after` cancels its gap and pills pad 1.4rem on the right (was 1.6rem). |
 | MM-27 | The Replace cards said where a match was as a sentence ("At the winner screen") and ran the teams into the sentence. | **changed:** the step instead ("Step 7 of 7 · Winner", from the format's `stageTitles`), and the two team names in columns with "vs" between, cut short (…) when too long, whole on hover. Players were tried and dropped: stored matches will always have real team names. |
+| MM-28 | Stars now mark statuses and headline facts, diamonds only secondary bullets (§6). | **open**, for when the format picker is revisited: the diamond after "2 VS 2" becomes a star; the diamonds on the facts below it stay. |
 
 ## Decisions
 
@@ -248,3 +299,6 @@ Verdicts: **changed**, **kept**, or **open**.
 - 2026-12-03: The confirm ring means confirm and appears once per view (MM-1).
 - 2026-12-03: Buttons are always cream, in two kinds: action pill and icon button. Both carry a coloured mark in a dark disc: yellow forward, green help, blue back out, red destroy (MM-17, MM-21, MM-22).
 - 2026-12-03: Copy rules in §2 apply to every screen (MM-3, MM-6).
+- 2026-12-06: Radio groups are the star segmented control (§7). Lists of settings are settings rows with a detail card. Read-only cards are detail cards; forms keep dark fields. Settings will become a screen laid out like Rules.
+- 2026-12-06: Motion is the tweening library (§6).
+- 2026-12-06: Match Setup replaces Draft Setup and the online lobby; teams and the broadcast see its Connection Check. The in-app tournament rules editor is gone: a format's rules are data (`config/ruleset.ts`), and Rules only holds what a host sets per match. The background stays still while the view slides to Rules and back.

@@ -5,13 +5,13 @@ npm run typecheck
 npm test
 ```
 
-The 122 unit tests cover:
+The 123 unit tests cover:
 - the 7.2a pick/ban order and per-team slot counts
 - bonus ban order and tier boundaries (including exactly 50 and 179/180)
 - availability: picked and banned characters, Traveler ×2, extra bans for both teams, joker bans for the opponent only, deny-bans
 - the coin flip and side choice
 - prep and chess clock behaviour (switching, pausing, adjusting, freezing at 0)
-- undo, reset, and automatic bonus bans from points
+- undo, reset, new match (keeping the rules, or starting from the format's), and automatic bonus bans from points
 - verification costs against the sheet's real match (Team 1 5 + 3 = 8, Team 2 3 + 3 = 6), chamber and team caps, weapon cost rules (Exaiphanes Blade free for everyone), Traveler in both chambers, missing or forbidden constellations, wrong weapon types, swaps, confirm and lock, and returning to the draft
 - the data files: 243 weapons, no skins, and a usable weapon for every character
 - clear times: the sheet's numbers, reset penalties per player (3 + 3 is still free), ruleset-driven penalties, the like-for-like lead, ties, missing runs, time parsing (`53`, `1:05`), Floor-Chamber-Room numbering, and the stage flow (locked lineups only, times kept when going back, announce only when complete, edits frozen on the winner screen, old saves still load), and loading match files (exact round trip, clock paused, bad files refused)

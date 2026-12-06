@@ -24,7 +24,8 @@ const run = (m: Match, ...actions: Action[]) => actions.reduce(reducer, m);
 function toDraft(opts: { bonusTeam?: 'A' | 'B' | null; joker?: number; extra?: number; prep?: boolean } = {}) {
   const settings = newSettings();
   settings.bonus = { team: opts.bonusTeam ?? null, joker: opts.joker ?? 0, extra: opts.extra ?? 0 };
-  const ruleset = { ...defaultRuleset, timers: { ...defaultRuleset.timers, prepEnabled: opts.prep ?? false } };
+  // A 5:00 bank, whatever the default, so the clock arithmetic below stays readable.
+  const ruleset = { ...defaultRuleset, timers: { ...defaultRuleset.timers, perTeamSeconds: 300, prepEnabled: opts.prep ?? false } };
   return run(
     newMatch(settings, ruleset),
     { type: 'startCoinFlip', teamAHeads: true }, // A = heads
@@ -173,6 +174,12 @@ describe('lock-in / undo / reset', () => {
     m = { ...m, settings: { ...m.settings, matchLabel: 'Semis' } };
     expect(run(m, { type: 'newMatch', keepSettings: true }).settings.matchLabel).toBe('Semis');
     expect(run(m, { type: 'newMatch', keepSettings: false }).settings.matchLabel).toBe('');
+  });
+
+  it('new match keeps the rules unless given fresh ones', () => {
+    const m = toDraft(); // a 5:00 clock
+    expect(run(m, { type: 'newMatch', keepSettings: true }).ruleset.timers.perTeamSeconds).toBe(300);
+    expect(run(m, { type: 'newMatch', keepSettings: false, ruleset: defaultRuleset }).ruleset.timers.perTeamSeconds).toBe(600);
   });
 });
 

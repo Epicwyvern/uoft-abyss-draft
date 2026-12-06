@@ -21,7 +21,7 @@ export interface FormatDef {
   summary: string;
   /** Art on the format picker (a URL). */
   art?: string;
-  /** The rules a new match starts with. The host can still change them in Draft Setup. */
+  /** The rules a new match starts with. The host can still change them in Match Setup. */
   ruleset: Ruleset;
   /** The flow, in order. A match file at a stage outside this list doesn't load. */
   stages: readonly Stage[];

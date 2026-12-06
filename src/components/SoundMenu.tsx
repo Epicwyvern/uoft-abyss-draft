@@ -85,7 +85,7 @@ export function VoiceControls() {
           {prefs.muted ? 'Off' : 'On'}
         </label>
       </div>
-      <div className="seg sp-lang">
+      <div className="lang-seg sp-lang">
         {PRESENTATION.voice.languages.map((l) => (
           <button key={l.code} className={prefs.lang === l.code ? 'on' : ''} onClick={() => setVoicePrefs({ lang: l.code })}>
             {l.label}

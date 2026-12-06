@@ -1,0 +1,14 @@
+/* The segmented control (components/Seg.tsx; docs/DESIGN_GUIDELINES.md §7). */
+/* Equal halves, so the star sits in the middle and the labels balance either side of it. */
+.seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; padding: 0.25rem; border-radius: 999px;
+  background: rgba(9, 11, 23, 0.62); box-shadow: inset 0 0 0 1px rgba(236, 229, 216, 0.3), 0 0.15rem 0.6rem rgba(0, 0, 0, 0.35); }
+.seg .thumb { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.seg .thumb .bar { fill: var(--cream); filter: drop-shadow(0 0 0.5rem rgba(255, 236, 190, 0.3)); }
+.seg .thumb .pulse { fill: #ffe9b0; filter: drop-shadow(0 0 0.35rem rgba(236, 196, 110, 0.95)) drop-shadow(0 0 1rem rgba(236, 196, 110, 0.7)); }
+.seg > button { position: relative; z-index: 1; border: none; background: transparent; min-height: 0; font-size: var(--fs-md); color: var(--muted); transition: color 0.3s; }
+/* Labels sit toward the outer ends, leaving the middle to the star and its trail. */
+.seg > button:first-of-type { padding: 0.5rem 3.4rem 0.5rem 1.7rem; }
+.seg > button:last-of-type { padding: 0.5rem 1.7rem 0.5rem 3.4rem; }
+.seg > button:hover:not(:disabled) { border: none; background: transparent; color: var(--text); }
+.seg > button.on, .seg > button.on:hover:not(:disabled) { color: var(--on-cream); }
+.seg > button:active:not(:disabled) { transform: none; }

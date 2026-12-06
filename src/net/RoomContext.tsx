@@ -21,7 +21,18 @@ export interface RoomCtx {
   frozenAt: number | null;
   /** Team mode: send a request to the host. */
   send: (req: TeamRequest) => void;
+  /** Console only: whether the broadcast window is open. */
+  broadcastConnected: boolean;
+  /** Console only: the room's links, for the Connection Check. */
+  links: RoomLinks | null;
 }
+
+export interface RoomLinks {
+  url: (viewer: LinkViewer) => string;
+  /** A new link for that viewer; the old one stops working. */
+  reissue: (viewer: LinkViewer) => void;
+}
+export type LinkViewer = TeamKey | 'broadcast';
 
 export const LOCAL_ROOM: RoomCtx = {
   mode: 'local',
@@ -33,6 +44,8 @@ export const LOCAL_ROOM: RoomCtx = {
   hiddenLineups: [],
   frozenAt: null,
   send: () => {},
+  broadcastConnected: false,
+  links: null,
 };
 
 export const RoomContext = createContext<RoomCtx>(LOCAL_ROOM);

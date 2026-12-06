@@ -2,7 +2,7 @@
 
 UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match.
 
-The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.5** covers all five. What changed in each version: [docs/CHANGELOG.md](docs/CHANGELOG.md).
+The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.6** covers all five. What changed in each version: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 **Live:** [epicwyvern.github.io/uoft-abyss-draft](https://epicwyvern.github.io/uoft-abyss-draft/)
 
@@ -13,7 +13,7 @@ A match can run two ways:
 ## What it does
 
 - **Main menu and formats:** continue the saved match, start a draft in a format (one so far, **7.2 Spiral Abyss Tourney**), or load a match file.
-- **Draft creation:** teams, players and points, automatic bonus bans, coin flip and prep timer.
+- **Match Setup (draft creation):** teams, players and points with the bonus bans they earn, the draft clock and prep timer, local or online, then the coin flip. Online, both teams and the broadcast check in on the same screen.
 - **Draft:** the full pick/ban order with bonus, joker and extra bans, per-team chess clocks, undo, and a cut-in with the character's voice line on every lock-in.
 - **Team Verification:** both lineups on one board, weapons, constellations, levels and artifacts, with live cost checks.
 - **Clear times and winner:** every run's time and resets, the real abyss enemies, a fair running lead, and the winner reveal. Matches download and reload as files.
@@ -68,7 +68,7 @@ npm run typecheck
 npm test
 ```
 
-The 122 unit tests cover the rules engine, clocks, costs, clear times, match files and online play's checks, not the visual layout. Full list and the end-to-end online tests: [docs/TESTING.md](docs/TESTING.md).
+The 123 unit tests cover the rules engine, clocks, costs, clear times, match files and online play's checks, not the visual layout. Full list and the end-to-end online tests: [docs/TESTING.md](docs/TESTING.md).
 
 ## Deployment and limitations
 
@@ -82,19 +82,25 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 - **First load:** background caching downloads roughly 250 MB of splash art the first time. Browsers then cache it for up to 180 days.
 - **Visual design:** the Genshin-style redesign is in progress, screen by screen ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md) logs the review).
 - **Layout:** built for a 16:9 desktop or stream view; smaller screens haven't been tested.
-- **Ruleset import:** imported JSON gets only basic structural checks.
 
 ## Remaining work
 
 - A live online test of Clear Times and the winner screen with real teams.
-- Finish the screen-by-screen design review: Draft Setup onwards ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md)).
-- Saved ruleset presets, instead of JSON export and import only.
+- Revisit the main menu, Settings and the format picker with the design work from Match Setup: Settings as a screen laid out like Rules, the star switch for the voice language, detail-card pop-ups such as Load a draft, and the format card's open item ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md), "Next").
+- Finish the screen-by-screen design review: the coin flip onwards ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md)).
 - Match export and a match archive, to replace the spreadsheet's Draft History tab ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) §10).
 - A weekly GitHub Action that checks image links and adds new characters, weapons and artifact sets.
 - A per-patch script to fill in Enka IDs and image names for new characters.
 - Element sounds in the draft: the first click on a character plays the game's sound for their element. Wwise event 1991263608 holds the seven element sounds; extract them with [scripts/build-sfx.py](scripts/build-sfx.py).
-- A Zhongli easter egg on the coin flip, which will become a Mora coin: on a random chance, one of a few of his voice lines about Mora (picked at random), with one of his emotes. Odds and lines to be decided when it's built.
 - Character themes on lock-in: a snippet of the character's theme plays under the cut-in, quieter than the voice line, with its own volume in Settings. Source: the 30-second previews from Apple's free iTunes Search API, hotlinked. It covers every Genshin album HOYO-MiX has released (at least 50, about 1,900 tracks), and the six Stellar Moments albums (152 tracks, 2021 to January 2026) hold most themes. Each character stores an iTunes track ID, filled in by a script like `fetch-quotes.mjs`. The albums don't say which character a track belongs to, so that mapping is done by hand. Characters with no album track yet (Illuga's "Serenada Soloveyechka", from his character trailer, released after Vol. 6 and likely on Vol. 7) use a bundled clip until an album has the track. The user supplies the clip, or has it cut from the official trailer or extracted with [scripts/build-sfx.py](scripts/build-sfx.py). Characters with no theme get a fallback track from another Genshin album.
+
+### Easter eggs
+
+Details in [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md).
+
+- Zhongli on the coin flip, which will become a Mora coin: on a random chance, one of his voice lines about Mora with one of his emotes.
+- Venti when time is added to a team's clock during the draft: his emote pops up and says "Ehe!".
+- Istaroth during the prep timer. The form is still undecided.
 
 ## Docs
 
@@ -106,6 +112,7 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 - [docs/CLEAR_TIMES_PHASE.md](docs/CLEAR_TIMES_PHASE.md): the Clear Times and Winner spec.
 - [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): online play: design, decisions, build status, and Firebase setup (§12.2).
 - [docs/FORMATS.md](docs/FORMATS.md): formats: what one is and how to add one.
+- [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md): planned easter eggs.
 - [docs/Modularity.md](docs/Modularity.md): how screens could become modular parts that formats switch off or extend (analysis, not built yet).
 - [docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md): the design system and the UI/UX review log.
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.

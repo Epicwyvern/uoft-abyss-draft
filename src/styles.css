@@ -372,8 +372,6 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
 .screen-head h1 { font-family: var(--font-display); font-size: 3rem; margin: 0; color: var(--cream); letter-spacing: 0.05em; text-shadow: 0 0 2rem rgba(211, 188, 142, 0.35); }
 .screen-head .kicker { color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.82rem; }
 .screen-head .g-rule { width: min(34rem, 80%); margin-top: 0.4rem; }
-.screen-head .head-meta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; }
-/* Draft Setup's way back to the main menu, at the top left of its header. */
 .screen-head { position: relative; }
 
 /* Game-menu panel: slate, a hairline frame drawn just inside the edge. */
@@ -388,32 +386,6 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
 .card::before { content: ''; position: absolute; inset: 0.3rem; border: 1px solid var(--line); border-radius: 0.2rem; pointer-events: none; }
 .card > h2 { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem; }
 .card > h2::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-gold), transparent); }
-
-.field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--muted); }
-.field input, .field select { color: var(--text); }
-.field.wide { width: 100%; }
-.field.points { width: 9rem; }
-.radio { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.45rem; cursor: pointer; }
-
-/* ---------- setup ---------- */
-.team-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); gap: 1.1rem; }
-.team-card { display: flex; flex-direction: column; gap: 0.7rem; }
-.team-card .team-key { display: flex; align-items: baseline; justify-content: space-between; }
-.player-row { display: flex; gap: 0.7rem; align-items: flex-end; }
-.player-row .field:first-child { flex: 1; }
-.total { margin: 0; display: flex; align-items: baseline; gap: 0.5rem; color: var(--muted); }
-.total strong { font-weight: normal; color: var(--gold-hi); font-size: 1.5rem; }
-.bonus-summary { font-size: 1.1rem; padding: 0.7rem 1rem; border-radius: var(--radius); background: var(--inset); margin: 0.7rem 0; }
-.settings-foot { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
-.load-match { display: inline-flex; }
-.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr)); gap: 1.1rem; }
-
-.ruleset-editor { margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
-.editor-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
-.order-list { margin: 0 0 0.5rem; padding-left: 1.8rem; display: flex; flex-direction: column; gap: 0.3rem; max-height: 26rem; overflow: auto; }
-.order-list li { display: flex; gap: 0.3rem; align-items: center; }
-.tier-table input { width: 5rem; }
-.json-io { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
 
 /* ---------- coin flip ---------- */
 .coinflip, .prep { align-items: center; text-align: center; }

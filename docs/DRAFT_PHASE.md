@@ -29,8 +29,8 @@ One host runs the app in a browser and screen-shares it over Discord, clicking w
 
 Rules may change between tournaments, so **every rule parameter lives in one `Ruleset` object**. The draft engine only reads it, and nothing in the components hardcodes a rule. This covers the snake order, ban counts, bonus table, Traveler limit and timer lengths.
 
-- **Default ruleset:** `src/config/defaultRuleset.ts`, matching the 7.2a rules doc.
-- **Editable:** an "Advanced / Rules" section on the settings screen exposes the values. 🟡 Later: import/export a ruleset as JSON so a changed rule set can be saved and reused.
+- **Default ruleset:** `defaultRuleset` in `src/config/ruleset.ts`, matching the 7.2a rules doc.
+- **Set per match:** Match Setup's Rules has the values a host changes per match (draft clock, prep time, Traveler, bonus bans). The rest is the format's data. The in-app rules editor and its JSON import and export were removed in 0.1.6.
 - **Recorded:** each match stores a copy of the ruleset it was played with, so history stays accurate when the rules change later.
 - **Unit tests** run against the ruleset, so a rule edit that breaks the engine is caught.
 
@@ -59,9 +59,8 @@ type BonusTier  = { minDiff: number; joker: number; extra: number };   // tier a
 | **Team A / Team B** | Name + 2 player names each. These are **not yet Team 1/2**; the coin flip decides sides. |
 | Points | Per player (summed) or team total. Drives the **suggested** bonus bans. |
 | Bonus bans | Which team (A, B or none), joker count, extra count. Pre-filled from points via the ruleset table; the host can override everything. |
-| Timers | Per-team clock (default 5:00), prep on/off + length (default 5:00) |
+| Timers | Per-team clock (default 10:00), prep on/off + length (default 5:00) |
 | Traveler display | `both` (default) or `byTeam` (§6) 🟡 |
-| Advanced / Rules | The ruleset values (§2) |
 
 **Start Draft** checks the settings, then goes to the coin flip.
 
@@ -234,7 +233,7 @@ Images load **directly from Enka**. Every character stores `enkaId` + `assetName
 
 1. ✅ Set up Vite 6 + React 19 + TypeScript (pinned for Node 20.17). Traveler banner is in `public/assets/traveler/`.
 2. ✅ `src/config/ruleset.ts` + the engine (`src/engine/`: draft, match reducer, bonus), with **50 unit tests** covering §4.
-3. ✅ Settings screen (0a), including the advanced ruleset editor (draft order, bonus table, ban order, JSON import/export).
+3. ✅ Settings screen (0a), including the advanced ruleset editor (draft order, bonus table, ban order, JSON import/export). Replaced by Match Setup in 0.1.6, without the editor.
 4. ✅ Coin flip (0b): random calls, flip animation, winner picks a side, re-flip, manual sides.
 5. ✅ Prep screen and draft screen: full flow, undo, chess clock (pause, ±10s, freezes red), autosave, reset and new match.
 6. ✅ Enka images via `assetUrls()`: background preloading, fallback tile, Traveler split.

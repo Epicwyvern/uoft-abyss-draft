@@ -70,7 +70,7 @@ export function preloadAll(urls: string[], onProgress: (p: PreloadProgress) => v
 
 /**
  * Every character's grid card and side bust, then the heavy splash art the pick/ban cut-ins use.
- * Runs once per page load, whichever screen asks first (setup, lobby or draft).
+ * Runs once per page load, whichever screen asks first (Match Setup, for every viewer, or the draft).
  */
 export function preloadCharacterArt(onProgress: (p: PreloadProgress) => void = () => {}) {
   preloadAll(

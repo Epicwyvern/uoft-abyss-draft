@@ -2,6 +2,16 @@
 
 What changed in each version of UofT Spiral Abyss Draft, newest first. The [README](../README.md) describes the current version.
 
+## 0.1.6
+
+Released December 6, 2026.
+
+- **Match Setup** replaces Draft Setup. The two teams sit side by side with the bonus bans the points give between them, one line says what's still needed, and **Start match** stays off until it's all in. **Rules** slides down to the game's settings list (draft clock, prep time, Traveler, bonus bans, and the online options) with a card explaining the selected rule.
+- **Local or online** is a switch in the footer. Online, **Start match** opens the **Connection Check**: each team's card with its link and a Joined → Ready track, and the broadcast link with **Open**. Teams and the broadcast see the same screen instead of the old lobby, and teams press **Ready** there.
+- **Draft clock** defaults to 10:00 a team (was 5:00), settable from 1:00 to 20:00. **New match** on the results screen now starts from the format's rules instead of copying the last match's.
+- **Removed: the tournament rules editor** (draft order, points table, the other per-format numbers, and ruleset JSON import and export). A format's rules are set in its data.
+- **New controls** from the Match Setup design work, for the screens still to be reviewed: the star switch for choices between named options, and the settings list with its detail card ([DESIGN_GUIDELINES.md](DESIGN_GUIDELINES.md) §7). Their animations use the Motion library.
+
 ## 0.1.5
 
 Released December 3, 2026.

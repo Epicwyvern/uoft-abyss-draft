@@ -61,8 +61,8 @@ Most format differences are already handled by the rules, because screens draw w
 | `VerificationScreen.tsx` | 664 | swap source, drag, drop target, recap highlight, popover, weapon or artifact picker | header, team panel (chamber columns, cost badges, weapon and artifact tiles), lock and continue bar, popover menu, custom level, pickers, recap |
 | `ClearTimesScreen.tsx` | 515 | abyss fetch status, editing run, note editor | info chips, scoreboard with lead, chamber lanes (ley line disorder, player cards, time boxes, resets, notes, enemies), footer actions |
 | `WinnerScreen.tsx` | 196 | count-up | head, team cards, final totals, margin, run table, actions |
-| `SettingsScreen.tsx` | 334 | — | match label, team cards, bonus bans, timers and display, online play, advanced rules |
-| Coin flip / Prep / Lobby | 144 / 68 / 69 | small | small |
+| `MatchSetup.tsx` | 732 | view, phase, Local/Online, selected rule, ruleset dialog | header, team cards (form, then detail card), bonus bans, status line, rules pill, rules list and detail card, footer, Connection Check links and tracks |
+| Coin flip / Prep | 144 / 68 | small | small |
 
 In each big screen the parts depend on each other through the top component's state. In Draft, for example:
 - hovering a grid tile previews it in the current pick slot and the splash;
@@ -84,7 +84,7 @@ Removing a part today means editing that 600-line file, and a format-specific ch
 - **Two teams and two sides** (A/B, T1/T2) run through everything. That is a reasonable constant, not something to abstract now.
 - **The ruleset is a single fixed shape.** Draft fields sit at the top level (`draftOrder`, `bonusBanTable`, `timers`), while verification and clear-time rules have their own sections.
 
-**Screens import each other's helpers.** `teamLabel` comes from `SettingsScreen`; `chamberLineup` and `formatAbyssDates` come from `ClearTimesScreen`.
+**Screens import each other's helpers.** `chamberLineup` and `formatAbyssDates` come from `ClearTimesScreen`.
 
 **No UI tests.** Only the engine and online layers are tested. A refactor of the screens has to be checked visually (§7, phase 0).
 
@@ -262,7 +262,7 @@ Hiding the ban bar in a format whose rules have bans would let bans happen invis
 - Each ruleset feature declares what the UI must provide. For example, any ban step requires `ui:bans`; bonus tables require `ui:bonus`.
 - Each part declares what it `provides`.
 - **A test per format** resolves every screen config against the format's default ruleset and fails if a requirement has no visible part.
-- The same check runs in Draft Setup when the host edits the rules, as a warning ("this format hides bans, but the rules now have 2").
+- The same check runs in Match Setup when the host edits the rules, as a warning ("this format hides bans, but the rules now have 2").
 
 ### 5.6 Styling
 

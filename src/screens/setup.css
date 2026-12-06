@@ -1,0 +1,215 @@
+/* Match Setup and its Connection Check (screens/MatchSetup.tsx). Settings rows, the detail card and the
+   segmented control are shared components with their own stylesheets. */
+
+/* ================= two views on one stage ================= */
+/* The screen fills the window above the console bar; the stage holds both views, one above the other. */
+.ms { position: fixed; left: 0; right: 0; top: 0; bottom: var(--console-bar-h, 0px); z-index: 1; overflow: hidden; animation: ms-in 0.4s var(--ease-out) both; }
+@keyframes ms-in { from { opacity: 0; } }
+.ms-stage { position: absolute; inset: 0; transition: transform 0.8s cubic-bezier(0.65, 0, 0.25, 1); }
+.ms[data-view='rules'] .ms-stage { transform: translateY(-100%); }
+.ms-page { position: absolute; left: 0; right: 0; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 1.7rem 6rem 7.6rem; }
+.ms-page.p-rules { top: 100%; }
+.ms-page .round.corner { position: absolute; }
+.ms .screen-head { margin: 0; gap: 0.3rem; }
+.ms .screen-head h1 { font-size: 2.8rem; }
+.ms .p-body { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.4rem; }
+/* The rules list hangs from the top, so a group closing only moves what's below it. */
+.ms .p-rules .p-body { justify-content: flex-start; padding-top: 3.2rem; }
+/* Content that isn't on screen fades back as the stage moves. */
+.ms-page > * { transition: opacity 0.6s; }
+.ms[data-view='rules'] .p-over > *, .ms[data-view='overview'] .p-rules > * { opacity: 0.25; }
+@media (prefers-reduced-motion: reduce) { .ms-stage { transition: none; } }
+
+/* ---------- a labelled field: the label sits inside the box, so it always reads as something to type into ---------- */
+.su-tag { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; min-width: 0;
+  padding: 0.5rem 1rem 0.55rem; border-radius: var(--radius); cursor: text;
+  background: rgba(9, 11, 23, 0.55); box-shadow: inset 0 0 0 1px var(--line-2); transition: box-shadow 0.15s, background 0.15s; }
+.su-tag:hover { box-shadow: inset 0 0 0 1px rgba(236, 229, 216, 0.45); }
+.su-tag:focus-within { background: rgba(9, 11, 23, 0.7); box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 0.2rem rgba(211, 188, 142, 0.18); }
+.su-tag-k { font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); pointer-events: none; }
+.su-tag input { width: 100%; background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none !important; outline: none;
+  font-size: var(--fs-lg); color: var(--text); text-overflow: ellipsis; }
+.su-tag input::placeholder { color: var(--faint); }
+.su-tag.big { padding: 0.5rem 1.1rem 0.6rem; }
+.su-tag.big input { font-size: 1.6rem; line-height: 1.2; color: var(--cream); }
+.su-tag input[readonly] { cursor: default; }
+
+/* ---------- board: two team slots, the comparison between ---------- */
+.su-board { display: grid; grid-template-columns: minmax(0, 1fr) 19rem minmax(0, 1fr); align-items: stretch; }
+.su-team { position: relative; display: flex; flex-direction: column; gap: 0.55rem; min-width: 0;
+  padding: 1.15rem 1.35rem 1rem; border-radius: var(--radius);
+  background: var(--panel); border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: var(--shadow); transition: box-shadow 0.35s; }
+.su-team::before { content: ''; position: absolute; inset: 0.3rem; border: 1px solid var(--line); border-radius: 0.2rem; pointer-events: none; transition: border-color 0.35s; }
+.su-team.complete::before { border-color: var(--line-gold); }
+.su-team.complete { box-shadow: var(--shadow), 0 0 2rem rgba(211, 188, 142, 0.08); }
+.su-heads { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; padding: 0.2rem 0 0 1.1rem; color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; }
+.su-heads span:last-child { text-align: right; padding-right: 1rem; }
+
+/* A player row: one chunky selectable row. Focus turns it cream with dark ink, the game's selected list item. */
+.su-row { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; align-items: center; height: 3.1rem; border-radius: var(--radius);
+  background: rgba(9, 11, 23, 0.5); box-shadow: inset 0 0 0 1px var(--line); cursor: text;
+  transition: background 0.3s, box-shadow 0.3s, height 0.45s var(--ease-out), padding 0.45s var(--ease-out); }
+.su-row:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+.su-row:focus-within { background: var(--cream); box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.35), 0 0 1.4rem rgba(255, 236, 190, 0.28); }
+.su-row input { min-width: 0; height: 100%; display: flex; align-items: center; background: transparent; border: none; border-radius: 0; box-shadow: none !important; outline: none;
+  font-size: var(--fs-lg); color: var(--text); padding: 0 0.9rem 0 1.1rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.su-row input::placeholder { color: var(--faint); }
+.su-row:focus-within input { color: var(--on-cream); }
+.su-row:focus-within input::placeholder { color: #a39c8e; }
+.su-pts { display: flex; align-items: center; justify-content: flex-end; height: 100%; border-left: 1px solid var(--line); transition: border-color 0.15s; }
+.su-row:focus-within .su-pts { border-color: rgba(73, 83, 102, 0.25); }
+.su-pts input { width: 100%; text-align: right; padding-right: 0.35rem; font-variant-numeric: tabular-nums; }
+.su-pts i { font-style: normal; font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding-right: 1rem; }
+.su-row:focus-within .su-pts i { color: #8d8676; }
+
+.su-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.1rem 0.2rem 0; }
+/* Status markers are four-point stars; diamonds are only for secondary bullets. */
+.su-state { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-sm); letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); }
+.su-state::before { content: ''; width: 0.95rem; height: 0.95rem; background: currentColor; opacity: 0.55;
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+.su-team.complete .su-state { color: var(--gold); }
+.su-team.complete .su-state::before { opacity: 1; background: linear-gradient(135deg, #f1d698, #b98a3e); animation: star-pop 0.5s var(--ease-out); }
+.su-total { white-space: nowrap; display: flex; align-items: baseline; gap: 0.7rem; color: var(--muted); font-size: var(--fs-sm); letter-spacing: 0.15em; text-transform: uppercase; }
+.su-total b { font-weight: normal; font-size: 2rem; line-height: 1; letter-spacing: 0; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+/* Not tabulated yet: a short rule at the digits' mid-height, not a font dash. */
+.su-total b.none { position: relative; width: 1.8rem; }
+.su-total b.none::after { content: ''; position: absolute; left: 0; right: 0; top: 58%; height: 2px; border-radius: 1px; background: var(--faint); }
+
+/* ---------- the comparison between the slots: read-only, the rules decide it ---------- */
+.su-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 0 0.8rem; text-align: center; }
+.su-vs { display: none; font-family: var(--font-display); font-size: 2.8rem; line-height: 1; color: var(--gold); opacity: 0.85; text-shadow: 0 0 1.6rem rgba(211, 188, 142, 0.35); }
+.su-kicker { display: flex; align-items: center; gap: 0.7rem; color: var(--gold); font-size: var(--fs-sm); letter-spacing: 0.25em; text-transform: uppercase; }
+.su-kicker::before, .su-kicker::after { content: ''; width: 1.6rem; height: 1px; background: linear-gradient(90deg, transparent, var(--line-gold)); }
+.su-kicker::after { transform: scaleX(-1); }
+.su-bonus { display: grid; grid-template-rows: auto 6rem auto; justify-items: center; align-items: center; gap: 1rem; width: 100%; }
+.su-result { display: grid; grid-template-columns: 1.2rem auto 1.2rem; align-items: center; gap: 0.7rem; }
+.su-stats { display: flex; gap: 2rem; }
+.su-stat { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.su-stat b { font-weight: normal; font-size: 3.2rem; line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums; }
+.su-stat.joker b { color: var(--amber); }
+.su-stat span { font-size: var(--fs-sm); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); }
+.su-stat.zero b, .su-stat.zero span { color: var(--faint); }
+.su-none { grid-column: 1 / -1; font-size: var(--fs-xl); color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; }
+.su-arrow { display: block; width: 0.9rem; height: 1.5rem; background: var(--gold); justify-self: center; filter: drop-shadow(0 0 0.4rem rgba(211, 188, 142, 0.6)); animation: su-nudge 1.6s ease-in-out infinite; }
+.su-arrow.l { clip-path: polygon(100% 0, 0 50%, 100% 100%); --dx: -0.25rem; }
+.su-arrow.r { clip-path: polygon(0 0, 100% 50%, 0 100%); --dx: 0.25rem; }
+@keyframes su-nudge { 50% { transform: translateX(var(--dx)); } }
+@media (prefers-reduced-motion: reduce) { .su-arrow { animation: none; } }
+.su-why { max-width: 15rem; color: var(--muted); font-size: var(--fs-md); line-height: 1.4; min-height: 2.8em; display: flex; align-items: flex-start; justify-content: center; }
+.su-why .tag { color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; font-size: var(--fs-xs); }
+
+/* ---------- the rules pill: Smash's long rules bar. The whole pill is one button down to the Rules view. ---------- */
+.ov-rules-wrap > div { display: flex; justify-content: center; }
+button.su-pill { min-height: 3rem; padding: 0.3rem 1.9rem 0.3rem 0.35rem; justify-content: flex-start; gap: 0; font-size: var(--fs-md); }
+button.su-pill::after { display: none; }
+button.su-pill .g-disc { width: 2.4rem; height: 2.4rem; margin-right: 0.9rem; }
+.su-pill .pk { font-size: 1.2rem; color: var(--on-cream); padding-right: 1.2rem; border-right: 1px solid rgba(73, 83, 102, 0.3); align-self: stretch; display: flex; align-items: center; }
+.su-pill .items { display: flex; align-items: center; gap: 2.4rem; padding-left: 1.3rem; white-space: nowrap; }
+.su-pill .it { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.su-pill .it span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: #8a8270; }
+.su-pill .it b { font-weight: normal; color: #2f3036; font-size: var(--fs-md); line-height: 1.2; }
+
+/* ================= the rules view ================= */
+.r-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 30rem; gap: 2.4rem; width: min(96rem, 100%); align-self: center; align-items: start; }
+.r-desc { position: sticky; top: 0; }
+
+/* ================= the footer: how the match runs, and Start. Stays put while the view slides. ================= */
+/* Left: back to the previous step (labelled). Right: what moves it forward. */
+.ms-ft { position: absolute; left: 0; right: 0; bottom: 0; height: 7.6rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 0 6rem; z-index: 3;
+  background: linear-gradient(0deg, rgba(6, 7, 16, 0.85), rgba(6, 7, 16, 0.55) 60%, transparent); }
+.ft-l, .ft-r { display: flex; align-items: center; gap: 1rem; }
+.ms-ft .k { color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; }
+.ms-ft .cc-in { animation: d-in 0.35s var(--ease-out) both; }
+@keyframes d-in { from { opacity: 0; transform: translateY(0.3rem); } }
+.ms button.primary.big { min-width: 15rem; }
+.ms button.cancel.big { font-size: 1.2rem; min-height: 3.2rem; padding-right: 2.4rem; }
+.ms button.cancel.big::before { width: 2.4rem; height: 2.4rem; margin-right: 0.8rem; }
+/* Online, Start leads to the Connection Check, so its mark becomes a network in the same yellow. */
+.ms button.primary.net::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6.5L6 16.5M12 6.5L18 16.5M6 17.5H18' fill='none' stroke='%23ffcb47' stroke-width='1.7'/%3E%3Ccircle cx='12' cy='5.6' r='2.5' fill='%23ffcb47'/%3E%3Ccircle cx='5.4' cy='17.6' r='2.5' fill='%23ffcb47'/%3E%3Ccircle cx='18.6' cy='17.6' r='2.5' fill='%23ffcb47'/%3E%3C/svg%3E") center / 56% 56% no-repeat, #2f3036;
+}
+/* What the step is waiting on: one line under the slots, the same at setup and at the Connection Check.
+   Its space is kept, so nothing moves when it clears. */
+.su-status-wrap { display: flex; justify-content: center; align-items: center; min-height: 2.4rem; }
+.su-status { margin: 0; font-size: var(--fs-md); color: var(--text); display: flex; align-items: center; gap: 0.2rem; text-align: center; }
+.su-status b { font-weight: normal; color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; margin-right: 0.6rem; }
+.su-status.ok b { color: var(--ok); }
+
+/* ================= Connection Check: the overview itself, with everything that's set folded away ================= */
+/* The match label and the rules pill collapse rather than vanish. */
+.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.55s var(--ease-out), opacity 0.35s, margin 0.55s var(--ease-out); }
+.fold > * { min-height: 0; }
+.ms[data-phase='connect'] .fold { grid-template-rows: 0fr; opacity: 0; margin-top: -1.4rem; pointer-events: none; }
+.ms[data-phase='connect'] .fold > * { overflow: hidden; }
+.su-label-wrap { justify-items: center; }
+.su-label-wrap > * { width: min(46rem, 100%); }
+/* At the Connection Check the label stays (if there is one), losing its box like the team names do. */
+.ms[data-phase='connect'] .su-label-wrap:not(.empty) { grid-template-rows: 1fr; opacity: 1; margin-top: -0.4rem; }
+.ms[data-phase='connect'] .su-label-wrap:not(.empty) > * { overflow: visible; }
+.ms[data-phase='connect'] .su-label, .ms[data-phase='connect'] .su-label:hover { background: transparent; box-shadow: none; padding: 0; cursor: default; }
+.ms[data-phase='connect'] .su-label .su-tag-k { display: none; }
+.ms[data-phase='connect'] .su-label input { text-align: center; font-size: var(--fs-xl); color: var(--cream); letter-spacing: 0.04em; }
+.ms[data-phase='connect'] .su-bonus, .ms[data-phase='connect'] .su-heads, .ms[data-phase='connect'] .su-foot { display: none; }
+.ms[data-phase='connect'] .su-vs { display: block; font-size: 3.4rem; }
+
+/* Nothing here is editable, so each team becomes a detail card like the rules' explanation card:
+   the team name on a dark band, the roster on cream, and (host only) its link on a dark band underneath. */
+.ms[data-phase='connect'] .su-team { padding: 0; gap: 0; border-radius: 0.7rem; border: none; background: var(--cream);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.4); transition: box-shadow 0.35s, background 0.35s; }
+.ms[data-phase='connect'] .su-team::before { display: none; }
+.su-tag.big { transition: background 0.3s, box-shadow 0.3s, padding 0.45s var(--ease-out); }
+.ms[data-phase='connect'] .su-tag.big, .ms[data-phase='connect'] .su-tag.big:hover, .ms[data-phase='connect'] .su-tag.big:focus-within {
+  overflow: hidden; padding: 1.1rem 1.7rem 1rem; border-radius: 0.7rem 0.7rem 0 0; cursor: default;
+  background: linear-gradient(115deg, #363d50 0%, #4b5270 65%, #66667d 100%); box-shadow: inset 0 -0.15rem 0 rgba(211, 188, 142, 0.7); }
+.ms[data-phase='connect'] .su-tag.big::after { content: ''; position: absolute; right: -1.4rem; top: calc(50% - 3.6rem); width: 7.2rem; height: 7.2rem; background: rgba(236, 229, 216, 0.07);
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+.ms[data-phase='connect'] .su-tag.big .su-tag-k { display: none; }
+.ms[data-phase='connect'] .su-tag.big input { color: #fff; }
+.ms[data-phase='connect'] .su-team.ready .su-tag.big { box-shadow: inset 0 -0.15rem 0 var(--ok); }
+.ms[data-phase='connect'] .su-row, .ms[data-phase='connect'] .su-row:hover, .ms[data-phase='connect'] .su-row:focus-within {
+  margin: 0 1.7rem; height: 2.9rem; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid rgba(73, 83, 102, 0.16); cursor: default; }
+.ms[data-phase='connect'] .su-heads + .su-row { margin-top: 0.3rem; border-top: none; }
+.ms[data-phase='connect'] .su-row input { padding-left: 0; color: #2f3036; }
+.ms[data-phase='connect'] .su-pts, .ms[data-phase='connect'] .su-row:focus-within .su-pts { border-left: none; }
+.ms[data-phase='connect'] .su-pts i, .ms[data-phase='connect'] .su-row:focus-within .su-pts i { padding-right: 0; color: #8a8270; }
+.su-conn { display: none; flex-direction: column; }
+.ms[data-phase='connect'] .su-conn { display: flex; animation: d-in 0.45s 0.15s var(--ease-out) both; }
+/* On a team's own link, its card is marked. */
+.su-you { display: none; position: absolute; top: -0.8rem; left: 1.4rem; z-index: 1; padding: 0.15rem 0.8rem; border-radius: 999px;
+  background: var(--gold); color: var(--on-cream); font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; box-shadow: 0 0.15rem 0.6rem rgba(0, 0, 0, 0.4); }
+.ms[data-viewer='team'] .su-team.me .su-you { display: block; }
+.ms[data-viewer='team'] .su-team.me { box-shadow: var(--shadow), 0 0 0 1px rgba(211, 188, 142, 0.45), 0 0 2.4rem rgba(211, 188, 142, 0.12); }
+
+/* A link: the address in a slim pill, then its tools at the same height. */
+.su-link { display: flex; gap: 0.6rem; align-items: center; }
+.su-url { flex: 1; min-width: 0; height: 2.5rem; line-height: 2.5rem; display: block; padding: 0 1.1rem; border-radius: 999px;
+  background: rgba(9, 11, 23, 0.55); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-sm); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: all; transition: color 0.4s, box-shadow 0.4s; }
+.su-url.fresh { color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--line-gold); }
+.su-link button.action { flex: none; padding-right: 1.2rem; }
+.su-team .su-link { order: 2; padding: 0.75rem 1rem 0.75rem 1.3rem; border-radius: 0 0 0.7rem 0.7rem; background: linear-gradient(115deg, #2c3243, #3b4157); }
+
+/* The broadcast window's link: host only, under the slots. */
+.cc-only { display: flex; justify-content: center; animation: d-in 0.45s 0.25s var(--ease-out) both; }
+.su-bc { display: flex; align-items: center; gap: 1rem; width: min(64rem, 100%); padding: 0.75rem 0.9rem 0.75rem 1.5rem; border-radius: var(--radius);
+  background: var(--panel); border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: var(--shadow); }
+.su-bc .k { color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; }
+.su-bc .bc-st { display: flex; align-items: center; gap: 0.5rem; min-width: 7rem; font-size: var(--fs-sm); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.su-bc .bc-st::before { content: ''; width: 0.95rem; height: 0.95rem; background: rgba(236, 229, 216, 0.25);
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+.su-bc .bc-st.on { color: var(--text); }
+.su-bc .bc-st.on::before { background: linear-gradient(135deg, #f1d698, #b98a3e); animation: star-pop 0.5s var(--ease-out); }
+.su-bc .su-link { flex: 1; min-width: 0; }
+
+/* The Joined → Ready track: four-point stars, gold when joined, green when ready; each pops in as it lights. */
+.su-track { order: 1; display: flex; align-items: center; gap: 0.8rem; margin: 0 1.7rem; padding: 0.85rem 0 1.1rem; border-top: 1px solid rgba(73, 83, 102, 0.16);
+  font-size: var(--fs-md); color: #8d8676; letter-spacing: 0.1em; text-transform: uppercase; }
+.su-track .su-st { display: flex; align-items: center; gap: 0.55rem; transition: color 0.3s; }
+.su-track .su-dot { width: 1.1rem; height: 1.1rem; background: rgba(73, 83, 102, 0.28); transition: background 0.3s;
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+.su-track .su-bar { flex: 1; height: 1px; background: rgba(73, 83, 102, 0.22); transition: background 0.3s; }
+.su-track .su-st.on { color: #3b4255; }
+.su-track .su-st.on .su-dot { background: linear-gradient(135deg, #f1d698, #b98a3e); animation: star-pop 0.5s var(--ease-out); }
+.su-track .su-st.ready.on { color: #3d8a4f; }
+.su-track .su-st.ready.on .su-dot { background: linear-gradient(135deg, #b6ebb2, #4f9e5f); }
+.su-track .su-bar.on { background: linear-gradient(90deg, #c9a24a, #5fae6c); }

@@ -17,7 +17,7 @@ export const abyss72: FormatDef = {
   ruleset: defaultRuleset,
   stages: ['settings', 'coinflip', 'prep', 'draft', 'verification', 'clearTimes', 'result'],
   stageNames: {
-    settings: 'Draft Setup',
+    settings: 'Match Setup',
     coinflip: 'the coin flip',
     prep: 'prep time',
     draft: 'the draft',
@@ -26,7 +26,7 @@ export const abyss72: FormatDef = {
     result: 'the winner screen',
   },
   stageTitles: {
-    settings: 'Draft Setup',
+    settings: 'Match Setup',
     coinflip: 'Coin Flip',
     prep: 'Prep Time',
     draft: 'Draft',

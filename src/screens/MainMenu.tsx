@@ -7,9 +7,8 @@ import { DisplayText } from '../components/DisplayText';
 import { askConfirm } from '../components/Modal';
 import { PRESENTATION } from '../config/presentation';
 import { CHARACTER_BY_ID } from '../data/characters';
-import { parseMatchFile, type Match } from '../engine/match';
+import { teamLabel, parseMatchFile, type Match } from '../engine/match';
 import { FORMATS, formatById, type FormatDef } from '../formats';
-import { teamLabel } from './SettingsScreen';
 import './menu.css';
 
 /** "Semis (Team A vs Team B)", or just the team names. */

@@ -18,13 +18,12 @@ import {
   type AbyssRoom,
   type ClearTimesState,
 } from '../engine/clearTimes';
-import type { Action, Match } from '../engine/match';
+import { teamLabel, type Action, type Match } from '../engine/match';
 import { deriveTeam } from '../engine/verification';
 import { useImageRetry } from '../hooks/useImageRetry';
 import { isHost, useRoom } from '../net/RoomContext';
 import { catalog } from '../state/useMatch';
 import { GIcon } from '../components/GIcon';
-import { teamLabel } from './SettingsScreen';
 import './clearTimes.css';
 
 interface Props {

@@ -1,24 +1,18 @@
-import { useRoom } from '../../net/RoomContext';
 import { ClearTimesScreen } from '../../screens/ClearTimesScreen';
 import { CoinFlipScreen } from '../../screens/CoinFlipScreen';
 import { DraftScreen } from '../../screens/DraftScreen';
-import { LobbyScreen } from '../../screens/LobbyScreen';
+import { MatchSetup } from '../../screens/MatchSetup';
 import { PrepScreen } from '../../screens/PrepScreen';
-import { SettingsScreen } from '../../screens/SettingsScreen';
 import { VerificationScreen } from '../../screens/VerificationScreen';
 import { WinnerScreen } from '../../screens/WinnerScreen';
 import type { StageScreensProps } from '../screens';
 
 /** 7.2 Spiral Abyss Tourney: one screen per stage. */
-export function Abyss72Screens({ match, dispatch, onGoOnline, onMenu }: StageScreensProps) {
-  const room = useRoom().mode;
+export function Abyss72Screens({ match, dispatch, onGoOnline, onMenu, onEndOnline }: StageScreensProps) {
   switch (match.stage) {
     case 'settings':
-      return room === 'team' || room === 'broadcast' ? (
-        <LobbyScreen match={match} />
-      ) : (
-        <SettingsScreen match={match} dispatch={dispatch} onGoOnline={onGoOnline} onMenu={onMenu} />
-      );
+      // Teams and the broadcast see its Connection Check.
+      return <MatchSetup match={match} dispatch={dispatch} onGoOnline={onGoOnline} onMenu={onMenu} onEndOnline={onEndOnline} />;
     case 'coinflip':
       return <CoinFlipScreen match={match} dispatch={dispatch} />;
     case 'prep':

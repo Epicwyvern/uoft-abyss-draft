@@ -105,7 +105,7 @@ export const defaultRuleset: Ruleset = {
   ],
   bonusBanOrder: ['joker', 'extra'],
   timers: {
-    perTeamSeconds: 300,
+    perTeamSeconds: 600,
     prepEnabled: true,
     prepSeconds: 300,
     runDuringBonusBans: false,

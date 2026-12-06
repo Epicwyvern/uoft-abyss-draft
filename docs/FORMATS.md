@@ -2,7 +2,7 @@
 
 A **format** is what a match is played under, for example **7.2 Spiral Abyss Tourney**. The format sets two things:
 - **The flow:** which stages the match has, in order, and the screen for each stage.
-- **The starting rules:** a ruleset, which the host can still change in Draft Setup.
+- **The starting rules:** a ruleset, which the host can still change in Match Setup.
 
 Formats can differ in almost everything: the draft and bans, points and costs, penalties, and how the winner is decided. The goal is to build a new one mostly from parts that already exist.
 
@@ -27,7 +27,7 @@ Formats can differ in almost everything: the draft and bans, points and costs, p
 ## Reusable parts
 
 - **Engine:** the draft snake and bonus bans (`engine/draft.ts`, `engine/bonus.ts`), lineup verification with costs and caps (`engine/verification.ts`), clear times and the result (`engine/clearTimes.ts`). All of them read their numbers from the ruleset.
-- **Screens:** Draft Setup, coin flip, prep, draft, Team Verification, Clear Times and Winner. Each takes `{ match, dispatch }`.
+- **Screens:** Match Setup, coin flip, prep, draft, Team Verification, Clear Times and Winner. Each takes `{ match, dispatch }`.
 - **Online play** (`src/net`) works on whatever the match holds, so it needs no change for a new format that reuses these stages.
 
 ## Adding a format

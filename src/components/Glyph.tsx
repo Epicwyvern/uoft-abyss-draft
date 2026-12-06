@@ -20,6 +20,10 @@ const GLYPHS = {
   close: 'M5.6 3.5L12 9.9 18.4 3.5 20.5 5.6 14.1 12 20.5 18.4 18.4 20.5 12 14.1 5.6 20.5 3.5 18.4 9.9 12 3.5 5.6Z',
   /** A bin: throw away (button.danger draws it in red; the same path is in styles.css). */
   trash: 'M9 2.5H15V4.5H20V7H4V4.5H9ZM5.5 8.5H18.5L17.3 20.2A1.5 1.5 0 0 1 15.8 21.5H8.2A1.5 1.5 0 0 1 6.7 20.2Z',
+  /** A ring that comes round to an arrowhead: make it again (New link). */
+  refresh: 'M19.25 9.62A8 8 0 1 1 10.61 5.12L10.24 3L15.39 5.75 11.49 10.09 11.11 7.98A5.1 5.1 0 1 0 16.62 10.84Z',
+  /** A box with an arrow leaving it: opens in a new window or tab (Open). Says where, not what kind. */
+  external: 'M3 6.5A1.5 1.5 0 014.5 5H11V7.5H5.5V18.5H16.5V13H19V19.5A1.5 1.5 0 0117.5 21H4.5A1.5 1.5 0 013 19.5ZM13.5 2.5H21.5V10.5L18.6 7.6 12.4 13.8 10.2 11.6 16.4 5.4Z',
 };
 export type GlyphName = keyof typeof GLYPHS;
 

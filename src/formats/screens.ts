@@ -10,6 +10,8 @@ export interface StageScreensProps {
   onGoOnline?: () => void;
   /** Offline app only: back to the main menu (the match stays saved). */
   onMenu?: () => void;
+  /** Online console only: end the room and carry on offline (the match stays saved). */
+  onEndOnline?: () => void;
 }
 
 /**

@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Waiting } from './components/Waiting';
-import { newMatch, newSettings, type Action, type Match } from './engine/match';
+import { teamLabel, newMatch, newSettings, type Match } from './engine/match';
 import type { FormatDef } from './formats';
-import { FORMAT_SCREENS } from './formats/screens';
+import { FORMAT_SCREENS, type StageScreensProps } from './formats/screens';
 import { RoomClient, type ClientSnapshot } from './net/client';
 import { ConsoleBar, Toast } from './net/ConsoleBar';
 import { getRelay } from './net/createRelay';
 import { HostRoom, sweepOldRooms } from './net/host';
-import { newRoomInfo, parseRoute, routeHash, type Route } from './net/protocol';
-import { LOCAL_ROOM, RoomContext, type RoomCtx } from './net/RoomContext';
+import { linkFor, newRoomInfo, parseRoute, routeHash, type Route, type RoomInfo } from './net/protocol';
+import { LOCAL_ROOM, RoomContext, type RoomCtx, type RoomLinks } from './net/RoomContext';
 import {
   appDeps,
   forgetRoom,
@@ -21,7 +21,6 @@ import {
   useMatch,
 } from './state/useMatch';
 import { FormatSelect, MainMenu } from './screens/MainMenu';
-import { teamLabel } from './screens/SettingsScreen';
 import { GIcon } from './components/GIcon';
 import { PRESENTATION } from './config/presentation';
 
@@ -46,7 +45,7 @@ export default function App() {
 }
 
 /** The match's format draws the screen for its stage (src/formats/screens.ts). */
-function MatchScreens(props: { match: Match; dispatch: (a: Action) => void; onGoOnline?: () => void; onMenu?: () => void }) {
+function MatchScreens(props: StageScreensProps) {
   const Screens = FORMAT_SCREENS[props.match.format];
   if (!Screens) {
     return (
@@ -64,7 +63,7 @@ function MatchScreens(props: { match: Match; dispatch: (a: Action) => void; onGo
 
 type LocalScreen = 'menu' | 'formats' | 'match';
 
-/** Main menu → format → Draft Setup → the match. The match itself autosaves; a refresh stays put. */
+/** Main menu → format → Match Setup → the match. The match itself autosaves; a refresh stays put. */
 function LocalApp() {
   const [match, dispatch] = useMatch();
   const [screen, setScreenState] = useState<LocalScreen>(() => (loadLocalView() === 'match' && loadSavedMatch() ? 'match' : 'menu'));
@@ -134,7 +133,20 @@ function ConsoleApp({ route }: { route: Route }) {
 
 function ConsoleView({ host }: { host: HostRoom }) {
   const snap = useSyncExternalStore(host.subscribe, host.getSnapshot);
-  const { view, state, connected } = snap;
+  const { view, state, connected, broadcastConnected } = snap;
+  // Bumped when a link is replaced (here or in the console bar), so the screens read the new one.
+  const [linkGen, setLinkGen] = useState(0);
+  const onRoomChange = (room: RoomInfo) => {
+    saveRoom(room);
+    setLinkGen((n) => n + 1);
+  };
+  const links: RoomLinks = useMemo(
+    () => ({
+      url: (v) => linkFor(host.room, v),
+      reissue: (v) => onRoomChange(host.reissue(v)),
+    }),
+    [host, linkGen],
+  );
 
   // Keep a copy in this browser, so "End online" (or an outage) never loses the match.
   useEffect(() => saveMatch(state.match), [state.match]);
@@ -150,8 +162,10 @@ function ConsoleView({ host }: { host: HostRoom }) {
       hiddenLineups: view.hiddenLineups,
       frozenAt: null,
       send: () => {},
+      broadcastConnected,
+      links,
     }),
-    [view, state.ready, state.paused, connected],
+    [view, state.ready, state.paused, connected, broadcastConnected, links],
   );
 
   // Room at the bottom of every screen for the console bar.
@@ -170,9 +184,9 @@ function ConsoleView({ host }: { host: HostRoom }) {
   return (
     <RoomContext.Provider value={ctx}>
       {state.paused && <div className="net-banner"><GIcon name="pause" /> Paused: clocks and team input are stopped</div>}
-      <MatchScreens match={view.match} dispatch={(a) => host.dispatch(a)} />
+      <MatchScreens match={view.match} dispatch={(a) => host.dispatch(a)} onEndOnline={end} />
       <Toast notice={snap.refusal} />
-      <ConsoleBar host={host} snap={snap} onRoomChange={saveRoom} onEnd={end} />
+      <ConsoleBar host={host} snap={snap} onRoomChange={onRoomChange} onEnd={end} />
     </RoomContext.Provider>
   );
 }
@@ -219,6 +233,8 @@ function ClientView({ client }: { client: RoomClient }) {
             hiddenLineups: view.hiddenLineups,
             frozenAt: hostDown ? host!.at : null,
             send: (req) => client.send(req),
+            broadcastConnected: false,
+            links: null,
           }
         : null,
     [view, team, hostDown, host, client],

@@ -3,12 +3,12 @@ import { askConfirm } from '../components/Modal';
 import type { Side } from '../config/ruleset';
 import { CharacterArt } from '../components/CharacterArt';
 import { matchResult, runLabel } from '../engine/clearTimes';
-import type { Action, Match } from '../engine/match';
+import { teamLabel, type Action, type Match } from '../engine/match';
+import { formatById } from '../formats';
 import { isHost, useRoom } from '../net/RoomContext';
 import { exportMatchJson } from '../state/useMatch';
 import { chamberLineup, formatAbyssDates } from './ClearTimesScreen';
 import { GIcon } from '../components/GIcon';
-import { teamLabel } from './SettingsScreen';
 import './clearTimes.css';
 
 interface Props {
@@ -187,7 +187,8 @@ export function WinnerScreen({ match, dispatch }: Props) {
                   body: 'This match is cleared from the app. Download it first to keep it.',
                   confirm: 'Clear and start new',
                 });
-                if (ok) dispatch({ type: 'newMatch', keepSettings: false });
+                // New teams, so the format's current rules (its default draft clock and so on), not this match's.
+                if (ok) dispatch({ type: 'newMatch', keepSettings: false, ruleset: formatById(match.format)?.ruleset });
               }}
             >
               New match

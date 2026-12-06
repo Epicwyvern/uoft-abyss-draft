@@ -203,7 +203,7 @@ These are per-match settings, not ruleset rules. They change what people see, no
 
 ```
 Console creates the match (settings, ruleset, visibility) → room + role links
-  → Lobby: each team connects and presses Ready; console sees who is connected
+  → Connection Check: each team connects and presses Ready; everyone sees who has joined and who is ready
   → Coin flip: the host's console flips (random in the host's browser; the host is trusted) ✅
   → Side choice: the winning team picks Team 1 or Team 2 on its own client ✅ (the console can override)
   → Prep timer
@@ -214,7 +214,7 @@ Console creates the match (settings, ruleset, visibility) → room + role links
   → Match saved to the archive (§10)
 ```
 
-### 6.1 Lobby, ready and connection checks ✅
+### 6.1 Connection Check: ready and connection status ✅
 
 - Each client shows its **connection status**. The console shows for each team whether it's connected, and whether it's ready.
 - **Ready check:** both teams press Ready before the console can start the prep timer or draft. The host can override this.
@@ -290,7 +290,7 @@ interface MatchDocument {
 | `hover` | ✅ | ✅ on its turn | Never logged; filtered per §5.1 |
 | `lockIn` | ✅ any step | ✅ on its turn | Legality and freshness checks |
 | `undo`, `resetDraft` | ✅ | — | |
-| `ready` | override | ✅ | Lobby |
+| `ready` | override | ✅ | Connection Check |
 | `flipCoin` | ✅ | — | Random in the host's console |
 | `chooseSide` | ✅ override | ✅ coin-flip winner only | |
 | `prepToggle/Reset/Skip`, `clockAdjust`, `pause/resume` | ✅ | — | |
@@ -334,7 +334,7 @@ Supporting other tournaments relies on the same match format, so it's planned to
 
 **Plan:**
 - **Split game facts from tournament rules.** `characters.json` keeps the facts: element, rarity, weapon type and art. The ruleset gains a per-character table of costs, points, allowed constellations, `bannable` and `maxPerTeam`, plus weapon pools. Each match then carries everything it was played under.
-- **Ruleset presets as versioned files** (e.g. `rulesets/7.2a.json`), selectable in Settings, alongside JSON import and export.
+- **Ruleset presets as versioned files** (e.g. `rulesets/7.2a.json`), selectable in Settings.
 - **Named options for likely variations**, not a rules language. Each is an engine option with tests:
   - `allowMirrorPicks`
   - where bonus bans happen
@@ -362,7 +362,8 @@ Each step ships on its own and keeps the offline mode working.
 | Team / broadcast side | `src/net/client.ts` |
 | Relay interface + in-memory test relay; same-browser relay; Firebase relay | `src/net/relay.ts`, `localRelay.ts`, `firebaseRelay.ts` |
 | Links, paths, request and view types | `src/net/protocol.ts` |
-| Console bar (status, Pause, Links, Log, End online), lobby | `src/net/ConsoleBar.tsx`, `src/screens/LobbyScreen.tsx` |
+| Console bar (status, Pause, Links, Log, End online) | `src/net/ConsoleBar.tsx` |
+| Connection Check (links, Joined → Ready, Ready button) | `src/screens/MatchSetup.tsx` |
 | Security rules | `database.rules.json` |
 
 **Notes from the build:**
@@ -377,7 +378,7 @@ Each step ships on its own and keeps the offline mode working.
 3. **Build → Realtime Database → Create database**, location **United States (us-central1)**, start in **locked mode**.
 4. In the database's **Rules** tab, paste the contents of `database.rules.json` and **Publish**.
 5. **Project settings → Your apps → Web (`</>`)** → register the app (no hosting) → copy the `firebaseConfig` object into `src/net/firebaseConfig.ts`, replacing `null`.
-6. Push. The site rebuilds, and "Go online" now uses Firebase: team links work from any device.
+6. Push. The site rebuilds, and online matches now use Firebase: team links work from any device.
 
 ### 12.1 Testing ✅
 

@@ -1,8 +1,7 @@
 import { formatClock, useNow } from '../hooks/useNow';
-import { prepRemaining, type Action, type Match } from '../engine/match';
+import { teamLabel, prepRemaining, type Action, type Match } from '../engine/match';
 import { isHost, useRoom } from '../net/RoomContext';
 import { serverNow } from '../net/time';
-import { teamLabel } from './SettingsScreen';
 
 interface Props {
   match: Match;

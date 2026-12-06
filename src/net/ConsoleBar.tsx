@@ -1,6 +1,6 @@
+import { teamLabel } from '../engine/match';
 import { useEffect, useRef, useState } from 'react';
 import type { TeamKey } from '../engine/bonus';
-import { teamLabel } from '../screens/SettingsScreen';
 import type { HostRoom, HostSnapshot } from './host';
 import { linkFor, type RoomInfo } from './protocol';
 import { relayMode } from './createRelay';
@@ -17,7 +17,8 @@ type Panel = 'links' | 'log' | null;
 
 /** The host's online controls, floating over every screen (docs/MULTIPLAYER.md §3, §6.4, §7). */
 export function ConsoleBar({ host, snap, onRoomChange, onEnd }: Props) {
-  const [panel, setPanel] = useState<Panel>(snap.state.match.stage === 'settings' ? 'links' : null);
+  // Closed at first: at Match Setup the links are on the Connection Check's cards.
+  const [panel, setPanel] = useState<Panel>(null);
   const [ending, setEnding] = useState(false);
   const { state, connected, broadcastConnected } = snap;
   const settings = state.match.settings;
