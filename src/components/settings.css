@@ -52,6 +52,24 @@ button.set-arr:active:not(:disabled) { transform: scale(0.88); }
 button.set-arr:disabled { opacity: 0.2; cursor: default; }
 .set-val.locked .set-arr { opacity: 0; pointer-events: none; }
 
+/* A slider row: a thin track, gold up to the knob (the four-point star), the number after it. */
+.set-bar { display: flex; align-items: center; gap: 0.9rem; min-width: 0; height: 100%; padding: 0 0.2rem 0 0.9rem; cursor: pointer; touch-action: none; }
+.set-val.locked .set-bar { cursor: default; }
+.set-track { position: relative; flex: 1; height: 0.3rem; border-radius: 999px; background: rgba(59, 66, 85, 0.22); }
+.set-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #d9b56c, #b98a3e); transition: width 0.25s var(--ease-out); }
+.set-knob { position: absolute; top: 50%; width: 1.9rem; height: 1.9rem; margin: -0.95rem 0 0 -0.95rem;
+  filter: drop-shadow(0 0.1rem 0.15rem rgba(70, 48, 12, 0.5)); transition: left 0.25s var(--ease-out), transform 0.2s var(--ease-out); }
+.set-knob::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #f6e1aa, #c99a4a);
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat; }
+.set-bar.drag .set-fill, .set-bar.drag .set-knob { transition: none; }
+.set-bar:hover .set-knob, .set-bar.drag .set-knob { transform: scale(1.18); }
+.set-num { width: 2.2rem; flex: none; text-align: right; font-weight: normal; color: #3b4255; font-variant-numeric: tabular-nums; }
+.set-row.dim .set-fill { background: rgba(59, 66, 85, 0.3); }
+.set-row.dim .set-knob { filter: none; }
+.set-row.dim .set-knob::before { background: rgba(59, 66, 85, 0.35); }
+.set-row.dim .set-num { color: rgba(59, 66, 85, 0.6); }
+.set-val.locked .set-bar:hover .set-knob { transform: none; }
+
 /* The detail card: the game's item card, a dark title band over cream. */
 .d-card { position: relative; display: flex; flex-direction: column; min-height: 19rem; border-radius: 0.7rem; overflow: hidden;
   background: var(--cream); color: var(--on-cream); box-shadow: var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.4); }
@@ -66,6 +84,9 @@ button.set-arr:disabled { opacity: 0.2; cursor: default; }
 .d-v .g-spark { left: 0; top: calc(50% - 0.575rem); }
 .d-v .slide-v { flex: 1; font-size: 2.2rem; line-height: 1.2; color: #2f3036; }
 .d-p { margin: 0; color: #4f566b; font-size: var(--fs-md); line-height: 1.5; }
+/* An action on the card sits on cream, so the pill takes a firmer shadow to stand off it. */
+.d-act { display: flex; align-items: center; gap: 1.2rem; min-height: 3rem; margin-top: 0.3rem; }
+.d-act button.action { box-shadow: 0 0 0 1px rgba(73, 83, 102, 0.25), 0 0.2rem 0.6rem rgba(40, 30, 10, 0.3); }
 /* Secondary notes are diamonds; stars mark status. */
 .d-why { margin: auto 0 0; display: flex; gap: 0.65rem; padding-top: 0.9rem; border-top: 1px solid rgba(73, 83, 102, 0.18); color: #86703f; font-size: var(--fs-sm); line-height: 1.45; }
 .d-why::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; margin-top: 0.5em; transform: rotate(45deg); background: #c29a4c; }

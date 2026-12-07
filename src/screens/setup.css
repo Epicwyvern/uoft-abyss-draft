@@ -5,7 +5,7 @@
 /* The screen fills the window above the console bar; the stage holds both views, one above the other. */
 .ms { position: fixed; left: 0; right: 0; top: 0; bottom: var(--console-bar-h, 0px); z-index: 1; overflow: hidden; animation: ms-in 0.4s var(--ease-out) both; }
 @keyframes ms-in { from { opacity: 0; } }
-.ms-stage { position: absolute; inset: 0; transition: transform 0.8s cubic-bezier(0.65, 0, 0.25, 1); }
+.ms-stage { position: absolute; inset: 0; transition: transform var(--slide-dur) var(--slide-ease); }
 .ms[data-view='rules'] .ms-stage { transform: translateY(-100%); }
 .ms-page { position: absolute; left: 0; right: 0; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 1.7rem 6rem 7.6rem; }
 .ms-page.p-rules { top: 100%; }
@@ -42,11 +42,11 @@
 .su-team::before { content: ''; position: absolute; inset: 0.3rem; border: 1px solid var(--line); border-radius: 0.2rem; pointer-events: none; transition: border-color 0.35s; }
 .su-team.complete::before { border-color: var(--line-gold); }
 .su-team.complete { box-shadow: var(--shadow), 0 0 2rem rgba(211, 188, 142, 0.08); }
-.su-heads { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; padding: 0.2rem 0 0 1.1rem; color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; }
+.su-heads { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; padding: 0.2rem 0 0 1.1rem; color: var(--gold); font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; }
 .su-heads span:last-child { text-align: right; padding-right: 1rem; }
 
 /* A player row: one chunky selectable row. Focus turns it cream with dark ink, the game's selected list item. */
-.su-row { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; align-items: center; height: 3.1rem; border-radius: var(--radius);
+.su-row { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; align-items: center; height: 3.1rem; border-radius: var(--radius);
   background: rgba(9, 11, 23, 0.5); box-shadow: inset 0 0 0 1px var(--line); cursor: text;
   transition: background 0.3s, box-shadow 0.3s, height 0.45s var(--ease-out), padding 0.45s var(--ease-out); }
 .su-row:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
@@ -142,7 +142,11 @@ button.su-pill .g-disc { width: 2.4rem; height: 2.4rem; margin-right: 0.9rem; }
 .ms[data-phase='connect'] .fold { grid-template-rows: 0fr; opacity: 0; margin-top: -1.4rem; pointer-events: none; }
 .ms[data-phase='connect'] .fold > * { overflow: hidden; }
 .su-label-wrap { justify-items: center; }
-.su-label-wrap > * { width: min(46rem, 100%); }
+.su-label-wrap > * { width: min(52rem, 100%); }
+/* The label stands apart from the slots, like the rules pill below them, and a size up from the other fields. */
+.ms[data-phase='setup'] .su-label-wrap { margin-bottom: 2.2rem; }
+.su-label { padding: 0.6rem 1.3rem 0.7rem; }
+.su-label input { font-size: 1.45rem; line-height: 1.25; }
 /* At the Connection Check the label stays (if there is one), losing its box like the team names do. */
 .ms[data-phase='connect'] .su-label-wrap:not(.empty) { grid-template-rows: 1fr; opacity: 1; margin-top: -0.4rem; }
 .ms[data-phase='connect'] .su-label-wrap:not(.empty) > * { overflow: visible; }

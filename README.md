@@ -12,7 +12,7 @@ A match can run two ways:
 
 ## What it does
 
-- **Main menu and formats:** continue the saved match, start a draft in a format (one so far, **7.2 Spiral Abyss Tourney**), or load a match file.
+- **Main menu and formats:** continue the saved match, start a draft in a format (one so far, **7.2 Spiral Abyss Tourney**), load a match file, or open Settings (voice lines, interface sounds, credits).
 - **Match Setup (draft creation):** teams, players and points with the bonus bans they earn, the draft clock and prep timer, local or online, then the coin flip. Online, both teams and the broadcast check in on the same screen.
 - **Draft:** the full pick/ban order with bonus, joker and extra bans, per-team chess clocks, undo, and a cut-in with the character's voice line on every lock-in.
 - **Team Verification:** both lineups on one board, weapons, constellations, levels and artifacts, with live cost checks.
@@ -86,7 +86,6 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 ## Remaining work
 
 - A live online test of Clear Times and the winner screen with real teams.
-- Revisit the main menu, Settings and the format picker with the design work from Match Setup: Settings as a screen laid out like Rules, the star switch for the voice language, detail-card pop-ups such as Load a draft, and the format card's open item ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md), "Next").
 - Finish the screen-by-screen design review: the coin flip onwards ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md)).
 - Match export and a match archive, to replace the spreadsheet's Draft History tab ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) §10).
 - A weekly GitHub Action that checks image links and adds new characters, weapons and artifact sets.

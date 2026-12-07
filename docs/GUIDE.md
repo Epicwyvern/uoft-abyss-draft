@@ -8,8 +8,9 @@ The app opens on a main menu over the Spiral Abyss:
 - **Continue** reopens the match saved in this browser, showing its name, format and stage.
 - **Start a draft** asks for a format, then opens Match Setup with that format's rules. There is one format so far: **7.2 Spiral Abyss Tourney**.
 - **Load a draft** opens a downloaded match file.
+- **Settings** sets voice lines (on or off, language, volume, and **Test a line**) and interface sounds for this device, and shows the version and credits.
 
-Starting or loading over a match in progress asks first. A refresh stays where it was, and **Main menu** on Match Setup goes back without losing the match.
+The arrow at the top right of the format picker and Settings returns to the menu. Starting or loading over a match in progress asks first. A refresh stays where it was, and **Main menu** on Match Setup goes back without losing the match.
 
 A format decides a match's flow (stages and screens) and its starting rules. Every match and match file names its format. See [docs/FORMATS.md](FORMATS.md).
 

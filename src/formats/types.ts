@@ -15,8 +15,8 @@ export interface FormatDef {
   id: string;
   /** Shown on the format picker and the setup screen. */
   name: string;
-  /** One short line under the name. */
-  tagline: string;
+  /** The game mode it's played in, as the game names it ("Spiral Abyss", "Stygian Onslaught"). Leads the picker card with the players a side. */
+  endgame: string;
   /** A sentence or two: what the teams do. */
   summary: string;
   /** Art on the format picker (a URL). */

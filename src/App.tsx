@@ -20,7 +20,7 @@ import {
   saveRoom,
   useMatch,
 } from './state/useMatch';
-import { FormatSelect, MainMenu } from './screens/MainMenu';
+import { MainMenu } from './screens/MainMenu';
 import { GIcon } from './components/GIcon';
 import { PRESENTATION } from './config/presentation';
 
@@ -61,15 +61,15 @@ function MatchScreens(props: StageScreensProps) {
 
 // ---------- offline ----------
 
-type LocalScreen = 'menu' | 'formats' | 'match';
+type LocalScreen = 'menu' | 'match';
 
-/** Main menu → format → Match Setup → the match. The match itself autosaves; a refresh stays put. */
+/** Main menu (with the format picker one level down) → Match Setup → the match. The match itself autosaves; a refresh stays put. */
 function LocalApp() {
   const [match, dispatch] = useMatch();
   const [screen, setScreenState] = useState<LocalScreen>(() => (loadLocalView() === 'match' && loadSavedMatch() ? 'match' : 'menu'));
   const setScreen = (s: LocalScreen) => {
     setScreenState(s);
-    saveLocalView(s === 'match' ? 'match' : 'menu');
+    saveLocalView(s);
     scrollTo(0, 0);
   };
   // Read when a menu opens, after the autosave has run.
@@ -90,9 +90,7 @@ function LocalApp() {
   return (
     <RoomContext.Provider value={LOCAL_ROOM}>
       {screen === 'menu' ? (
-        <MainMenu saved={saved} onContinue={() => setScreen('match')} onStart={() => setScreen('formats')} onLoad={open} />
-      ) : screen === 'formats' ? (
-        <FormatSelect saved={saved} onPick={start} onBack={() => setScreen('menu')} />
+        <MainMenu saved={saved} onContinue={() => setScreen('match')} onPick={start} onLoad={open} />
       ) : (
         <MatchScreens match={match} dispatch={dispatch} onGoOnline={goOnline} onMenu={() => setScreen('menu')} />
       )}

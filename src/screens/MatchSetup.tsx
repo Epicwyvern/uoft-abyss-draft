@@ -460,7 +460,8 @@ export function MatchSetup({ match, dispatch, onGoOnline, onMenu, onEndOnline }:
           <>
             <div className="ft-l">
               {onMenu && (
-                <button className="cancel big" onClick={onMenu} title="The match stays saved; Continue picks it up">
+                <button className="action big" onClick={onMenu} title="The match stays saved; Continue picks it up">
+                  <Glyph name="back" tone="cancel" />
                   Main menu
                 </button>
               )}
@@ -485,7 +486,8 @@ export function MatchSetup({ match, dispatch, onGoOnline, onMenu, onEndOnline }:
           <>
             <div className="ft-l cc-in">
               {viewer === 'host' && (
-                <button className="cancel big" onClick={() => setPhase('setup')}>
+                <button className="action big" onClick={() => setPhase('setup')}>
+                  <Glyph name="back" tone="cancel" />
                   Back to setup
                 </button>
               )}

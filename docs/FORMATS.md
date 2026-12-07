@@ -17,7 +17,7 @@ Formats can differ in almost everything: the draft and bans, points and costs, p
 
 | File | What it holds |
 |---|---|
-| `src/formats/types.ts` | `FormatDef`: id, name, tagline, summary, picker art, default ruleset, stages, stage names, and the facts the picker shows (computed from the rules so they stay true). |
+| `src/formats/types.ts` | `FormatDef`: id, name, end-game mode ("Spiral Abyss"), summary, picker art, default ruleset, stages, stage names, and the facts the picker shows (computed from the rules so they stay true). |
 | `src/formats/index.ts` | The data registry, `FORMATS`. The engine uses it, for example to validate files. It holds no React. |
 | `src/formats/screens.ts` | The UI registry, `FORMAT_SCREENS`: format id → a component that draws the screen for `match.stage`. |
 | `src/formats/abyss72/` | The 7.2 tourney: `format.ts` (data) and `Screens.tsx` (its stage → screen switch). |

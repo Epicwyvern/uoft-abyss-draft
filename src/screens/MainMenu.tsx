@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { playSfx } from '../audio/sfx';
-import { AppSettings } from '../components/AppSettings';
 import { GIcon } from '../components/GIcon';
 import { Glyph, type GlyphName, type GlyphTone } from '../components/Glyph';
 import { DisplayText } from '../components/DisplayText';
 import { askConfirm } from '../components/Modal';
+import { Spark } from '../components/SettingsRows';
 import { PRESENTATION } from '../config/presentation';
 import { CHARACTER_BY_ID } from '../data/characters';
 import { teamLabel, parseMatchFile, type Match } from '../engine/match';
 import { FORMATS, formatById, type FormatDef } from '../formats';
+import { MenuSettings } from './MenuSettings';
 import './menu.css';
 
 /** "Semis (Team A vs Team B)", or just the team names. */
@@ -22,12 +23,12 @@ export function versus(r: { playersPerTeam: number }): string {
   return `${r.playersPerTeam} VS ${r.playersPerTeam}`;
 }
 
-/** "Step 4 of 7 · Draft": where a match is in its format's flow. */
-function stepOf(formatId: string, stage: Match['stage']): string {
+/** Where a match is in its format's flow: the step's title ("Draft") and its place ("Step 4 of 7"). */
+function stepOf(formatId: string, stage: Match['stage']): { title: string; place: string } {
   const f = formatById(formatId);
   const title = f?.stageTitles[stage] ?? f?.stageNames[stage] ?? stage;
   const i = f ? f.stages.indexOf(stage) : -1;
-  return i < 0 ? title : `Step ${i + 1} of ${f!.stages.length} · ${title}`;
+  return { title, place: i < 0 ? '' : `Step ${i + 1} of ${f!.stages.length}` };
 }
 
 /** "7.2 Spiral Abyss Tourney, at the draft" */
@@ -52,23 +53,35 @@ function useMenuBackdrop() {
   }, []);
 }
 
-/** One side of Replace saved match?: what a match is, as a card. Long team names are cut short (…), whole on hover. */
-function MatchCard(props: { kicker: string; label?: string; title?: string; teams?: [string, string]; format: string; at: string; incoming?: boolean }) {
+/**
+ * One side of Replace saved match?, as a detail card: what it is on the band (the kicker and the two
+ * teams, or "New match"), where it's at on cream. Long team names are cut short (…), whole on hover.
+ */
+function MatchCard(props: { kicker: string; label?: string; title?: string; teams?: [string, string]; format: string; at: { title: string; place: string }; incoming?: boolean }) {
   const { kicker, label, title, teams, format, at, incoming = false } = props;
   return (
-    <div className={`g-match ${incoming ? 'in' : 'out'}`}>
-      <span className="g-match-kicker">{kicker}</span>
-      {label && <span className="g-match-label">{label}</span>}
-      {title && <span className="g-match-teams">{title}</span>}
-      {teams && (
-        <div className="g-match-vs">
-          <span className="g-match-teams" title={teams[0]}>{teams[0]}</span>
-          <span className="g-match-x">vs</span>
-          <span className="g-match-teams" title={teams[1]}>{teams[1]}</span>
-        </div>
-      )}
-      <span className="g-match-meta">{format}</span>
-      <span className="g-match-meta">{at}</span>
+    <div className={`d-card g-match ${incoming ? 'in' : 'out'}`}>
+      <div className="d-hd">
+        <span className="d-k">{kicker}</span>
+        {teams ? (
+          <div className="g-match-vs">
+            <span className="g-match-teams" title={teams[0]}>{teams[0]}</span>
+            <span className="g-match-x">vs</span>
+            <span className="g-match-teams" title={teams[1]}>{teams[1]}</span>
+          </div>
+        ) : (
+          <span className="g-match-teams">{title}</span>
+        )}
+      </div>
+      <div className="d-bd">
+        {label && <span className="g-match-label">{label}</span>}
+        <span className="g-match-at">
+          <Spark />
+          <span>{at.title}</span>
+          {at.place && <small>{at.place}</small>}
+        </span>
+        <span className="g-match-meta">{format}</span>
+      </div>
     </div>
   );
 }
@@ -114,15 +127,41 @@ interface MenuProps {
   /** The match saved in this browser, if any. */
   saved: Match | null;
   onContinue: () => void;
-  onStart: () => void;
+  /** A format was chosen (and replacing the saved match, if any, was confirmed). */
+  onPick: (f: FormatDef) => void;
   onLoad: (m: Match) => void;
 }
 
-export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
+type MenuView = 'menu' | 'formats' | 'settings';
+
+/**
+ * The main menu and the two screens that extend it: the format picker and Settings. They aren't steps
+ * of a match, so each returns to the menu from the arrow in the top-right corner (docs/DESIGN_GUIDELINES.md,
+ * Going back). Choosing a format leaves the menu for Match Setup.
+ */
+export function MainMenu({ saved, onContinue, onPick, onLoad }: MenuProps) {
   useMenuBackdrop();
   const fileInput = useRef<HTMLInputElement>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [view, setView] = useState<MenuView>('menu');
+  const go = (v: MenuView) => {
+    setLoadError(null);
+    setView(v);
+    scrollTo(0, 0);
+  };
+  const back = () => go('menu');
+
+  // Escape returns from the format picker (Settings' list handles its own).
+  useEffect(() => {
+    if (view !== 'formats') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('[role="dialog"]')) return;
+      playSfx('click');
+      back();
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [view]);
 
   const loadFile = async (file: File) => {
     setLoadError(null);
@@ -134,13 +173,23 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
     const m = result.match;
     if (await okToReplace(saved, m, 'Open file')) onLoad(m);
   };
+  const pick = async (f: FormatDef) => {
+    if (await okToReplace(saved, f, 'Start new')) onPick(f);
+  };
+
+  if (view !== 'menu') {
+    return (
+      <div className={`screen ${view === 'formats' ? 'format-select' : 'menu-settings'}`}>
+        <button className="round corner" onClick={back} title="Back to the main menu" aria-label="Back to the main menu">
+          <Glyph name="back" tone="cancel" />
+        </button>
+        {view === 'formats' ? <FormatPicker onPick={(f) => void pick(f)} /> : <MenuSettings active onBack={back} />}
+      </div>
+    );
+  }
 
   return (
     <div className="screen main-menu">
-      <button className="round corner" title="Settings" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
-        <Glyph name="sliders" />
-      </button>
-
       <header className="menu-title">
         <span className="kicker">{PRESENTATION.app.kicker}</span>
         <h1>{PRESENTATION.app.name}</h1>
@@ -149,8 +198,9 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
 
       <nav className="menu-actions">
         {inProgress(saved) && <MenuButton mark="ring" label="Continue" sub={[matchName(saved), whereAt(saved)]} onClick={onContinue} />}
-        <MenuButton mark={{ glyph: 'spark', tone: 'forward' }} label="Start a draft" onClick={onStart} />
+        <MenuButton mark={{ glyph: 'spark', tone: 'forward' }} label="Start a draft" onClick={() => go('formats')} />
         <MenuButton mark={{ glyph: 'page' }} label="Load a draft" onClick={() => fileInput.current?.click()} />
+        <MenuButton mark={{ glyph: 'sliders' }} label="Settings" sfx="open" onClick={() => go('settings')} />
         <input
           ref={fileInput}
           type="file"
@@ -171,8 +221,6 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
           </p>
         )}
       </nav>
-
-      {settingsOpen && <AppSettings onClose={() => setSettingsOpen(false)} />}
     </div>
   );
 }
@@ -182,13 +230,13 @@ export function MainMenu({ saved, onContinue, onStart, onLoad }: MenuProps) {
  * (button.primary draws it) for Continue, a glyph for the rest. A forward glyph confirms like the ring.
  * `sub` is [match name, where it's at]: only the name is cut short when the line is too long.
  */
-function MenuButton(props: { mark: 'ring' | { glyph: GlyphName; tone?: GlyphTone }; label: string; sub?: [string, string]; onClick: () => void }) {
-  const { mark, label, sub, onClick } = props;
+function MenuButton(props: { mark: 'ring' | { glyph: GlyphName; tone?: GlyphTone }; label: string; sub?: [string, string]; sfx?: string; onClick: () => void }) {
+  const { mark, label, sub, sfx, onClick } = props;
   const ring = mark === 'ring';
   return (
     <button
       className={`big menu-btn ${ring ? 'primary' : 'action'}`}
-      data-sfx={!ring && mark.tone === 'forward' ? 'confirm' : undefined}
+      data-sfx={sfx ?? (!ring && mark.tone === 'forward' ? 'confirm' : undefined)}
       onClick={onClick}
     >
       {!ring && <Glyph name={mark.glyph} tone={mark.tone} />}
@@ -205,19 +253,10 @@ function MenuButton(props: { mark: 'ring' | { glyph: GlyphName; tone?: GlyphTone
   );
 }
 
-interface FormatProps {
-  saved: Match | null;
-  onPick: (f: FormatDef) => void;
-  onBack: () => void;
-}
-
-export function FormatSelect({ saved, onPick, onBack }: FormatProps) {
-  useMenuBackdrop();
-  const pick = async (f: FormatDef) => {
-    if (await okToReplace(saved, f, 'Start new')) onPick(f);
-  };
+/** The format picker: one card per format. The card's top line is what kind of match it is: players a side, and the game mode. */
+function FormatPicker({ onPick }: { onPick: (f: FormatDef) => void }) {
   return (
-    <div className="screen format-select">
+    <>
       <header className="screen-head">
         <span className="kicker">Start a draft</span>
         <h1>Choose a Format</h1>
@@ -226,12 +265,13 @@ export function FormatSelect({ saved, onPick, onBack }: FormatProps) {
 
       <div className="format-list">
         {FORMATS.map((f) => (
-          <button key={f.id} className="format-card" onClick={() => void pick(f)}>
+          <button key={f.id} className="format-card" onClick={() => onPick(f)}>
             {f.art && <img className="format-art" src={f.art} alt="" draggable={false} />}
             <span className="format-body">
               <span className="format-top">
                 <span className="format-mode">{versus(f.ruleset)}</span>
-                <span className="format-tagline">{f.tagline}</span>
+                <i className="format-star" aria-hidden />
+                <span className="format-mode">{f.endgame}</span>
               </span>
               <DisplayText className="format-name" text={f.name} />
               <span className="format-summary">{f.summary}</span>
@@ -244,12 +284,6 @@ export function FormatSelect({ saved, onPick, onBack }: FormatProps) {
           </button>
         ))}
       </div>
-
-      <div className="menu-foot">
-        <button className="cancel" onClick={onBack}>
-          Cancel
-        </button>
-      </div>
-    </div>
+    </>
   );
 }

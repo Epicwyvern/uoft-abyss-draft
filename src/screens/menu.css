@@ -1,9 +1,11 @@
-/* ---------- main menu and format picker (screens/MainMenu.tsx) ---------- */
+/* ---------- main menu, format picker and Settings (screens/MainMenu.tsx, MenuSettings.tsx) ---------- */
+/* The picker and Settings extend the menu: each returns to it from the corner arrow (button.round.corner). */
 
-/* Menu screens centre their content on the spiral's eye. */
+/* The menu and the picker centre their content on the spiral's eye; Settings hangs from the top like Rules. */
 .main-menu, .format-select { min-height: 100vh; justify-content: center; align-items: center; padding-top: 2rem; padding-bottom: 8vh; }
-.main-menu { gap: 3.2rem; max-width: none; }
+.screen.main-menu { gap: 3.2rem; max-width: none; }
 .format-select { gap: 1.6rem; }
+.screen.menu-settings { min-height: 100vh; max-width: none; align-items: center; gap: 0; padding: 1.7rem 6rem 3rem; }
 
 .menu-title { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
 .menu-title h1 {
@@ -27,8 +29,7 @@
 .menu-sub-where { flex: none; }
 @keyframes menu-rise { from { opacity: 0; transform: translateY(0.8rem); } }
 
-/* Format picker: one card per format, art on the left, Cancel under them. */
-.menu-foot { display: flex; justify-content: center; margin-top: 1rem; }
+/* ================= format picker: one card per format, art on the left ================= */
 .format-list { display: grid; gap: 1.2rem; width: min(58rem, 100%); }
 button.format-card {
   display: grid; grid-template-columns: 19rem 1fr; align-items: stretch; gap: 0; padding: 0; overflow: hidden;
@@ -39,21 +40,38 @@ button.format-card:hover:not(:disabled) { background: rgba(48, 56, 80, 0.95); bo
 button.format-card:active:not(:disabled) { transform: scale(0.99); }
 .format-art { width: 100%; height: 100%; min-height: 9rem; object-fit: cover; object-position: 50% 40%; display: block; }
 .format-body { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.4rem 1.8rem 1.5rem; justify-content: center; }
-/* "2 VS 2" first: how many a side is the first thing to know about a format. */
-.format-top { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
-/* The stages line's own style, louder: bold, larger, brighter gold, a soft glow, and a diamond before the stages. */
+/* The top line is only what kind of match it is: players a side, then the game mode, a four-point star between. */
+.format-top { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 .format-mode {
-  color: var(--gold-hi); font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--fs-lg);
+  color: var(--gold-hi); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--fs-lg);
   text-shadow: 0 0 0.9rem rgba(244, 223, 168, 0.35);
 }
-.format-mode::after {
-  content: ''; display: inline-block; width: 0.4rem; height: 0.4rem; margin-left: 0.75rem; vertical-align: 0.2em;
-  background: var(--gold); transform: rotate(45deg); opacity: 0.8;
+.format-star {
+  flex: none; width: 1rem; height: 1rem; margin-top: -0.1rem; background: linear-gradient(135deg, #f6e1aa, #d4ab62);
+  -webkit-mask: var(--star-mask) center / contain no-repeat; mask: var(--star-mask) center / contain no-repeat;
+  filter: drop-shadow(0 0 0.35rem rgba(244, 223, 168, 0.55));
 }
-.format-tagline { color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: var(--fs-xs); }
 .format-name { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.1; margin-top: -0.3rem; color: var(--cream); letter-spacing: 0.03em; }
 .format-summary { color: var(--text); font-size: var(--fs-sm); line-height: 1.5; }
 .format-facts { margin: 0.2rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: var(--fs-sm); color: var(--muted); }
 .format-facts li { display: flex; gap: 0.6rem; align-items: baseline; }
 .format-facts li::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; background: var(--gold); transform: rotate(45deg) translateY(-0.1rem); opacity: 0.8; }
 
+/* ================= Settings: laid out like Match Setup's Rules ================= */
+.menu-settings .screen-head { margin: 0; gap: 0.3rem; }
+.menu-settings .screen-head h1 { font-size: 2.8rem; }
+.st-body { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-top: 3.2rem; }
+.st-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 30rem; gap: 2.4rem; width: min(96rem, 100%); align-self: center; align-items: start; animation: menu-rise 0.45s ease-out both; }
+.st-side { display: flex; flex-direction: column; gap: 1.4rem; }
+/* Pierro's caption on the card's cream: a darker gold, so it still reads. */
+.d-act .sp-shout { color: #a2621a; text-shadow: 0 0 0.6rem rgba(255, 150, 60, 0.35); }
+
+/* The credits card: the logo, who made it and where the source is, the version, then the sources as the card's note. */
+.d-card.credits { min-height: 0; }
+.credits .cr-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.1rem; }
+.credits img { width: 3.5rem; height: auto; }
+.cr-links { display: flex; flex-direction: column; gap: 0.25rem; }
+.cr-links a { display: inline-flex; align-items: center; gap: 0.35rem; color: #2f3036; font-size: var(--fs-md); text-decoration: none; }
+.cr-links a:hover { color: #8a5d16; text-decoration: underline; }
+.cr-links a .gi { width: 0.85em; height: 0.85em; }
+.cr-ver { align-self: start; color: #86703f; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }

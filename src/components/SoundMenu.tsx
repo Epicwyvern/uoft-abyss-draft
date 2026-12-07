@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { playSfx } from '../audio/sfx';
 import { playVoice, unblockVoice, useVoiceBlocked } from '../audio/voice';
-import { PRESENTATION, setSfxPrefs, setVoicePrefs, useSfxPrefs, useVoicePrefs } from '../config/presentation';
+import { PRESENTATION, setVoicePrefs, useVoicePrefs } from '../config/presentation';
 import { GIcon } from './GIcon';
 import { Glyph } from './Glyph';
 
@@ -55,13 +54,15 @@ export function SoundMenu({ floating = false }: { floating?: boolean }) {
   );
 }
 
-/** Voice language, volume, mute and a test line: the sound menu's popover and the app settings. */
-export function VoiceControls() {
+/**
+ * Settings' "Test a line": Pierro's lines in turn, in the chosen language, with a caption that shakes
+ * while he yells and fades when he stops. `caption` goes beside the button.
+ */
+export function useTestLine() {
   const prefs = useVoicePrefs();
-  const off = prefs.muted || prefs.volume <= 0;
   const lines = PRESENTATION.voice.testLines;
   const next = useRef(0);
-  // The caption shakes while the line plays, then fades. Keyed by the click, so a second click restarts it.
+  // Keyed by the click, so a second click restarts it.
   const [shout, setShout] = useState<{ key: number; text: string; leaving: boolean } | null>(null);
   const test = () => {
     const line = lines[next.current++ % lines.length]!;
@@ -76,6 +77,18 @@ export function VoiceControls() {
     audio.addEventListener('pause', leave, { once: true }); // stopped by the next line
     audio.addEventListener('error', leave, { once: true });
   };
+  const caption = shout && (
+    <span key={shout.key} className={`sp-shout ${shout.leaving ? 'leaving' : ''}`} aria-hidden>
+      {shout.text}
+    </span>
+  );
+  return { test, caption, off: prefs.muted || prefs.volume <= 0 };
+}
+
+/** Voice language, volume, mute and a test line: the draft's sound menu. */
+export function VoiceControls() {
+  const prefs = useVoicePrefs();
+  const { test, caption, off } = useTestLine();
   return (
     <div className="voice-controls">
       <div className="sp-head">
@@ -110,42 +123,8 @@ export function VoiceControls() {
           <Glyph name="play" />
           Test a line
         </button>
-        {shout && (
-          <span key={shout.key} className={`sp-shout ${shout.leaving ? 'leaving' : ''}`} aria-hidden>
-            {shout.text}
-          </span>
-        )}
+        {caption}
       </div>
-    </div>
-  );
-}
-
-/** Interface sounds: on/off and volume. */
-export function SfxControls() {
-  const prefs = useSfxPrefs();
-  return (
-    <div className="voice-controls">
-      <div className="sp-head">
-        <b>Interface sounds</b>
-        <label className="sp-mute">
-          <input type="checkbox" checked={!prefs.muted} onChange={(e) => setSfxPrefs({ muted: !e.target.checked })} />
-          {prefs.muted ? 'Off' : 'On'}
-        </label>
-      </div>
-      <label className="sp-vol">
-        <GIcon name="volume" />
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={Math.round(prefs.volume * 100)}
-          style={{ '--p': prefs.volume } as CSSProperties}
-          onChange={(e) => setSfxPrefs({ volume: Number(e.target.value) / 100, muted: false })}
-          onPointerUp={() => playSfx('click')}
-          aria-label="Interface sound volume"
-        />
-        <span>{Math.round(prefs.volume * 100)}</span>
-      </label>
     </div>
   );
 }

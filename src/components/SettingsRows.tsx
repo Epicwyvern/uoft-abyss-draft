@@ -18,6 +18,8 @@ export interface SettingRow {
   canNext: boolean;
   /** Decided by another setting: the row dims, loses its arrows, and this tag says why ("Auto"). */
   locked?: string | false;
+  /** A slider row (a volume): the level from 0 to 1. The bar is dragged; the arrows still step it. */
+  level?: number;
 }
 
 export interface SettingGroup {
@@ -90,9 +92,11 @@ interface ListProps {
   active: boolean;
   /** Escape. */
   onBack?: () => void;
+  /** A slider row's bar was dragged to `level` (0 to 1); `done` when it's let go. */
+  onSlide?: (id: string, level: number, done: boolean) => void;
 }
 
-export function SettingsList({ groups, sel, onSelect, onStep, last, active, onBack }: ListProps) {
+export function SettingsList({ groups, sel, onSelect, onStep, last, active, onBack, onSlide }: ListProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const shown = groups.filter((g) => !g.hidden).flatMap((g) => g.rows);
   const rowById = (id: string) => groups.flatMap((g) => g.rows).find((r) => r.id === id);
@@ -153,7 +157,7 @@ export function SettingsList({ groups, sel, onSelect, onStep, last, active, onBa
       {groups.map((g) => (
         <SettingSection key={g.name} name={g.name} hidden={!!g.hidden}>
           {g.rows.map((r) => (
-            <Row key={r.id} row={r} sel={r.id === sel} dir={stepDir(last.current, r.id)} onSelect={onSelect} onStep={step} />
+            <Row key={r.id} row={r} sel={r.id === sel} dir={stepDir(last.current, r.id)} onSelect={onSelect} onStep={step} onSlide={onSlide} />
           ))}
         </SettingSection>
       ))}
@@ -216,7 +220,7 @@ function SettingSection({ name, hidden, children }: { name: string; hidden: bool
   );
 }
 
-function Row({ row, sel, dir, onSelect, onStep }: { row: SettingRow; sel: boolean; dir: number; onSelect: (id: string) => void; onStep: (id: string, d: number) => void }) {
+function Row({ row, sel, dir, onSelect, onStep, onSlide }: { row: SettingRow; sel: boolean; dir: number; onSelect: (id: string) => void; onStep: (id: string, d: number) => void; onSlide?: (id: string, level: number, done: boolean) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const wasSel = useRef(sel);
   useEffect(() => {
@@ -259,10 +263,60 @@ function Row({ row, sel, dir, onSelect, onStep }: { row: SettingRow; sel: boolea
       <span className={`set-val ${row.locked ? 'locked' : ''}`}>
         <Spark />
         {arrow(-1)}
-        <SlideValue text={row.value} dir={dir} />
+        {row.level === undefined ? (
+          <SlideValue text={row.value} dir={dir} />
+        ) : (
+          <LevelBar row={row} onGrab={() => onSelect(row.id)} onSlide={(v, done) => onSlide?.(row.id, v, done)} />
+        )}
         {arrow(1)}
       </span>
     </div>
+  );
+}
+
+/**
+ * A slider row's bar: a gold fill up to a four-point star knob, and the number beside it. Dragging
+ * follows the pointer at once; a step from the arrows glides there.
+ */
+function LevelBar({ row, onGrab, onSlide }: { row: SettingRow; onGrab: () => void; onSlide: (level: number, done: boolean) => void }) {
+  const track = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const at = (x: number) => {
+    const r = track.current!.getBoundingClientRect();
+    return Math.round(Math.min(1, Math.max(0, (x - r.left) / r.width)) * 100) / 100;
+  };
+  const p = `${(row.level ?? 0) * 100}%`;
+  return (
+    <span
+      ref={bar}
+      className="set-bar"
+      role="slider"
+      aria-label={row.label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round((row.level ?? 0) * 100)}
+      onPointerDown={(e) => {
+        if (row.locked || e.button !== 0) return;
+        e.stopPropagation();
+        onGrab();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        bar.current!.classList.add('drag');
+        onSlide(at(e.clientX), false);
+      }}
+      onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && onSlide(at(e.clientX), false)}
+      onPointerUp={(e) => {
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+        bar.current!.classList.remove('drag');
+        onSlide(at(e.clientX), true);
+      }}
+      onLostPointerCapture={() => bar.current?.classList.remove('drag')}
+    >
+      <span className="set-track" ref={track}>
+        <i className="set-fill" style={{ width: p }} />
+        <i className="set-knob" style={{ left: p }} />
+      </span>
+      <b className="set-num">{row.value}</b>
+    </span>
   );
 }
 
@@ -278,11 +332,15 @@ interface CardProps {
   body: string;
   /** The note at the bottom: why, when there's something to add. */
   why?: string;
+  /** The value follows a drag: no slide on each change. */
+  live?: boolean;
+  /** Something to do about the subject, under the description (Settings' Test a line). */
+  children?: ReactNode;
   className?: string;
 }
 
-/** The game's item card: a dark title band over a cream body. Read-only. */
-export function DetailCard({ subject, kicker, title, value, dir = 0, body, why = '', className = '' }: CardProps) {
+/** The game's item card: a dark title band over a cream body. Read-only, apart from an optional action. */
+export function DetailCard({ subject, kicker, title, value, dir = 0, body, why = '', live = false, children, className = '' }: CardProps) {
   const ref = useRef<HTMLElement>(null);
   const prev = useRef<{ subject: string; body: string; why: string } | null>(null);
   const fresh = prev.current !== null && prev.current.subject !== subject;
@@ -294,7 +352,7 @@ export function DetailCard({ subject, kicker, title, value, dir = 0, body, why =
     const q = (s: string) => el.querySelector(s);
     if (p.subject !== subject) {
       animate([q('.d-k'), q('.d-t')].filter(Boolean) as Element[], { opacity: [0, 1], x: [rem() * 0.9, 0] }, { duration: 0.34, ease: EASE_OUT, delay: stagger(0.04) });
-      animate([q('.d-v'), q('.d-p'), q('.d-why')].filter(Boolean) as Element[], { opacity: [0, 1], y: [rem() * 0.5, 0] }, { duration: 0.34, ease: EASE_OUT, delay: stagger(0.05, { startDelay: 0.05 }) });
+      animate([q('.d-v'), q('.d-p'), q('.d-act'), q('.d-why')].filter(Boolean) as Element[], { opacity: [0, 1], y: [rem() * 0.5, 0] }, { duration: 0.34, ease: EASE_OUT, delay: stagger(0.05, { startDelay: 0.05 }) });
       twinkle(q('.g-spark'));
     } else {
       if (p.body !== body && q('.d-p')) animate(q('.d-p')!, { opacity: [0, 1] }, { duration: 0.3 });
@@ -311,10 +369,11 @@ export function DetailCard({ subject, kicker, title, value, dir = 0, body, why =
         {value !== undefined && (
           <div className="d-v">
             <Spark />
-            <SlideValue text={value} dir={dir} instant={fresh} />
+            <SlideValue text={value} dir={dir} instant={fresh || live} />
           </div>
         )}
         <p className="d-p">{body}</p>
+        {children && <div className="d-act">{children}</div>}
         {why && <p className="d-why">{why}</p>}
       </div>
     </aside>

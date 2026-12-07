@@ -10,7 +10,7 @@ const ordinal = (n: number) => ORDINALS[n] ?? `${n}th`;
 export const abyss72: FormatDef = {
   id: 'abyss-7.2',
   name: '7.2 Spiral Abyss Tourney',
-  tagline: 'Draft · Team Verification · Clear Times',
+  endgame: 'Spiral Abyss',
   summary:
     'Snake draft with a points system to determine extra and joker bans alongside the usual cost system. Teams of 2 for each chamber compete to clear Floor 12 the fastest.',
   art: poster,
