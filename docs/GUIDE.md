@@ -19,7 +19,7 @@ A format decides a match's flow (stages and screens) and its starting rules. Eve
 1. Enter the match label, team names, player names, and each player's points. Team points are summed automatically.
 2. Review the suggested bonus bans, or switch to **Manual** and set the bonus team, joker count, and extra count.
 3. **Rules** sets the draft clock (10:00 a team by default), prep time, Traveler art and bonus bans. The rest of a format's rules (draft order, points table, Team Verification and Clear Times) are fixed by the format.
-4. Choose **Start Draft → Coin flip**, flip the coin, and click the side the winner chooses.
+4. Press **Start match**, then **Flip coin**. When the coin lands, click the side the winner chooses: **Team 1** or **Team 2**, each card saying when that side bans and picks first. **Swap Heads and Tails** trades the teams' faces and puts the coin back to be flipped, and **Re-flip** flips again with the same faces.
 5. Run or skip the prep timer, then start the draft.
 
 ## Draft

@@ -4,6 +4,7 @@ import { bonusForDiff, suggestBonus } from './bonus';
 import {
   buildSteps,
   deriveDraft,
+  draftRounds,
   entriesFor,
   tryLockIn,
   unavailableReason,
@@ -64,6 +65,20 @@ describe('snake order (7.2a)', () => {
     expect(view.complete).toBe(true);
     expect(view.current).toBeNull();
     expect(tryLockIn(steps, log, 'c30', lookup)).toBeNull();
+  });
+});
+
+describe('draft rounds', () => {
+  it('7.2: Team 1 bans and picks first in round 1, Team 2 in round 2', () => {
+    expect(draftRounds(defaultRuleset.draftOrder)).toEqual([
+      { round: 1, firstBan: 'T1', firstPick: 'T1' },
+      { round: 2, firstBan: 'T2', firstPick: 'T2' },
+    ]);
+  });
+
+  it('a round starts at each ban after a pick, and the first ban and pick can differ', () => {
+    const s = (team: 'T1' | 'T2', kind: 'ban' | 'pick') => ({ team, kind });
+    expect(draftRounds([s('T1', 'ban'), s('T2', 'pick'), s('T1', 'pick')])).toEqual([{ round: 1, firstBan: 'T1', firstPick: 'T2' }]);
   });
 });
 

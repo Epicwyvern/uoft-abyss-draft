@@ -113,6 +113,12 @@ export function elementIconUrl(element: Element): string {
 export const OMNI_DIE_URL = `${YATTA_BASE}UI_Gcg_DiceS_Any.png`;
 
 /**
+ * The Mora icon (256×256, the coin drawn a little inside a soft glow): both faces of the coin flip's
+ * coin. Yatta's mirror (checked 2026-12-07).
+ */
+export const MORA_URL = `${YATTA_BASE}UI_ItemIcon_202.png`;
+
+/**
  * Game UI textures Enka and Yatta don't mirror: an extracted-texture repo on GitHub
  * (PandaLeei/gsgametextures), served by jsDelivr. Pinned to a commit, so the files never change
  * under us and jsDelivr caches them for a year. Paths are as in the game: <Group>/<Sub>/<Name>.png.

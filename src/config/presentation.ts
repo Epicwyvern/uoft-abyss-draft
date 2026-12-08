@@ -5,10 +5,21 @@ import awakenChs from '../assets/voice/awaken-chs.ogg';
 import awakenEn from '../assets/voice/awaken-en.ogg';
 import awakenJp from '../assets/voice/awaken-jp.ogg';
 import awakenKr from '../assets/voice/awaken-kr.ogg';
+// Two coin flip easter egg lines edited from the wiki's clips, so bundled, not streamed: Childe's
+// "Oh, by the way, take this money." and Kaveh's "One Mora". How they were cut is in
+// docs/ASSET_SOURCES.md.
+import childeTakeThisMoney from '../assets/voice/childe-take-this-money.ogg';
+import kavehOneMora from '../assets/voice/kaveh-one-mora.ogg';
 import ronovaChs from '../assets/voice/ronova-chs.ogg';
 import ronovaEn from '../assets/voice/ronova-en.ogg';
 import ronovaJp from '../assets/voice/ronova-jp.ogg';
 import ronovaKr from '../assets/voice/ronova-kr.ogg';
+
+/** A group in Settings' "Credits and thanks" dialog (PRESENTATION.app.credits). */
+export interface CreditGroup {
+  group: string;
+  items: { what: string; by: string; url?: string; note?: string }[];
+}
 
 /**
  * How the screens look, move and sound. Presentation only: nothing here changes the tournament
@@ -23,6 +34,90 @@ export const PRESENTATION = {
     kicker: 'Genshin Impact',
     repo: 'https://github.com/Epicwyvern/uoft-abyss-draft',
     author: { name: 'Epicwyvern', url: 'https://github.com/Epicwyvern' },
+    /**
+     * Settings' "Credits and thanks" dialog, beyond the About card's one-line sources. A group
+     * with no entries isn't shown. `url` links the name of who made it.
+     */
+    credits: [
+      {
+        group: 'Coin flip emotes',
+        items: [
+          { what: `Zhongli, "What's Mora?"`, by: 'pengu-li on Reddit', url: 'https://www.reddit.com/user/pengu-li/', note: 'Lettering redone in English.' },
+          { what: 'Zhongli with Hu Tao, Mona, Kaveh, Dori and Childe', by: 'Genshin Impact, official emotes' },
+        ],
+      },
+      { group: 'Special thanks', items: [] },
+    ] as CreditGroup[],
+  },
+  /** The coin flip's spin (components/MoraCoin.tsx): it spins on its edge, slows, and drops flat. */
+  coinFlip: {
+    /** The whole spin, wobble included. */
+    spinMs: 2600,
+    /** Full turns before it lands (more, at the same speed, when the spin is longer). */
+    turns: 9,
+    /** When it lands flat, as a fraction of spinMs; the result shows from here. */
+    landAt: 0.8,
+    /** How far it leans back while spinning, in degrees, so the edge shows. */
+    tiltDeg: 18,
+  },
+  /** Easter eggs (docs/EASTER_EGGS.md). */
+  easterEggs: {
+    /**
+     * The coin flip's (components/CoinFlipEgg.tsx): while the coin spins, a character's emote pops up
+     * beside it and they say a line about Mora. The coin spins longer on that flip and lands after
+     * the emote goes. The host rolls it, and which character. Lines are English only for now,
+     * streamed from the Genshin wiki, which serves them only to requests without a Referer. Each
+     * line plays from `startS` to `endS` (0: to its end), then waits `gapMs` before the next.
+     */
+    coinFlip: {
+      /** The chance a flip shows one, 0 to 1; each egg is as likely as the others. */
+      chance: 0.4,
+      /** After the coin starts spinning. Each egg's `showMs` is its line plus about 0.3 s. */
+      delayMs: 300,
+      /** The coin lands this long after the emote goes. */
+      landAfterMs: 200,
+      eggs: {
+        zhongli: {
+          /** "Do you have any Mora on you?", from the Archon Quest "Three Poignant Perfumes". The clip opens with "Now that's settled, a question... Ahem.", so it starts at 5.6 s. */
+          lines: [{ url: 'https://static.wikia.nocookie.net/gensin-impact/images/1/1e/Vo_lyaq103_1_zhongli_14.ogg/revision/latest?cb=20260116180311', startS: 5.6, endS: 0, gapMs: 0 }],
+          /** How long the emote stays: the line is 3 s. */
+          showMs: 3400,
+        },
+        zhongliTab: {
+          /** "Just put it on Wangsheng Funeral Parlor's tab.", from the event quest "Surrounded by the Aroma of Tea". The clip is "Ah yes, the bill... Just put it on Wangsheng Funeral Parlor's tab, as usual.", so it plays from 3.45 s to 7.15 s. */
+          lines: [{ url: 'https://static.wikia.nocookie.net/gensin-impact/images/6/6f/Vo_eqtj005_2_zhongli_18.ogg/revision/latest?cb=20220310212807', startS: 3.45, endS: 7.15, gapMs: 0 }],
+          /** How long the emote stays: the line is 3.7 s. */
+          showMs: 4000,
+        },
+        mona: {
+          /** "R—Rent?" then "I... I mean...", from her Story Quest "A Bewildering Fate" (Goth asks for rent). */
+          lines: [
+            { url: 'https://static.wikia.nocookie.net/gensin-impact/images/1/10/Vo_mnlq003_10_mona_07.ogg/revision/latest?cb=20260114032951', startS: 0, endS: 0, gapMs: 0 },
+            { url: 'https://static.wikia.nocookie.net/gensin-impact/images/b/bb/Vo_mnlq003_10_mona_09.ogg/revision/latest?cb=20260114032955', startS: 0, endS: 0, gapMs: 250 },
+          ],
+          /** The two lines are 0.8 s and 3 s. */
+          showMs: 4300,
+        },
+        kaveh: {
+          /** "One Mora", cut from his "1 million Mora for a card!?" in the event quest "The Arc of Intellect". */
+          lines: [{ url: kavehOneMora, startS: 0, endS: 0, gapMs: 0 }],
+          /** The line is 1.1 s. The flip is no longer than one without an egg. */
+          showMs: 1450,
+        },
+        dori: {
+          /** "Help! I'm being robbed!", one of her low HP lines in combat. */
+          lines: [{ url: 'https://static.wikia.nocookie.net/gensin-impact/images/f/f8/VO_Dori_Low_HP_02.ogg/revision/latest?cb=20221112200541', startS: 0, endS: 0, gapMs: 0 }],
+          /** The line is 2.7 s. */
+          showMs: 3000,
+        },
+        childe: {
+          /** "Oh, by the way, take this money.", cut from his "Oh, by the way, take this bag of money." in the Archon Quest "Downtown", where he funds the shopping for Zhongli. */
+          lines: [{ url: childeTakeThisMoney, startS: 0, endS: 0, gapMs: 0 }],
+          /** The line is 2 s. */
+          showMs: 2300,
+        },
+      },
+    },
   },
   cutIn: {
     /** How long a pick cut-in stays on screen. */

@@ -34,6 +34,34 @@ export interface Entry {
 
 export const otherSide = (s: Side): Side => (s === 'T1' ? 'T2' : 'T1');
 
+/** One round of the draft order: a run of bans and the picks after it. */
+export interface DraftRound {
+  /** 1-based. */
+  round: number;
+  firstBan: Side | null;
+  firstPick: Side | null;
+}
+
+/**
+ * The draft order cut into rounds (a round starts at each ban that follows a pick), with who bans
+ * and who picks first in each. What the coin flip's side cards say a side gets.
+ */
+export function draftRounds(order: Ruleset['draftOrder']): DraftRound[] {
+  const rounds: DraftRound[] = [];
+  let r: DraftRound | null = null;
+  let prev: Ruleset['draftOrder'][number] | null = null;
+  for (const step of order) {
+    if (!r || (step.kind === 'ban' && prev?.kind === 'pick')) {
+      r = { round: rounds.length + 1, firstBan: null, firstPick: null };
+      rounds.push(r);
+    }
+    if (step.kind === 'ban') r.firstBan ??= step.team;
+    else r.firstPick ??= step.team;
+    prev = step;
+  }
+  return rounds;
+}
+
 /** Full step list: bonus bans (in ruleset order) followed by the snake. */
 export function buildSteps(ruleset: Ruleset, bonus: BonusSetup): Step[] {
   const raw: { side: Side; kind: StepKind }[] = [];

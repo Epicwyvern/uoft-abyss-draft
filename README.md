@@ -97,7 +97,6 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 
 Details in [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md).
 
-- Zhongli on the coin flip, which will become a Mora coin: on a random chance, one of his voice lines about Mora with one of his emotes.
 - Venti when time is added to a team's clock during the draft: his emote pops up and says "Ehe!".
 - Istaroth during the prep timer. The form is still undecided.
 

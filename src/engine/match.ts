@@ -56,6 +56,10 @@ export const defaultVisibility: Visibility = { hoverToEnemy: 'hidden', lineupVis
 export interface CoinFlipState {
   calls: Record<TeamKey, Coin>;
   result: Coin | null;
+  /** How many times the coin has been flipped, so a re-flip that lands the same way still plays. */
+  flips?: number;
+  /** The easter egg this flip plays while it spins (a key of PRESENTATION.easterEggs.coinFlip.eggs), if any. The host rolls it, so every screen agrees. */
+  egg?: string;
 }
 
 /**
@@ -287,10 +291,11 @@ export type Action =
   | { type: 'updateSettings'; settings: MatchSettings }
   | { type: 'updateRuleset'; ruleset: Ruleset }
   | { type: 'startCoinFlip'; teamAHeads: boolean }
-  | { type: 'flipCoin'; result: Coin }
-  | { type: 'reflip'; teamAHeads: boolean }
+  /** Flips the coin; flipping again (a re-flip) keeps the faces and clears any side choice. */
+  | { type: 'flipCoin'; result: Coin; egg?: string }
+  /** The teams trade faces; the result and any side choice are cleared, so the coin is flipped again. */
+  | { type: 'swapCalls' }
   | { type: 'chooseSide'; winnerSide: Side }
-  | { type: 'setSides'; t1: TeamKey }
   | { type: 'backToSettings' }
   | { type: 'beginDraft'; now: number }
   | { type: 'prepToggle'; now: number }
@@ -360,7 +365,6 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
       }
 
       case 'startCoinFlip':
-      case 'reflip':
         return {
           ...match,
           stage: 'coinflip',
@@ -373,7 +377,13 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
 
       case 'flipCoin':
         if (!match.coinFlip) return match;
-        return { ...match, coinFlip: { ...match.coinFlip, result: action.result } };
+        return { ...match, sides: null, coinFlip: { ...match.coinFlip, result: action.result, flips: (match.coinFlip.flips ?? 0) + 1, egg: action.egg } };
+
+      case 'swapCalls': {
+        const flip = match.coinFlip;
+        if (!flip) return match;
+        return { ...match, sides: null, coinFlip: { ...flip, calls: { A: flip.calls.B, B: flip.calls.A }, result: null, egg: undefined } };
+      }
 
       case 'chooseSide': {
         const flip = match.coinFlip;
@@ -383,9 +393,6 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
         const sides = action.winnerSide === 'T1' ? { T1: winner, T2: loser } : { T1: loser, T2: winner };
         return { ...match, sides };
       }
-
-      case 'setSides':
-        return { ...match, sides: { T1: action.t1, T2: action.t1 === 'A' ? 'B' : 'A' } };
 
       case 'backToSettings':
         return { ...match, stage: 'settings', coinFlip: null, sides: null };

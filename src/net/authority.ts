@@ -125,11 +125,11 @@ function describe(a: Action, before: Match, deps: Deps): string {
     case 'undo':
       return `undo ${charName(deps, before.log[before.log.length - 1])} (step ${before.log.length})`;
     case 'flipCoin':
-      return `coin flip: ${a.result}`;
+      return `coin flip: ${a.result}${a.egg ? ` (${a.egg})` : ''}`;
+    case 'swapCalls':
+      return 'swap heads and tails';
     case 'chooseSide':
       return `side choice: coin-flip winner takes ${a.winnerSide}`;
-    case 'setSides':
-      return `set sides: team ${a.t1} is T1`;
     case 'clockAdjust':
       return `clock ${a.side} ${a.deltaMs > 0 ? '+' : ''}${Math.round(a.deltaMs / 1000)}s`;
     case 'confirmTeam':

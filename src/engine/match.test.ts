@@ -51,10 +51,36 @@ describe('coin flip', () => {
     expect(m.sides).toEqual({ T1: 'B', T2: 'A' });
   });
 
-  it('cannot begin the draft before sides are set; manual sides work', () => {
+  it('a re-flip keeps the faces, counts the flip and clears the side choice', () => {
+    let m = run(newMatch(), { type: 'startCoinFlip', teamAHeads: true }, { type: 'flipCoin', result: 'heads' }, { type: 'chooseSide', winnerSide: 'T1' });
+    expect(m.coinFlip?.flips).toBe(1);
+    m = run(m, { type: 'flipCoin', result: 'heads' });
+    expect(m.coinFlip).toMatchObject({ calls: { A: 'heads', B: 'tails' }, result: 'heads', flips: 2 });
+    expect(m.sides).toBeNull();
+  });
+
+  it('an easter egg belongs to one flip', () => {
+    let m = run(newMatch(), { type: 'startCoinFlip', teamAHeads: true }, { type: 'flipCoin', result: 'heads', egg: 'zhongli' });
+    expect(m.coinFlip?.egg).toBe('zhongli');
+    m = run(m, { type: 'flipCoin', result: 'tails' });
+    expect(m.coinFlip?.egg).toBeUndefined();
+    m = run(m, { type: 'flipCoin', result: 'tails', egg: 'mona' }, { type: 'swapCalls' });
+    expect(m.coinFlip?.egg).toBeUndefined();
+  });
+
+  it('swapping trades the faces and clears the result and sides', () => {
+    let m = run(newMatch(), { type: 'startCoinFlip', teamAHeads: true }, { type: 'flipCoin', result: 'tails' }, { type: 'chooseSide', winnerSide: 'T2' });
+    m = run(m, { type: 'swapCalls' });
+    expect(m.coinFlip).toMatchObject({ calls: { A: 'tails', B: 'heads' }, result: null, flips: 1 });
+    expect(m.sides).toBeNull();
+    m = run(m, { type: 'flipCoin', result: 'tails' }, { type: 'chooseSide', winnerSide: 'T1' });
+    expect(m.sides).toEqual({ T1: 'A', T2: 'B' }); // A holds tails now
+  });
+
+  it('cannot begin the draft before sides are set', () => {
     let m = run(newMatch(), { type: 'startCoinFlip', teamAHeads: false }, { type: 'beginDraft', now: 0 });
     expect(m.stage).toBe('coinflip');
-    m = run(m, { type: 'setSides', t1: 'A' }, { type: 'beginDraft', now: 0 });
+    m = run(m, { type: 'flipCoin', result: 'tails' }, { type: 'chooseSide', winnerSide: 'T1' }, { type: 'beginDraft', now: 0 });
     expect(m.sides).toEqual({ T1: 'A', T2: 'B' });
     expect(m.stage).not.toBe('coinflip');
   });

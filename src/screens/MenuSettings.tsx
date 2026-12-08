@@ -4,6 +4,7 @@ import { playSfx } from '../audio/sfx';
 import logo from '../assets/epicwyvern-logo.webp';
 import { GIcon } from '../components/GIcon';
 import { Glyph } from '../components/Glyph';
+import { Modal } from '../components/Modal';
 import { DetailCard, SettingsList, stepDir, type LastStep, type SettingGroup } from '../components/SettingsRows';
 import { useTestLine } from '../components/SoundMenu';
 import { PRESENTATION, setSfxPrefs, setVoicePrefs, useSfxPrefs, useVoicePrefs } from '../config/presentation';
@@ -159,6 +160,7 @@ export function MenuSettings({ active, onBack }: { active: boolean; onBack: () =
 /** Who made it, where the source is, the version, and where the art and sounds come from. */
 function Credits() {
   const { name, repo, author } = PRESENTATION.app;
+  const [open, setOpen] = useState(false);
   return (
     <aside className="d-card credits">
       <div className="d-hd">
@@ -178,8 +180,55 @@ function Credits() {
           </div>
           <span className="cr-ver">v{version}</span>
         </div>
+        <div className="d-act">
+          <button className="action" onClick={() => setOpen(true)}>
+            <Glyph name="heart" />
+            Credits and thanks
+          </button>
+        </div>
         <p className="d-why">Fan-made, not affiliated with HoYoverse. Art from Enka.Network, voices from Yatta and the Genshin wiki, sounds from the game.</p>
       </div>
+      {open && <CreditsDialog onClose={() => setOpen(false)} />}
     </aside>
+  );
+}
+
+/** Everyone else whose work is in the app, and thanks (PRESENTATION.app.credits). */
+function CreditsDialog({ onClose }: { onClose: () => void }) {
+  const groups = PRESENTATION.app.credits.filter((g) => g.items.length > 0);
+  return (
+    <Modal
+      title="Credits and thanks"
+      className="cr-dialog"
+      onClose={onClose}
+      actions={
+        <button className="cancel" data-autofocus onClick={onClose}>
+          Close
+        </button>
+      }
+    >
+      {groups.map((g) => (
+        <section key={g.group} className="cr-group">
+          <h3>{g.group}</h3>
+          <ul>
+            {g.items.map((it) => (
+              <li key={it.what}>
+                <span className="cr-what">{it.what}</span>
+                <span className="cr-by">
+                  {it.url ? (
+                    <a href={it.url} target="_blank" rel="noreferrer">
+                      {it.by} <GIcon name="external" />
+                    </a>
+                  ) : (
+                    it.by
+                  )}
+                </span>
+                {it.note && <span className="cr-note">{it.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </Modal>
   );
 }

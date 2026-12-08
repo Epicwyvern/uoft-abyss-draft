@@ -150,7 +150,7 @@ Recurring patterns:
 - The ring is never decoration. A list of choices has at most one ring, and may have none (main menu with no match in progress).
 - A button's mark never changes with the state of the page.
 - **Back out is one colour.** Cancel and back are both blue. The X answers "no" (Cancel, in a dialog, beside Confirm's ring, as in the game); the back arrow goes somewhere you've been. Red never uses an X (it's the bin), so an X never reads as destroy (MM-29).
-- **Glyphs** are flat, filled silhouettes in one colour, about 58% of the disc, with no outline and no inner detail. Use one glyph per meaning: star = new, page = file, party = the match or a team, play = hear it, bin = throw away, sliders = settings, X = close, box-arrow = opens in a new window or tab (the broadcast window, links out of the app). Where a button goes is told by its glyph, not its colour: opening something elsewhere commits nothing, so it stays green.
+- **Glyphs** are flat, filled silhouettes in one colour, about 58% of the disc, with no outline and no inner detail. Use one glyph per meaning: star = new, page = file, party = the match or a team, play = hear it, bin = throw away, two passing arrows = swap, heart = thanks, sliders = settings, X = close, box-arrow = opens in a new window or tab (the broadcast window, links out of the app). Where a button goes is told by its glyph, not its colour: opening something elsewhere commits nothing, so it stays green.
 - **Sizes:** discs are 1.8rem (2.4rem on `button.big`). Pills are 2.5rem tall (3.2rem big; 3.6rem on the main menu), padded 1.4rem on the right. Icon buttons are 2.6rem (3rem as the corner return arrow, `button.round.corner`). Dialog footer buttons are at least 9.5rem wide.
 - `button.big` takes an optional `<small>` sub-line (0.8rem), centred under the label.
 - **Being replaced:** the dark default and `ghost` buttons, and line icons (`GIcon`) on buttons. Each moves to one of the two kinds as its screen is reviewed. `button.link` (gold text) is a link inside a sentence, not a button.
@@ -313,6 +313,32 @@ Verdicts: **changed**, **kept**, or **open**.
 | MS-1 | The match label sat tight on the team cards, though the rules pill below them stands apart. | **changed:** 2.2rem more space under the label (setup only; the Connection Check keeps its tight title), and the field a size up (1.45rem text, 52rem wide). |
 | MS-2 | Four-digit points were cramped in the points column. | **changed:** the column is 9.5rem (was 7.5rem); 9999 PTS fits with room. |
 
+### Coin flip (screens/CoinFlipScreen.tsx, components/MoraCoin.tsx)
+
+| # | Finding | Verdict |
+|---|---|---|
+| CF-1 | The coin was a drawn gold disc with a star and "Heads"/"Tails" written on it. | **changed:** the game's Mora icon (hotlinked) on both faces. Heads is the face as struck; tails is the same face turned over, knot down, so its light falls from below and the knot reads as sunken. Tried and dropped: a Zhongli bust on heads (looked pasted on), and gold against jade, antique or both. Letters on the coin were ruled out. Each call shows a small coin face beside "Calls Heads" so the faces are learnt on the spot. |
+| CF-2 | The flip was a flat 1.4 s turn, and only the host saw it: team links and the broadcast got a short turn when the result arrived. | **changed:** the table spin, chosen from four prototypes (toss, table spin, snap, hang time): it spins on its edge, slows, drops flat with a wobble, and a gold ring echoes outwards as it lands (taken from snap). The coin has a real edge and per-frame shading. The result is sent at once and every client plays the spin; the winner shows when the coin lands. Timing in `PRESENTATION.coinFlip`. |
+| CF-3 | Host controls sat on the stage under the coin, so the stage changed shape for teams and the broadcast. | **changed:** a footer like Match Setup's: Back to setup bottom left; the tools and the one forward action bottom right. The stage holds only the teams, the coin and what happened. |
+| CF-4 | The bottom third was empty and the coin sat above the spiral's eye. | **changed:** the coin is 15rem and centred in the eye. |
+| CF-5 | Re-flip, Set sides manually and Back to setup were the old dark pills. | **changed:** Back to setup is the blue back-arrow pill; the tools are green action pills. |
+| CF-6 | Re-flip before the flip silently reshuffled the faces. | **changed:** Re-flip shows only once the coin has been flipped, keeps the faces and flips at once. |
+| CF-7 | Re-flip after the side choice threw it away without asking. | **changed:** "Flip again?" asks first, only when sides are set. |
+| CF-8 | The Flip coin button changed to "Flipping" with dots while the coin spun. | **changed:** it stays Flip coin, disabled. |
+| CF-9 | The forward action moved around the screen. | **changed:** one slot, bottom right, the screen's only ring: Flip coin, then Continue to prep time (off until sides are set). |
+| CF-10 | The side choice was two small pills, both with the ring. | **changed:** two side cards (detail cards, the band in the team's colour) either side of the coin, Team 1 left and Team 2 right. Clicking one chooses it, so no ring; the white selection ring on hover. |
+| CF-11 | "Left side · bans first" was typed in, and Team 2's card only said "Right side". | **changed:** built from `draftOrder` (`draftRounds`): "Bans and picks first in round 1" / "… in round 2". Left and right go: the cards' places say it. |
+| CF-12 | Sides chosen showed as two coloured sentences. | **changed:** the teams trade places if needed (Motion layout) and gain "Team 1" / "Team 2" in their team's colour, and the line under the coin says "Liyue Harbor takes Team 2". |
+| CF-13 | Set sides manually opened a row of dark pills with no sign it was open. | **removed** (asked for by the user): no way to set sides without a flip. The host can still choose a side for the winner. |
+| CF-14 | The call panels were dark boxes. | **changed:** no cards (asked for by the user). Each team is its name with its coin face under it, large (4.6rem), and "Heads" or "Tails" under that; "Team 1" / "Team 2" in the team's colour once sides are set. |
+| CF-15 | "Calls Heads" said the team chose, but the app assigns the faces. | **changed:** the chip and "Heads" only. |
+| CF-16 | The losing team's coin chip turned grey. | **changed:** the losing team fades; nothing desaturates. The winner's coin gets the white ring while sides are chosen. |
+| CF-17 | "Tails! Wangshu Inn wins the flip and chooses a side." | **changed:** "Wangshu Inn wins the flip", then "Choose a side" (local, and the winner's link), "Wangshu Inn chooses on its own link. Choosing here overrides it." (console), or "Waiting for Wangshu Inn to choose". |
+| CF-18 | Kicker and title. | **kept:** the kicker is the match label. |
+| CF-19 | The broadcast showed "Waiting for the host to flip / to start". | **changed:** "Coin flip next" before the flip; nothing once sides are set. Team links keep their waiting lines. |
+| CF-20 | No sound on landing. | **changed:** the lock sound as the coin lands, on every client that sees it land. |
+| CF-21 | No way to give the teams the other faces (asked for by the user). | **changed:** **Swap Heads and Tails** (green, a new swap glyph). It trades the faces and clears the result, so the host flips again with Flip coin; it never flips by itself (asked for by the user). It asks first if sides are set. The engine's old `reflip` (which reshuffled the faces) is gone: `flipCoin` again is the re-flip, and `swapCalls` the swap. |
+
 ## Decisions
 
 - 2026-12-03: The app runs at 16:9 only; 1280×720 is the smallest target (MM-7).
@@ -327,6 +353,9 @@ Verdicts: **changed**, **kept**, or **open**.
 - 2026-12-03: Copy rules in §2 apply to every screen (MM-3, MM-6).
 - 2026-12-07: Back buttons: a labelled blue back-arrow pill leaves a step; the icon-only arrow in the top-right corner returns from an extended screen (Rules, the format picker, Settings). The X is only Cancel (MM-29, MM-30).
 - 2026-12-07: The format picker and Settings extend the main menu without sliding; only Rules slides. Settings is a screen of settings rows (MM-32).
+- 2026-12-07: The coin flip uses a Mora coin: struck heads, sunken tails (the same face turned over), and the table spin with an outward ring on landing (CF-1, CF-2). Its controls sit in a Match Setup footer; the stage is the same for everyone (CF-3–CF-21).
+- 2026-12-08: The coin flip easter egg: 4 flips in 10 (first 1 in 10), played while the coin spins (the spin stretches to fit). An emote pops up beside the coin with a line about Mora: Zhongli's "What's Mora?" with "Do you have any Mora on you?", Zhongli with Hu Tao and "Just put it on Wangsheng Funeral Parlor's tab.", Mona's with "R—Rent? ...I... I mean...", Kaveh shocked with "One Mora" (cut from "1 million Mora for a card!?"), Dori's with "Help! I'm being robbed!", or Childe's with "Oh, by the way, take this money." (cut from "take this bag of money"). Kaveh's "Living with debt is miserable." was dropped. No meme frames, no sound effect (both tried and dropped). It blocks nothing.
+- 2026-12-08: Settings' About card gets **Credits and thanks** (heart glyph, green), a dialog of who made what beyond the card's one-line sources, grouped, from `PRESENTATION.app.credits`; a group with no entries is hidden.
 - 2026-12-06: Radio groups are the star segmented control (§7). Lists of settings are settings rows with a detail card. Read-only cards are detail cards; forms keep dark fields. Settings will become a screen laid out like Rules.
 - 2026-12-06: Motion is the tweening library (§6).
 - 2026-12-06: Match Setup replaces Draft Setup and the online lobby; teams and the broadcast see its Connection Check. The in-app tournament rules editor is gone: a format's rules are data (`config/ruleset.ts`), and Rules only holds what a host sets per match. The background stays still while the view slides to Rules and back.
