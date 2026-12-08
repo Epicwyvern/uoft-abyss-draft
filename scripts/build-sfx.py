@@ -20,7 +20,16 @@ PICKS = {
     'invalid': (1007092043, -6),  # the one "no": an unavailable choice, a file that won't open
     'open': (277422939, -6),     # Play_UI_Menu_Focus
     'toggle': (842327441, -9),   # start-up bank
-    'clock': (555340891, -8),    # Play_UI_Menu_Clock: the draft clock's last 10 seconds
+    'clock': (555340891, -8),    # Play_UI_Menu_Clock: the clock opening (prep time), and the draft clock's last 10 seconds
+    # Play_UI_Time_Adjust, the clock's Confirm, is a layer container that crossfades four sounds by
+    # the time of day set (05:30 morning, 08:00 day, 16:30 dusk, 19:00 night). Prep time starts and
+    # ends at the top of the dial, which is noon on the game's clock, so its start uses the day layer;
+    # the hand passing the other marks plays theirs. Levels keep the container's spacing (dusk 2 dB under).
+    'clockConfirm': (821772770, -6),
+    'clockDusk': (555256564, -7),
+    'clockNight': (801221561, -6),
+    'clockMorning': (330739327, -6),
+    'clockClose': (428273051, -8),  # Play_UI_Menu_Clock_Close
 }
 SR = 48000
 

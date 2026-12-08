@@ -1,0 +1,57 @@
+/* Prep time (screens/PrepScreen.tsx): the game's clock and its time panel. Sizes are in the game's own
+   pixels (its UI is laid out for 1080 high, as this stage is): --g is one of them. Timings and curves
+   are the game's animations (Ani_InLevelClockDialog_*), whose keys all ease in and out (a Hermite
+   curve with flat tangents, which is exactly cubic-bezier(1/3, 0, 2/3, 1)). */
+
+.pt { --g: 0.0625rem; --ease-game: cubic-bezier(0.3333, 0, 0.6667, 1);
+  position: fixed; left: 0; right: 0; top: 0; bottom: var(--console-bar-h, 0px); z-index: 1; overflow: hidden; max-width: none;
+  display: flex; flex-direction: column; align-items: center; padding: 1.7rem 6rem 0; }
+.pt .screen-head { margin: 0; gap: 0.3rem; }
+.pt .screen-head h1 { font-size: 2.8rem; }
+
+/* The panel sits left of the clock, as in the game; the pair is centred on the screen. */
+.pt-stage { position: absolute; left: 50%; top: 53%; width: 0; height: 0;
+  animation: pt-slide 0.5s var(--ease-game) both; }
+@keyframes pt-slide { from { transform: translateX(calc(90 * var(--g))); } }
+.pt-clock { position: absolute; width: calc(800 * var(--g)); left: calc(-400 * var(--g) + 250 * var(--g)); top: calc(-400 * var(--g)); }
+
+/* The clock's parts come in on the game's stagger: the dial and face, then the hands, then the marks. */
+.pt-clock .pc-face, .pt-clock .pc-dial { animation: pt-fade 0.333s var(--ease-game) both; }
+.pt-clock .pc-hand { animation: pt-fade 0.267s var(--ease-game) 0.067s both; }
+.pt-clock .pc-arc, .pt-clock .pc-lit { animation: pt-fade 0.167s var(--ease-game) 0.167s both; }
+@keyframes pt-fade { from { opacity: 0; } }
+
+/* ---------- the time panel ----------
+   Positions are measured off the game's panel (Current Time, Wait Until), scaled with the dial; the
+   game's third row (Today / Tomorrow) isn't needed, so the bottom ornament comes up to close it. */
+.pt-panel { position: absolute; left: calc(-266 * var(--g)); top: 0; width: 0; height: 0; }
+.pt-panel > * { position: absolute; left: 0; transform: translate(-50%, -50%); white-space: nowrap; }
+/* The ornaments are drawn in the app's gold (the sprite as a mask). */
+.pt-orn { width: calc(88 * var(--g)); height: calc(31 * var(--g)); background: var(--gold); -webkit-mask: var(--orn) center / 100% 100% no-repeat; mask: var(--orn) center / 100% 100% no-repeat; }
+/* The bottom ornament is the top one turned upside down. */
+.pt-panel > .pt-orn.bottom { transform: translate(-50%, -50%) scaleY(-1); }
+.pt-orn.top { top: calc(-160 * var(--g)); animation: pt-orn-top 0.467s var(--ease-game) both; }
+.pt-orn.bottom { top: calc(160 * var(--g)); animation: pt-orn-bottom 0.467s var(--ease-game) both; }
+/* The two ornaments start together near the middle and spread to the panel's ends (after 0.1 s). */
+@keyframes pt-orn-top { 0%, 21.4% { top: calc(-76 * var(--g)); opacity: 0; } }
+@keyframes pt-orn-bottom { 0%, 21.4% { top: calc(76 * var(--g)); opacity: 0; } }
+
+.pt-label { font-size: calc(27 * var(--g)); color: #dcd7d2; }
+.pt-time { font-size: calc(31 * var(--g)); color: #fff; font-weight: normal; font-variant-numeric: tabular-nums; }
+.pt-time .colon { margin: 0 0.18em; }
+.pt-time.out { color: var(--danger); }
+.pt-panel > .r1 { top: calc(-94 * var(--g)); }
+.pt-panel > .r2 { top: calc(-28 * var(--g)); }
+.pt-panel > .r4 { top: calc(28 * var(--g)); }
+.pt-panel > .r6 { top: calc(94 * var(--g)); }
+.pt-label, .pt-time { animation: pt-fade 0.367s var(--ease-game) 0.1s both; }
+
+/* ---------- footer (the host) and the teams' line ---------- */
+.pt-ft { position: absolute; left: 0; right: 0; bottom: 0; height: 7.6rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 0 6rem; z-index: 3;
+  background: linear-gradient(0deg, rgba(6, 7, 16, 0.85), rgba(6, 7, 16, 0.55) 60%, transparent); }
+.pt-ft button.primary.big { min-width: 15rem; }
+.pt-wait { position: absolute; left: 0; right: 0; bottom: 2.6rem; text-align: center; color: var(--muted); font-size: var(--fs-md); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-stage, .pt-orn.top, .pt-orn.bottom { animation: none; }
+}

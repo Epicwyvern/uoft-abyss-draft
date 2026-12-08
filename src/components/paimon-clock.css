@@ -1,0 +1,79 @@
+/* The game's clock (components/PaimonClock.tsx). A square; every part is placed in percentages of it,
+   so the clock scales as one picture. Set its size with width on .pc. */
+
+.pc { position: relative; aspect-ratio: 1; pointer-events: none; user-select: none; }
+.pc > *, .pc-face-in, .pc-face-in > * { position: absolute; }
+.pc-dial { inset: 0; width: 100%; height: 100%; }
+/* The dial's centre again, cut out to its cream disc (radius 17 of 1024), over the hands. */
+.pc-cap { inset: 0; width: 100%; height: 100%; clip-path: circle(1.66% at 50% 50%); }
+
+/* The face: a starfield and the gold gears inside the dial's track, each turning at the game's speed. */
+/* The starfield is its sprite, toned channel by channel (#pc-stars in PaimonClock) to the game's open
+   sky: deep gaps, bright stars and nebula. Each gear's dark fill is deepened and its teeth get a dark halo, as in the game. */
+.pc-face { border-radius: 50%; overflow: hidden; background: rgb(75 85 125); }
+.pc-spin { animation: pc-spin linear infinite; }
+.pc-spin.stars { filter: url(#pc-stars); }
+.pc-defs { position: absolute; }
+.pc-spin:not(.stars, .ring) { filter: drop-shadow(0 0 0.25% rgb(0 0 0 / 0.95)) contrast(1.25) brightness(0.95); }
+/* The two background gears show at about a third of the others' contrast in the game. The inner one
+   sits over the ring's dark band, so it's drawn stronger to show as much as the other. */
+.pc-spin.back { opacity: 0.35; }
+.pc-spin.back.inner { opacity: 0.7; }
+/* The ring with the scale is a see-through grey in the game, its lines a dull beige: fitted to the
+   game's frame where the ring lies alone over the stars. */
+.pc-spin.ring { filter: contrast(0.87) brightness(0.63) saturate(0.6); }
+/* Each layer starts at the angle it shows in the game's footage (--a0). */
+@keyframes pc-spin { from { transform: rotate(var(--a0, 0deg)); } to { transform: rotate(calc(var(--a0, 0deg) + 360deg)); } }
+/* Sparkles: each flies on a lane (a box the face's size, turned to its angle) from the rim straight in
+   toward the centre at a steady speed (--d is how far). It appears already bright, is brightest and
+   largest 40% into its life, then shrinks and dims, going out at the very end. Larger and a little brighter than the game's (asked for by the user). Sizes are in the face's width (cqw), distances in its height (cqh). */
+.pc-sparks { position: absolute; inset: 0; container-type: size; }
+.pc-sparks > i { position: absolute; inset: 0; }
+.pc-sparks b {
+  position: absolute; left: 50%; top: 2.24%;
+  width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%; background: var(--c); box-shadow: 0 0 calc(var(--s) * 0.45) var(--c);
+  opacity: 0; animation: pc-spark linear infinite;
+}
+@keyframes pc-spark {
+  0% { transform: translateY(0) scale(0.7); opacity: 0.95; }
+  40% { transform: translateY(calc(var(--d) * 0.4)) scale(1); opacity: 1; }
+  85% { opacity: 0.75; }
+  100% { transform: translateY(var(--d)) scale(0.45); opacity: 0; }
+}
+
+/* The arc: the game's glow ring (TimeZone) in the game's colour map (TimeZoneColor, a 32 px square
+   stretched over the ring, so each point of the dial keeps its time of day's colour), shown only from
+   the hand round to the top. */
+.pc-arc {
+  background: var(--arc-color) center / 100% 100%;
+  -webkit-mask-image: var(--arc-mask), conic-gradient(transparent var(--swept), #000 var(--swept));
+  mask-image: var(--arc-mask), conic-gradient(transparent var(--swept), #000 var(--swept));
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* The time-of-day marks light up as the hand nears their hour, each over its grey twin in the dial. When
+   the hand reaches one it swells and glows (popMark in PaimonClock) while a ring of its colour (--tone)
+   spreads from its disc and fades; at time's up the sun sends two. Glow sizes are in the clock's width (cqw). */
+.pc { container-type: inline-size; }
+.pc-lit { transition: opacity 0.4s linear; }
+.pc-ring {
+  border-radius: 50%; border: 0.3cqw solid var(--tone); box-shadow: 0 0 1cqw var(--tone), inset 0 0 1cqw var(--tone);
+  opacity: 0; animation: pc-ring 0.9s ease-out;
+}
+.pc-ring.noon { animation: pc-ring 1.1s ease-out 2 0.05s; }
+@keyframes pc-ring {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.pc-hand { max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-spin { animation: none; transform: rotate(var(--a0, 0deg)); }
+  .pc-sparks { display: none; }
+  .pc-ring { display: none; }
+}

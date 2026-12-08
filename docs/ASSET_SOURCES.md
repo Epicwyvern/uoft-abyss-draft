@@ -198,6 +198,65 @@ The game's own UI sounds, extracted from a local install and **bundled** in `src
 - **Dori's emote:** crying while a winged Mora coin flies off, supplied by the user as a 340×340 transparent PNG, **bundled** as `src/assets/emotes/dori.webp` (38 KB), with a 2 px sticker border. It's one of the game's own emotes, credited to Genshin Impact in Settings, Credits and thanks.
 - **Childe's emote:** a grin and a thumbs-up, supplied by the user as a 1000×1000 transparent PNG, **bundled** as `src/assets/emotes/childe.webp` (28 KB), scaled down to the others' size (360 px tall) with a 2 px sticker border. It's one of the game's own emotes, credited to Genshin Impact in Settings, Credits and thanks.
 
+## Prep Time clock (2026-12-08)
+
+Prep Time is the game's time-change clock from the Paimon menu (the `InLevelClockDialog` prefab), turned into a countdown. Its art and two more of its sounds are **bundled**, with the user's approval: no site hosts the clock's UI sprites or its animation data.
+
+**Art** (`src/assets/clock/`, 14 WebP files, about 380 KB): extracted from the install's asset blocks with AnimeStudio (`--game GI`), as Sprites cut from their atlases.
+
+| File | Game sprite | Plays the part of |
+|---|---|---|
+| dial | the clock face's dial | the dial, with its hour marks |
+| hand-hour | the big hand | the one hand: it runs clockwise from the top, and the countdown ends when it's back there. The small hand isn't used, since a countdown needs only one |
+| arc, arc-color | `TimeZone` ring, `TimeZoneColor` (a 32 px colour map) | the coloured arc between the hands: the ring's shape in the map's colours, stretched over the ring |
+| icon-noon, icon-dusk, icon-night, icon-morning | the four time-of-day marks, lit | lit over the dial's grey ones as the hand passes them |
+| face-stars, face-ring, gear-big, gear-middle, gear-small | `HoroscopeBg`, `Horoscope03`–`06` | the turning star chart inside the dial |
+| ornament | `UI_Clock_TimeArrow` | the ornaments above and below the time panel |
+
+**Animation.** The dialog's AnimationClips (`Ani_InLevelClockDialog_*`) were exported as Unity YAML and read directly: the 0.5 s slide-in and staggered fades, the panel's 0.467 s ornament spread, and which layers each gear clip turns and which way (BigGear 90 s: three layers anticlockwise, one clockwise; MiddleGear 60 s: one clockwise; SmallGear 40 s: two anticlockwise). The user's recording runs them 1.25 times as fast (72, 48 and 32 s a turn) and the stars once in about 82 s; the app uses the recording's speeds. Every keyframe in them has flat tangents, which is the CSS curve `cubic-bezier(1/3, 0, 2/3, 1)`. The marks' lighting is driven by code, not clips, so it was measured frame by frame from the user's recordings (`Design Reference/Genshin_Clock_moving.mp4` and `Genshin_Clock_Idle.mp4`): a mark is fully lit while the small hand is within 3 hours of it (in the app, the one hand), fading to nothing at 6 hours. The sun is the app's own exception: it marks time's up, so it stays dark until the last quarter and brightens through it, full at the end.
+
+**Layout and look.** The dialog's prefab wasn't found: a scan of all 2,031 blocks found no GameObject from it, though its sprites and clips are there. So the layout was fitted to recordings of the clock, scaled by the dial's marker discs (radius 222 in the dial texture):
+- **Gears:** each layer was found in the idle recording by stacking its frames turned back at a trial speed about a trial centre. The layer turning that way comes out sharp, and the rest blurs. Its sprite was told by its teeth (48 on the big gear, 32 on the others, square on the small ones and round on the middle one), then its size and starting angle were fitted to the sharp picture. In dial pixels from the centre (right and down):
+
+  | Layer | Sprite | Centre | Size | Turns |
+  |---|---|---|---|---|
+  | big gear | `Horoscope04` | (-66, 38) | 352 | anticlockwise, 72 s |
+  | ring with the scale | `Horoscope03` | (44, -28) | 384 | anticlockwise, 72 s |
+  | middle gear (meshes with the big one) | `Horoscope05` | (194.4, 109.6) | 216 | clockwise, 48 s |
+  | small gear | `Horoscope06` | (0, 0) | 112 | anticlockwise, 32 s |
+  | top-right gear | `Horoscope06` | (94, -207) | 120 | anticlockwise, 32 s |
+  | dim gear, bottom left | `Horoscope04` | (-100, 268) | 340 | clockwise, 72 s |
+  | dim gear inside the middle one | `Horoscope06` | (194.4, 109.6) | 114 | anticlockwise, 72 s |
+  | stars | `HoroscopeBg` | (0, 0) | 416 | anticlockwise, 82 s |
+
+  The big, middle and inner gears' sizes come from their tooth bands in the footage (the radii where a 48- or 32-fold pattern shows). The middle gear sits 270 from the big one, 2 closer than the fit put it, with its angle chosen so no tooth touches another as they turn: the teeth interlock, 6 of their 7.5 pixels deep. The inner gear is drawn over the ring, at 0.7 opacity to the bottom-left gear's 0.35, since the ring's dark band behind it would otherwise hide it.
+
+  The fits agree with how the clips work: layers one clip turns share its angle, and all the BigGear layers stand at 166° in the recording's first frame (the clockwise one at -166°).
+- **Hands:** fitted to the game's frames. The minute hand turns about a point above its sprite.
+- **Arc:** its solid band sits just inside the face's rim, as in the game.
+- **Marks:** the dial texture draws the four marks in grey, and the lit sprites go over them. Each lit sprite's centre and size were fitted to its grey twin's pixels (in dial pixels: noon (512, 192) at 111.4 square, 87% of its sprite; dusk (832, 510); night (512, 833.5); morning (192, 506), 6 above the others' line), so lighting one is a clean crossfade with no grey edge showing.
+- **Reaching a mark** is the app's own: the mark swells by a sixth and glows in its colour for 0.8 s while a ring of that colour spreads from its disc and fades, and plays that time of day's confirm sound. At time's up the sun sends two rings.
+- **Tones** matched to the game's frames:
+  - The starfield is its sprite at full strength, each channel scaled and lifted (red ×2.2, green ×1.95, blue ×1.51 plus a slight blue lift) so its brightness levels, from the darkest 5% to the brightest stars, match the game's open sky (the patches no gear or ring covers) within a few levels.
+  - The gears' teeth get a dark halo.
+  - The ring with the scale is a see-through grey with dull beige lines: contrast 0.87, brightness 0.63 and saturation 0.6, fitted to the game's frame where the ring lies alone over the stars (its band within 2 levels of the game's).
+- **Sparkles:** a particle effect in the game, so rebuilt from the idle recording by tracking every one frame by frame (214 tracks). Each is born at the face's rim (radius 192 of 201) at any angle and flies straight in toward the centre at a steady 24 to 43 dial pixels a second, as if into the distance. It appears already bright, is largest and brightest 40% into its life, then shrinks and dims, going out about 35 pixels in, after about 0.7 to 1.45 s. About 22 are born a second, about 30 show at once. Colours, from their brightest pixels: magenta (244, 128, 251) for about half, sky cyan (120, 196, 252) for a third, lavender (166, 137, 245) for the rest. The app's 50 dots were checked with the same tracker against the recording: lifetime, speed, end radius, size, brightness over life and birth rate all agree within a few percent. The dots were then made about 1.8 times as large (a third larger, twice), a little brighter and with a stronger glow, at the user's request.
+
+`UI_Clock_Circle`, `UI_Clock_TimeMask` and `UI_Clock_Dial_NoTag02` are in the same set but don't show in the footage, so they aren't used.
+
+**Sounds** (`src/assets/sfx/`, found the same way as the interface sounds above, and built by `scripts/build-sfx.py`):
+
+| Event | Sound id | Game event | Plays on |
+|---|---|---|---|
+| clock | 555340891 | `Play_UI_Menu_Clock` | Prep Time opening (already the time bank's 10 s warning) |
+| clockConfirm | 821772770 | `Play_UI_Time_Adjust`, day | the prep timer starting, and the hand reaching the sun (time's up) |
+| clockDusk | 555256564 | `Play_UI_Time_Adjust`, dusk | the hand reaching dusk |
+| clockNight | 801221561 | `Play_UI_Time_Adjust`, night | the hand reaching night |
+| clockMorning | 330739327 | `Play_UI_Time_Adjust`, morning | the hand reaching morning |
+| clockClose | 428273051 | `Play_UI_Menu_Clock_Close` | leaving Prep Time |
+
+`Play_UI_Time_Adjust` is a layer container that crossfades four sounds by the in-game hour: morning 330739327, day 821772770, dusk 555256564, night 801221561. The app plays the day one on start, and each mark's own as the hand reaches it, at the container's relative levels (dusk 2 dB under the rest). Not used: the hand-drag ticks (`Play_UI_Time_Adjust_Hand`, a random pick of 5), since the hands can't be dragged, and the loop that plays while the time is changing (94700416).
+
 ## Sources
 - Enka API docs: https://github.com/EnkaNetwork/API-docs (store data under `store/gi/`)
 - Ambr / Yatta: https://gi.yatta.moe

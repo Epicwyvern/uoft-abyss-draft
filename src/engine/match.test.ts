@@ -128,6 +128,15 @@ describe('prep', () => {
     expect(m.stage).toBe('draft');
     expect(m.clock.runningSide).toBe('T1');
   });
+
+  it('goes back to the coin flip with the flip and sides kept, and the prep timer reset', () => {
+    let m = toDraft({ prep: true });
+    m = run(m, { type: 'prepToggle', now: 1000 }, { type: 'backToCoinFlip' });
+    expect(m.stage).toBe('coinflip');
+    expect(m.sides).toEqual({ T1: 'B', T2: 'A' });
+    expect(m.coinFlip?.result).toBe('heads');
+    expect(m.prep).toEqual({ remainingMs: m.ruleset.timers.prepSeconds * 1000, since: null });
+  });
 });
 
 describe('chess clock', () => {

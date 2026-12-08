@@ -20,7 +20,7 @@ A format decides a match's flow (stages and screens) and its starting rules. Eve
 2. Review the suggested bonus bans, or switch to **Manual** and set the bonus team, joker count, and extra count.
 3. **Rules** sets the draft clock (10:00 a team by default), prep time, Traveler art and bonus bans. The rest of a format's rules (draft order, points table, Team Verification and Clear Times) are fixed by the format.
 4. Press **Start match**, then **Flip coin**. When the coin lands, click the side the winner chooses: **Team 1** or **Team 2**, each card saying when that side bans and picks first. **Swap Heads and Tails** trades the teams' faces and puts the coin back to be flipped, and **Re-flip** flips again with the same faces.
-5. Run or skip the prep timer, then start the draft.
+5. **Prep Time** shows the time left on the game's clock: the hand goes once round from the top, and time's up when it's back there. Each mark it passes (dusk, night, morning) chimes, and the sun at the top lights up through the last quarter. Press **Start prep time**, or **Skip to the draft**. While it runs: **Pause** / **Resume**, **Reset** (back to the full time, stopped), and **Start the draft** at any point. **Back to coin flip** keeps the flip and the sides and resets the timer. The length is prep time in Rules.
 
 ## Draft
 

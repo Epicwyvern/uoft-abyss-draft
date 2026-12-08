@@ -297,6 +297,8 @@ export type Action =
   | { type: 'swapCalls' }
   | { type: 'chooseSide'; winnerSide: Side }
   | { type: 'backToSettings' }
+  /** From prep time back to the coin flip, keeping the flip and the sides. */
+  | { type: 'backToCoinFlip' }
   | { type: 'beginDraft'; now: number }
   | { type: 'prepToggle'; now: number }
   | { type: 'prepReset' }
@@ -396,6 +398,10 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
 
       case 'backToSettings':
         return { ...match, stage: 'settings', coinFlip: null, sides: null };
+
+      case 'backToCoinFlip':
+        if (match.stage !== 'prep') return match;
+        return { ...match, stage: 'coinflip', prep: { remainingMs: match.ruleset.timers.prepSeconds * 1000, since: null } };
 
       case 'beginDraft': {
         if (!match.sides) return match;

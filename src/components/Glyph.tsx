@@ -26,6 +26,10 @@ const GLYPHS = {
   swap: 'M3 6H14.5V2.5L21 7.5 14.5 12.5V9H3ZM21 15H9.5V11.5L3 16.5 9.5 21.5V18H21Z',
   /** A heart: thanks (Credits and thanks). */
   heart: 'M12 21.3L10.6 20C5.4 15.3 2 12.2 2 8.4 2 5.3 4.4 2.9 7.5 2.9 9.2 2.9 10.9 3.7 12 5 13.1 3.7 14.8 2.9 16.5 2.9 19.6 2.9 22 5.3 22 8.4 22 12.2 18.6 15.3 13.4 20Z',
+  /** An hourglass: let a timer run (Resume prep time). */
+  hourglass: 'M5 2.5H19V5H17.6Q17.2 9.6 13.6 12 17.2 14.4 17.6 19H19V21.5H5V19H6.4Q6.8 14.4 10.4 12 6.8 9.6 6.4 5H5Z',
+  /** Two bars: stop a timer where it is (Pause). */
+  pause: 'M6 4H10.5V20H6ZM13.5 4H18V20H13.5Z',
   /** A box with an arrow leaving it: opens in a new window or tab (Open). Says where, not what kind. */
   external: 'M3 6.5A1.5 1.5 0 014.5 5H11V7.5H5.5V18.5H16.5V13H19V19.5A1.5 1.5 0 0117.5 21H4.5A1.5 1.5 0 013 19.5ZM13.5 2.5H21.5V10.5L18.6 7.6 12.4 13.8 10.2 11.6 16.4 5.4Z',
 };

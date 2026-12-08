@@ -152,7 +152,7 @@ export const PRESENTATION = {
    */
   sfx: {
     /** `invalid` is the one "no": an unavailable choice, a file that won't open. */
-    events: ['click', 'confirm', 'lock', 'invalid', 'open', 'toggle', 'clock'] as const,
+    events: ['click', 'confirm', 'lock', 'invalid', 'open', 'toggle', 'clock', 'clockConfirm', 'clockClose', 'clockDusk', 'clockNight', 'clockMorning'] as const,
     /** The loudness at 100 on the volume slider (0 to 1): the files are mastered hot. */
     maxGain: 0.5,
     /** The draft clock's warning plays when the running team's time bank drops to this. */
