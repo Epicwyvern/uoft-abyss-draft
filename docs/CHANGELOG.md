@@ -2,6 +2,16 @@
 
 What changed in each version of UofT Spiral Abyss Draft, newest first. The [README](../README.md) describes the current version.
 
+## 0.1.7
+
+Released December 9, 2026.
+
+- **Main menu, format picker and Settings** revisited after Match Setup. Settings is now a screen like Rules (voice lines, interface sounds, a test line, and the About card with **Credits and thanks**) instead of a dialog. Back buttons are consistent: a labelled back pill leaves a step, the corner arrow returns from a screen opened on top, and the X only cancels.
+- **Coin flip:** a Mora coin that spins on its edge and drops flat, with each team's call on a side card. Its controls sit in a footer like Match Setup's, and every screen sees the same flip.
+- **Prep Time** is the game's clock counting down: a full turn is the prep time, with the game's art and sounds and a cue at each quarter. The time panel shows the prep time and the time left.
+- **Easter eggs:** 4 coin flips in 10 have a character's sticker pop up beside the coin with a line about Mora (Zhongli, Zhongli with Hu Tao, Mona, Kaveh, Dori or Childe). On 2 prep timers in 5, Istaroth rises beside the clock: "I had to find some way to pass the time, did I not?". The host rolls both, so every screen sees the same thing. Details in [EASTER_EGGS.md](EASTER_EGGS.md).
+- **Credits and thanks** lists fan art (magentadayo's Istaroth sticker) and thanks the UofT Gacha Game Club.
+
 ## 0.1.6
 
 Released December 6, 2026.

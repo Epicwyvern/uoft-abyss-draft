@@ -2,7 +2,7 @@
 
 UofT Spiral Abyss Draft is a browser tool for hosting the University of Toronto's 2v2 Genshin Impact Spiral Abyss draft tournament. It replaces the shared Excel sheet the host used to run each match.
 
-The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.6** covers all five. What changed in each version: [docs/CHANGELOG.md](docs/CHANGELOG.md).
+The tournament flow has five steps: **draft creation**, **draft**, **Team Verification**, **clear times**, and **winner announcement**. Version **0.1.7** covers all five. What changed in each version: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 **Live:** [epicwyvern.github.io/uoft-abyss-draft](https://epicwyvern.github.io/uoft-abyss-draft/)
 
@@ -13,7 +13,7 @@ A match can run two ways:
 ## What it does
 
 - **Main menu and formats:** continue the saved match, start a draft in a format (one so far, **7.2 Spiral Abyss Tourney**), load a match file, or open Settings (voice lines, interface sounds, credits).
-- **Match Setup (draft creation):** teams, players and points with the bonus bans they earn, the draft clock and prep timer, local or online, then the coin flip. Online, both teams and the broadcast check in on the same screen.
+- **Match Setup (draft creation):** teams, players and points with the bonus bans they earn, the draft clock and prep timer, local or online, then the coin flip and a prep timer on the game's clock. Online, both teams and the broadcast check in on the same screen.
 - **Draft:** the full pick/ban order with bonus, joker and extra bans, per-team chess clocks, undo, and a cut-in with the character's voice line on every lock-in.
 - **Team Verification:** both lineups on one board, weapons, constellations, levels and artifacts, with live cost checks.
 - **Clear times and winner:** every run's time and resets, the real abyss enemies, a fair running lead, and the winner reveal. Matches download and reload as files.
@@ -27,7 +27,7 @@ Step by step, and how the rules work: [docs/GUIDE.md](docs/GUIDE.md).
 - **[data/weapons.json](data/weapons.json):** all 243 real 3★–5★ weapons from Yatta. Each 5★ is marked standard (the 10 standard-banner weapons) or exclusive. Cosmetic weapon skins are excluded by Yatta's `isWeaponSkin` flag. Costs live in the ruleset, and refinement doesn't affect cost.
 - **[data/artifacts.json](data/artifacts.json):** the 59 artifact sets that can be worn as a 4-piece or 2 + 2. The circlet-only "Prayers" sets are excluded.
 - **Images** are hotlinked from `enka.network/ui/`. When a game update adds characters, only their data entries need adding. The only images stored in the repository are a custom Lumine-and-Aether tall banner, which Enka doesn't have, the author's logo in Settings, the favicon (the game's Spiral Abyss map icon), and the 7.2 format's picker art (a crop of the tournament poster). The Spiral Abyss background, which Enka lacks too, is hotlinked from an extracted-texture repository through jsDelivr.
-- **Sounds:** cut-in voice lines stream from Yatta, like the art. The interface sounds are the game's own, extracted from an install by [scripts/build-sfx.py](scripts/build-sfx.py) and stored in the repository, as are the voice clips for Settings' test line; nowhere hosts them to link to.
+- **Sounds:** cut-in voice lines stream from Yatta, like the art. The interface sounds are the game's own, extracted from an install by [scripts/build-sfx.py](scripts/build-sfx.py) and stored in the repository, as are the voice clips for Settings' test line, the prep clock's art and the easter eggs' stickers and edited lines; nowhere hosts them to link to.
 
 Source research (Enka, Ambr/Yatta, and why genshin.dev and others weren't used) is in [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md).
 
@@ -86,7 +86,7 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 ## Remaining work
 
 - A live online test of Clear Times and the winner screen with real teams.
-- Finish the screen-by-screen design review: the coin flip onwards ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md)).
+- Finish the screen-by-screen design review: the draft onwards ([docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md)).
 - Match export and a match archive, to replace the spreadsheet's Draft History tab ([docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) §10).
 - A weekly GitHub Action that checks image links and adds new characters, weapons and artifact sets.
 - A per-patch script to fill in Enka IDs and image names for new characters.
@@ -95,10 +95,9 @@ Every push to `main` runs the tests, builds the app, and publishes `dist/` to Gi
 
 ### Easter eggs
 
-Details in [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md).
+Built so far: Mora lines during the coin flip and Istaroth during prep time. Planned, with details in [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md):
 
 - Venti when time is added to a team's clock during the draft: his emote pops up and says "Ehe!".
-- Istaroth during the prep timer. The form is still undecided.
 
 ## Docs
 
@@ -110,7 +109,7 @@ Details in [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md).
 - [docs/CLEAR_TIMES_PHASE.md](docs/CLEAR_TIMES_PHASE.md): the Clear Times and Winner spec.
 - [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md): online play: design, decisions, build status, and Firebase setup (§12.2).
 - [docs/FORMATS.md](docs/FORMATS.md): formats: what one is and how to add one.
-- [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md): planned easter eggs.
+- [docs/EASTER_EGGS.md](docs/EASTER_EGGS.md): easter eggs, built and planned.
 - [docs/Modularity.md](docs/Modularity.md): how screens could become modular parts that formats switch off or extend (analysis, not built yet).
 - [docs/DESIGN_GUIDELINES.md](docs/DESIGN_GUIDELINES.md): the design system and the UI/UX review log.
 - [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md): image and data source research.

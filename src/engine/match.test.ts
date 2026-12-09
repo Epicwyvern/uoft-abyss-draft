@@ -137,6 +137,16 @@ describe('prep', () => {
     expect(m.coinFlip?.result).toBe('heads');
     expect(m.prep).toEqual({ remainingMs: m.ruleset.timers.prepSeconds * 1000, since: null });
   });
+
+  it('keeps the easter egg rolled on the first start until a reset', () => {
+    let m = toDraft({ prep: true });
+    m = run(m, { type: 'prepToggle', now: 1000, egg: 120_000 });
+    expect(m.prep.eggAt).toBe(120_000);
+    m = run(m, { type: 'prepToggle', now: 2000 }, { type: 'prepToggle', now: 3000, egg: null }); // pause, resume
+    expect(m.prep.eggAt).toBe(120_000);
+    m = run(m, { type: 'prepReset' }, { type: 'prepToggle', now: 4000, egg: null });
+    expect(m.prep.eggAt).toBeNull();
+  });
 });
 
 describe('chess clock', () => {

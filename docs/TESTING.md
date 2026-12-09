@@ -10,7 +10,7 @@ The 123 unit tests cover:
 - bonus ban order and tier boundaries (including exactly 50 and 179/180)
 - availability: picked and banned characters, Traveler ×2, extra bans for both teams, joker bans for the opponent only, deny-bans
 - the coin flip and side choice
-- prep and chess clock behaviour (switching, pausing, adjusting, freezing at 0)
+- prep and chess clock behaviour (switching, pausing, adjusting, freezing at 0); the coin flip and prep easter eggs belong to one flip or timer, and a prep roll survives a pause but not a reset
 - undo, reset, new match (keeping the rules, or starting from the format's), and automatic bonus bans from points
 - verification costs against the sheet's real match (Team 1 5 + 3 = 8, Team 2 3 + 3 = 6), chamber and team caps, weapon cost rules (Exaiphanes Blade free for everyone), Traveler in both chambers, missing or forbidden constellations, wrong weapon types, swaps, confirm and lock, and returning to the draft
 - the data files: 243 weapons, no skins, and a usable weapon for every character

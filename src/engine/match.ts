@@ -76,6 +76,11 @@ export interface ClockState {
 export interface PrepState {
   remainingMs: number;
   since: number | null; // running when non-null
+  /**
+   * The prep easter egg (components/PrepEgg.tsx): the time left when Istaroth shows, or null for none
+   * this time. The host rolls it when the timer first starts, so every screen agrees; a reset rolls again.
+   */
+  eggAt?: number | null;
 }
 
 export interface Match {
@@ -300,7 +305,7 @@ export type Action =
   /** From prep time back to the coin flip, keeping the flip and the sides. */
   | { type: 'backToCoinFlip' }
   | { type: 'beginDraft'; now: number }
-  | { type: 'prepToggle'; now: number }
+  | { type: 'prepToggle'; now: number; egg?: number | null }
   | { type: 'prepReset' }
   | { type: 'prepSkip'; now: number }
   | { type: 'lockIn'; characterId: string; now: number }
@@ -421,8 +426,8 @@ export function createReducer(lookup: RulesLookup, catalog: Catalog) {
 
       case 'prepToggle': {
         const p = match.prep;
-        if (p.since === null) return { ...match, prep: { ...p, since: action.now } };
-        return { ...match, prep: { remainingMs: prepRemaining(p, action.now), since: null } };
+        if (p.since === null) return { ...match, prep: { ...p, since: action.now, eggAt: p.eggAt !== undefined ? p.eggAt : action.egg } };
+        return { ...match, prep: { ...p, remainingMs: prepRemaining(p, action.now), since: null } };
       }
 
       case 'prepReset':

@@ -9,6 +9,7 @@ import awakenKr from '../assets/voice/awaken-kr.ogg';
 // "Oh, by the way, take this money." and Kaveh's "One Mora". How they were cut is in
 // docs/ASSET_SOURCES.md.
 import childeTakeThisMoney from '../assets/voice/childe-take-this-money.ogg';
+import istarothPassTheTime from '../assets/voice/istaroth-pass-the-time.ogg';
 import kavehOneMora from '../assets/voice/kaveh-one-mora.ogg';
 import ronovaChs from '../assets/voice/ronova-chs.ogg';
 import ronovaEn from '../assets/voice/ronova-en.ogg';
@@ -39,14 +40,8 @@ export const PRESENTATION = {
      * with no entries isn't shown. `url` links the name of who made it.
      */
     credits: [
-      {
-        group: 'Coin flip emotes',
-        items: [
-          { what: `Zhongli, "What's Mora?"`, by: 'pengu-li on Reddit', url: 'https://www.reddit.com/user/pengu-li/', note: 'Lettering redone in English.' },
-          { what: 'Zhongli with Hu Tao, Mona, Kaveh, Dori and Childe', by: 'Genshin Impact, official emotes' },
-        ],
-      },
-      { group: 'Special thanks', items: [] },
+      { group: 'Fan art', items: [{ what: 'Istaroth sticker (prep time easter egg)', by: 'magentadayo' }] },
+      { group: 'Special thanks', items: [{ what: 'UofT Gacha Game Club', by: '' }] },
     ] as CreditGroup[],
   },
   /** The coin flip's spin (components/MoraCoin.tsx): it spins on its edge, slows, and drops flat. */
@@ -117,6 +112,22 @@ export const PRESENTATION = {
           showMs: 2300,
         },
       },
+    },
+    /**
+     * Prep time's (components/PrepEgg.tsx): once in a while, Istaroth rises beside the clock while it
+     * runs and says "I had to find some way to pass the time, did I not?". The host rolls it when the
+     * timer first starts, and when in the countdown she shows.
+     */
+    prep: {
+      /** The chance a prep timer has her, 0 to 1. */
+      chance: 0.4,
+      /** She shows somewhere in this stretch of the countdown, as fractions of the whole (0 is the start). */
+      from: 0.15,
+      to: 0.85,
+      /** From the Archon Quest, her answer to "Why did you bestow history upon them?". Bundled: cut from a video of the scene. */
+      line: istarothPassTheTime,
+      /** How long she stays: the line is 3.5 s, plus her rise and the moment after. */
+      showMs: 5200,
     },
   },
   cutIn: {

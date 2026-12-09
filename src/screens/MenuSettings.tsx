@@ -186,7 +186,7 @@ function Credits() {
             Credits and thanks
           </button>
         </div>
-        <p className="d-why">Fan-made, not affiliated with HoYoverse. Art from Enka.Network, voices from Yatta and the Genshin wiki, sounds from the game.</p>
+        <p className="d-why">Fan-made, not affiliated with HoYoverse. Art from Enka.Network, voices from Yatta and the Genshin wiki, sounds and stickers from the game.</p>
       </div>
       {open && <CreditsDialog onClose={() => setOpen(false)} />}
     </aside>

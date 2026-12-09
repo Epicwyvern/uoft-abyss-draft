@@ -13,7 +13,7 @@ import './coinflip-egg.css';
 /**
  * The coin flip's easter egg, played while the coin spins: a character's emote pops up at one of a
  * few spots round the coin while they say a line about Mora. Zhongli: "Do you have any Mora on
- * you?" ("What's Mora?"), or "Just put it on Wangsheng Funeral Parlor's tab."; Mona: "R—Rent?
+ * you?" (his "It's a shame that I forgot..." sticker), or "Just put it on Wangsheng Funeral Parlor's tab."; Mona: "R—Rent?
  * ...I... I mean..." (fumbling for Mora); Kaveh: "One Mora"; Dori: "Help! I'm being robbed!";
  * Childe: "Oh, by the way, take this money."
  */
@@ -24,7 +24,7 @@ export const EGG_IDS = Object.keys(PRESENTATION.easterEggs.coinFlip.eggs) as Coi
 const isEgg = (id: string): id is CoinFlipEggId => (EGG_IDS as string[]).includes(id);
 
 const EMOTES: Record<CoinFlipEggId, { src: string; width: string }> = {
-  zhongli: { src: zhongli, width: '21rem' },
+  zhongli: { src: zhongli, width: '15rem' },
   zhongliTab: { src: zhongliTab, width: '18rem' },
   mona: { src: mona, width: '20rem' },
   kaveh: { src: kaveh, width: '18rem' },
@@ -50,7 +50,7 @@ export function rollEgg(): CoinFlipEggId | undefined {
   const pick = () => EGG_IDS[Math.floor(Math.random() * EGG_IDS.length)];
   if (import.meta.env.DEV) {
     const want = new URLSearchParams(location.search).get('egg');
-    if (want !== null) return isEgg(want) ? want : pick();
+    if (want !== null && want !== 'istaroth') return isEgg(want) ? want : pick();
   }
   return Math.random() < cfg().chance ? pick() : undefined;
 }

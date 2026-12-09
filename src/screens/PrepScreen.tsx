@@ -4,6 +4,7 @@ import ornamentUrl from '../assets/clock/ornament.webp';
 import { Glyph } from '../components/Glyph';
 import { PaimonClock, type ClockMark } from '../components/PaimonClock';
 import type { SfxEvent } from '../config/presentation';
+import { PrepEgg, rollPrepEgg } from '../components/PrepEgg';
 import { Waiting } from '../components/Waiting';
 import { formatClock } from '../hooks/useNow';
 import { teamLabel, prepRemaining, type Action, type Match } from '../engine/match';
@@ -86,7 +87,8 @@ export function PrepScreen({ match, dispatch }: Props) {
 
   // The ornament sprite as a mask, so it's drawn in the app's gold.
   const orn = { '--orn': `url("${ornamentUrl}")` } as CSSProperties;
-  const toggle = () => dispatch({ type: 'prepToggle', now: serverNow() });
+  // Starting rolls the easter egg (kept from the first start until a reset).
+  const toggle = () => dispatch({ type: 'prepToggle', now: serverNow(), egg: running ? undefined : rollPrepEgg(total, left) });
 
   return (
     <div className="pt">
@@ -111,6 +113,7 @@ export function PrepScreen({ match, dispatch }: Props) {
         </div>
         <PaimonClock className="pt-clock" left={total > 0 ? left / total : 0} onMark={(m) => playSfx(MARK_SFX[m])} />
       </div>
+      <PrepEgg eggAt={match.prep.eggAt} left={left} running={running} />
 
       {host ? (
         <footer className="pt-ft">

@@ -1,0 +1,8 @@
+/* Prep time's easter egg (components/PrepEgg.tsx). She peeks up over an unseen edge in the lower
+   right, clear of the clock and above the footer; the box clips her so she rises from behind it. */
+.pe { position: absolute; right: 4rem; bottom: 5.5rem; width: 17rem; height: 17rem; overflow: hidden; pointer-events: none; z-index: 2; }
+.pe-rise { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+.pe-img { width: 100%; height: auto; filter: drop-shadow(0 0.4rem 1.2rem rgba(0, 0, 0, 0.5)); }
+/* A slow float, as if time drifts for her too. */
+.pe-img.bob { animation: pe-bob 2.6s ease-in-out infinite alternate; }
+@keyframes pe-bob { from { transform: translateY(0.35rem); } to { transform: translateY(-0.35rem); } }
